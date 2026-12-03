@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "33c98af0f5d8e68c8a5ef22f0cdf34f7",
+    "content-hash": "886acbbdf102199ec9f83e1cb3b52629",
     "packages": [
         {
             "name": "rtcamp/wp-primitives",
@@ -846,50 +846,6 @@
                 "source": "https://github.com/php-stubs/wordpress-stubs/tree/v6.9.4"
             },
             "time": "2026-05-01T20:36:01+00:00"
-        },
-        {
-            "name": "php-stubs/wp-cli-stubs",
-            "version": "v2.12.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/php-stubs/wp-cli-stubs.git",
-                "reference": "af16401e299a3fd2229bd0fa9a037638a4174a9d"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/php-stubs/wp-cli-stubs/zipball/af16401e299a3fd2229bd0fa9a037638a4174a9d",
-                "reference": "af16401e299a3fd2229bd0fa9a037638a4174a9d",
-                "shasum": ""
-            },
-            "require": {
-                "php-stubs/wordpress-stubs": "^4.7 || ^5.0 || ^6.0"
-            },
-            "require-dev": {
-                "php": "~7.3 || ~8.0",
-                "php-stubs/generator": "^0.8.0"
-            },
-            "suggest": {
-                "symfony/polyfill-php73": "Symfony polyfill backporting some PHP 7.3+ features to lower PHP versions",
-                "szepeviktor/phpstan-wordpress": "WordPress extensions for PHPStan"
-            },
-            "type": "library",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "WP-CLI function and class declaration stubs for static analysis.",
-            "homepage": "https://github.com/php-stubs/wp-cli-stubs",
-            "keywords": [
-                "PHPStan",
-                "static analysis",
-                "wordpress",
-                "wp-cli"
-            ],
-            "support": {
-                "issues": "https://github.com/php-stubs/wp-cli-stubs/issues",
-                "source": "https://github.com/php-stubs/wp-cli-stubs/tree/v2.12.0"
-            },
-            "time": "2025-06-10T09:58:05+00:00"
         },
         {
             "name": "phpcompatibility/php-compatibility",
@@ -2015,21 +1971,21 @@
         },
         {
             "name": "rtcamp/wp-phpstan",
-            "version": "v1.0.1",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rtCamp/wp-phpstan.git",
-                "reference": "3252dfb4264f3de4a574201ee7f6ec3c0ad2bc26"
+                "reference": "6a704dc96716b803e86a39d163b9b42e347c212d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rtCamp/wp-phpstan/zipball/3252dfb4264f3de4a574201ee7f6ec3c0ad2bc26",
-                "reference": "3252dfb4264f3de4a574201ee7f6ec3c0ad2bc26",
+                "url": "https://api.github.com/repos/rtCamp/wp-phpstan/zipball/6a704dc96716b803e86a39d163b9b42e347c212d",
+                "reference": "6a704dc96716b803e86a39d163b9b42e347c212d",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan": "^2.3",
                 "szepeviktor/phpstan-wordpress": "^2.0"
             },
             "require-dev": {
@@ -2058,7 +2014,7 @@
                 "issues": "https://github.com/rtCamp/wp-tooling/issues",
                 "source": "https://github.com/rtCamp/wp-tooling/tree/main/composer-packages/phpstan"
             },
-            "time": "2026-10-01T18:10:21+00:00"
+            "time": "2026-12-02T11:51:32+00:00"
         },
         {
             "name": "sebastian/cli-parser",

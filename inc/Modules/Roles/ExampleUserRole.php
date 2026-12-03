@@ -31,7 +31,7 @@ final class ExampleUserRole extends AbstractUserRole {
 	 * {@inheritDoc}
 	 */
 	protected function get_display_name(): string {
-		return __( 'Content Editor', 'project-name-features' );
+		return __( 'Content Editor', 'project-name-features' ) ?: 'Content Editor';
 	}
 
 	/**

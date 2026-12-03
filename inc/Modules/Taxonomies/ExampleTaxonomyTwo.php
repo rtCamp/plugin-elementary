@@ -35,13 +35,13 @@ final class ExampleTaxonomyTwo extends AbstractTaxonomy {
 	 * {@inheritDoc}
 	 */
 	public function get_singular_label(): string {
-		return __( 'Taxonomy Two Label', 'project-name-features' );
+		return __( 'Taxonomy Two Label', 'project-name-features' ) ?: 'Taxonomy Two Label';
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function get_plural_label(): string {
-		return __( 'Taxonomy Two Labels', 'project-name-features' );
+		return __( 'Taxonomy Two Labels', 'project-name-features' ) ?: 'Taxonomy Two Labels';
 	}
 }

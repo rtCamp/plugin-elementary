@@ -38,8 +38,8 @@ final class ExampleShortcode extends AbstractShortcode {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * @param array       $atts Shortcode attributes.
-	 * @param string|null $content Shortcode inner content.
+	 * @param array<string, mixed> $atts    Shortcode attributes.
+	 * @param string|null          $content Shortcode inner content.
 	 *
 	 * @return string Rendered shortcode output.
 	 */
