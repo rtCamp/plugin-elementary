@@ -164,7 +164,7 @@ For block scaffolds, surface a developer action before testing: "run `npm run bu
 | D | Re-run. Confirm that one test passes. |
 | E | Loop B-D one test at a time. |
 | F | Once green, refactor; re-run. |
-| G | Final gates - all must pass: full PHPUnit suite (`npm run test:php`), full Jest suite if JS touched (`npm run test:js`), `composer format` (phpcbf), `composer lint` (phpcs), `composer phpstan` (PHPStan level 5), `npm run lint:js`. Never silence a real phpcs/phpstan finding with a blanket ignore; fix it, or escalate (§8). |
+| G | Final gates - all must pass: full PHPUnit suite (`npm run test:php`), full Jest suite if JS touched (`npm run test:js`), `composer format` (phpcbf), `composer lint` (phpcs), `composer phpstan` (PHPStan level 8), `npm run lint:js`. Never silence a real phpcs/phpstan finding with a blanket ignore; fix it, or escalate (§8). |
 
 Frameworks per kind:
 

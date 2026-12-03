@@ -35,8 +35,8 @@ final class Healthcheck implements CLICommand {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * @param array $args Positional arguments passed to the command.
-	 * @param array $assoc_args Associative arguments passed to the command.
+	 * @param array<int, mixed>    $args       Positional arguments passed to the command.
+	 * @param array<string, mixed> $assoc_args Associative arguments passed to the command.
 	 *
 	 * @return void
 	 */

@@ -4,12 +4,17 @@
 # szepeviktor/phpstan-wordpress. Don't include its extension.neon here.
 includes:
     - vendor/rtcamp/wp-phpstan/phpstan.neon.dist
+    - phpstan-baseline.neon
 
 parameters:
     # Defines the PROJECT_NAME_FEATURES_* constants, which live outside `paths`.
     bootstrapFiles:
         - project-name-features.php
+    # Overridable in wp-config.php, so not fixed to the bootstrap value.
+    dynamicConstantNames:
+        - PROJECT_NAME_FEATURES_ENABLE_TAILWIND
     paths:
+        - project-name-features.php
         - inc
     excludePaths:
         # Optional: absent until the first build.
