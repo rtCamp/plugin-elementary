@@ -38,5 +38,6 @@ jobs:
       test-php-exclude: '[]'
       lint-js-files-command: npm run lint:js:files
       lint-css-files-command: npm run lint:css:files
+      enable-phpstan: true
     # No tokens: every rtCamp dependency is public and the shared workflow falls
     # back to GITHUB_TOKEN. A PAT here breaks all dist downloads once it expires.

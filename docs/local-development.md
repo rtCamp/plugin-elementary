@@ -58,7 +58,7 @@ npm run test:php                              # the whole suite
 # PHP style and static analysis — run on the host (PHP 8.2+).
 composer lint          # PHPCS (rtCampWP ruleset)
 composer format        # PHPCBF: auto-fix what PHPCS can
-composer phpstan       # PHPStan level 5
+composer phpstan       # PHPStan level 8
 
 # JavaScript, CSS and package.json. An initialized plugin has no Jest tests until you add one.
 npm run test:js
