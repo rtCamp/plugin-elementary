@@ -20,64 +20,42 @@ use Project_Name\Features\Core\Assets;
 final class AssetsHmrTest extends TestCase {
 
 	/**
-	 * Absolute path to the plugin's .env.local.
+	 * Temp env file read by the Assets instance under test.
 	 *
 	 * @var string
 	 */
 	private string $env_file = '';
 
 	/**
-	 * Contents of a pre-existing .env.local, restored after the test.
-	 *
-	 * @var string|null
-	 */
-	private ?string $env_backup = null;
-
-	/**
-	 * Back up any real .env.local and start each test from a clean slate.
+	 * Start each test from an empty env file.
 	 */
 	public function set_up(): void {
 		parent::set_up();
 
-		$this->env_file   = PROJECT_NAME_FEATURES_PATH . '.env.local';
-		$this->env_backup = is_readable( $this->env_file ) ? file_get_contents( $this->env_file ) : null;
-		$this->clear_env();
+		$this->env_file = (string) tempnam( get_temp_dir(), 'project-hmr-env-' ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam -- Test fixture.
 	}
 
 	/**
-	 * Restore the developer's .env.local exactly as it was.
+	 * Remove the temp env file.
 	 */
 	public function tear_down(): void {
-		$this->clear_env();
-
-		if ( null !== $this->env_backup ) {
-			file_put_contents( $this->env_file, $this->env_backup );
-		}
+		wp_delete_file( $this->env_file );
 
 		parent::tear_down();
 	}
 
 	/**
-	 * Remove the test .env.local if present.
-	 */
-	private function clear_env(): void {
-		if ( file_exists( $this->env_file ) ) {
-			unlink( $this->env_file );
-		}
-	}
-
-	/**
-	 * Write a single KEY=value line to .env.local.
+	 * Write a single KEY=value line to the temp env file.
 	 *
 	 * @param string $key   Variable name.
 	 * @param string $value Value.
 	 */
 	private function write_env( string $key, string $value ): void {
-		file_put_contents( $this->env_file, "{$key}={$value}\n" );
+		file_put_contents( $this->env_file, "{$key}={$value}\n" ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 	}
 
 	/**
-	 * Invoke a private Assets method on a fresh instance (which re-reads .env.local).
+	 * Invoke a private Assets method on a fresh instance reading the temp env file.
 	 *
 	 * @param string $method Method name.
 	 *
@@ -87,7 +65,7 @@ final class AssetsHmrTest extends TestCase {
 		$ref = new \ReflectionMethod( Assets::class, $method );
 		$ref->setAccessible( true );
 
-		return $ref->invoke( new Assets() );
+		return $ref->invoke( new Assets( $this->env_file ) );
 	}
 
 	/**

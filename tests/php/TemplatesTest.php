@@ -51,13 +51,13 @@ final class TemplatesTest extends TestCase {
 		$fixture       = $templates_dir . '/zz-templates-test-fixture.php';
 
 		if ( ! is_dir( $templates_dir ) ) {
-			mkdir( $templates_dir, 0755, true );
+			wp_mkdir_p( $templates_dir );
 		}
-		file_put_contents( $fixture, "<?php\n" );
+		file_put_contents( $fixture, "<?php\n" ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 
 		$located = ( new Templates() )->locate( 'zz-templates-test-fixture' );
 
-		unlink( $fixture );
+		wp_delete_file( $fixture );
 
 		$this->assertIsString( $located );
 		$this->assertStringEndsWith( 'zz-templates-test-fixture.php', (string) $located );

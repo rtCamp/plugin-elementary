@@ -62,6 +62,7 @@ final class ExampleCache implements Registrable {
 		return $this->cache->remember(
 			'recent_post_ids',
 			static function (): array {
+				// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- Filters stay suppressed so the shared cache key holds the same IDs for every request.
 				return get_posts(
 					[
 						'numberposts' => 5,
