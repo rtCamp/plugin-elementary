@@ -43,7 +43,7 @@ try {
 			`${ JSON.stringify( {
 				code: 'EENGINEMISSING',
 				message:
-					'Could not load @rtcamp/wp-tooling/init - run `npm install` (pilot: `npm install --install-links`).',
+					'Could not load @rtcamp/wp-tooling/init - run `npm install`.',
 			} ) }\n`
 		);
 		process.exit( 1 );
@@ -53,9 +53,8 @@ try {
 			`Usage: npm run init -- [options]   (or: node bin/init.js [options])
 
 Set up or manage this plugin via the shared @rtcamp/wp-tooling init engine.
-The engine is not installed yet - run \`npm install\` (pilot:
-\`npm install --install-links\`), then re-run \`npm run init -- --help\`
-for the full option list.`
+The engine is not installed yet - run \`npm install\`, then re-run
+\`npm run init -- --help\` for the full option list.`
 		);
 		process.exit( 0 );
 	}
