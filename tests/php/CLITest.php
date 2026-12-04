@@ -68,7 +68,7 @@ final class CLITest extends TestCase {
 		$this->assertTrue( $method->isPublic() );
 		$this->assertSame( 'void', (string) $method->getReturnType() );
 
-		// Both arguments are optional (array $args = [], array $assoc_args = []).
+		// Both arguments are optional; each defaults to an empty array.
 		$this->assertSame( 2, $method->getNumberOfParameters() );
 		$this->assertSame( 0, $method->getNumberOfRequiredParameters() );
 	}

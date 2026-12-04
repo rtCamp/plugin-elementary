@@ -56,34 +56,12 @@
 		<exclude-pattern>src/blocks/*/render.php</exclude-pattern>
 	</rule>
 
-	<!-- Relax noisy rules in test files. Test code legitimately changes runtime
-	     config, does /tmp file ops and log capture, fetches fixtures, reassigns
-	     WordPress core globals, and documents methods by name. -->
 	<rule ref="WordPress-Docs">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.PHP.IniSet">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 	<rule ref="Generic.Commenting.DocComment.ShortNotCapital">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
-	<!-- The abstract TestCase base is intentionally empty; the empty-braces sniff
-	     cannot be satisfied for an empty class (it wants both one line after the
-	     opening brace and zero before the closing brace). -->
-	<rule ref="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-
 	<!-- These files carry `// wp:example:<key>` marker comments that the init
 	     engine matches verbatim to add/remove capabilities; they are structural,
 	     not prose, so they cannot take trailing punctuation. -->
@@ -112,6 +90,7 @@
 	     How to scan.
 	     ========================================================== -->
 	<arg value="s"/>
+	<arg name="severity" value="1"/>
 	<arg name="extensions" value="php"/>
 	<file>.</file>
 

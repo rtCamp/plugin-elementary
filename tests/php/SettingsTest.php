@@ -43,9 +43,7 @@ final class SettingsTest extends TestCase {
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 
-		$GLOBALS['menu']             = [];
-		$GLOBALS['submenu']          = [];
-		$GLOBALS['admin_page_hooks'] = [];
+		$this->reset_admin_menu();
 	}
 
 	/**
