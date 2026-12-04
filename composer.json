@@ -14,7 +14,7 @@
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-phpunit": "^2.1",
         "phpunit/phpunit": "^9.6",
-        "rtcamp/wp-phpcs": "^1.0",
+        "rtcamp/wp-phpcs": "^2.0",
         "rtcamp/wp-phpstan": "^1.0",
         "wp-cli/i18n-command": "^2.4",
         "wp-phpunit/wp-phpunit": "^7.1",
