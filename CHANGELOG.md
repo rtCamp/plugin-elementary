@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## [1.0.2](https://github.com/rtCamp/plugin-elementary/compare/v1.0.1...v1.0.2) (2026-12-04)
+
+
+### Changed
+
+* **deps-dev:** adopt rtcamp/wp-phpcs 2 ([#107](https://github.com/rtCamp/plugin-elementary/issues/107)) ([ab254c6](https://github.com/rtCamp/plugin-elementary/commit/ab254c66b9c2b1c714e5fd4c6302b4d6acb1fa69))
+
 ## [1.0.1](https://github.com/rtCamp/plugin-elementary/compare/v1.0.0...v1.0.1) (2026-11-12)
 
 
