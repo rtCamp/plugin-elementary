@@ -1,14 +1,11 @@
-# PHPStan configuration for this features plugin.
-#
-# Extends the shared rtCamp baseline (level 8, WordPress-aware). The baseline
-# already loads the szepeviktor/phpstan-wordpress extension exactly once, so do
-# NOT include extension.neon here and do NOT rely on extension-installer for it
-# (composer.json ignores it for extension-installer).
 includes:
     - vendor/rtcamp/wp-phpstan/phpstan.neon.dist
-    - phpstan-baseline.neon
 
 parameters:
+    level: 8
+    phpVersion:
+        min: 80200
+        max: 80699
     # Runs the root file so PHPStan knows the PROJECT_NAME_FEATURES_* constants.
     bootstrapFiles:
         - project-name-features.php
