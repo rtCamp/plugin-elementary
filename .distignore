@@ -18,7 +18,6 @@
 /*.config.js
 /*.config.mjs
 /*.dist
-/*.neon
 /AGENTS.md
 /CLAUDE.md
 /CONTRIBUTING.md
