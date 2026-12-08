@@ -6,6 +6,15 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## [1.0.2](https://github.com/rtCamp/plugin-elementary/compare/v1.0.1...v1.0.2) (2026-12-08)
+
+
+### Changed
+
+* **deps-dev:** adopt rtcamp/wp-phpcs 2 ([#107](https://github.com/rtCamp/plugin-elementary/issues/107)) ([ab254c6](https://github.com/rtCamp/plugin-elementary/commit/ab254c66b9c2b1c714e5fd4c6302b4d6acb1fa69))
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#109](https://github.com/rtCamp/plugin-elementary/issues/109)) ([9273993](https://github.com/rtCamp/plugin-elementary/commit/927399390266db6cd47af2c7847767f901d06d43))
+* **deps-dev:** bump terser from 5.51.2 to 5.51.4 ([#110](https://github.com/rtCamp/plugin-elementary/issues/110)) ([af0e166](https://github.com/rtCamp/plugin-elementary/commit/af0e166a0f5fafd9d972c99b96fb7d59475f40e0))
+
 ## [1.0.1](https://github.com/rtCamp/plugin-elementary/compare/v1.0.0...v1.0.1) (2026-11-12)
 
 
