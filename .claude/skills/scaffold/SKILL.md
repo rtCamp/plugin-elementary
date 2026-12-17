@@ -134,7 +134,7 @@ Result shape: `{ scaffold, engine, developer, ai, warnings }`.
 | Block | Action |
 |---|---|
 | `engine.wrote` / `engine.skipped` | Already on disk. Report. |
-| `developer.install.composer` / `developer.install.npm` | Print as copy-paste command. **Never run `composer require` / `npm install`.** Pilot notes: npm installs need `npm install --install-links`; the framework (`rtcamp/wp-primitives`) already ships, so ignore a `composer require rtcamp/wp-primitives` suggestion. |
+| `developer.install.composer` / `developer.install.npm` | Print as copy-paste command. **Never run `composer require` / `npm install`.** The framework (`rtcamp/wp-primitives`) already ships, so ignore a `composer require rtcamp/wp-primitives` suggestion. |
 | `developer.secrets` | Print as `gh secret set` checklist. **Never read/write/log/transmit values.** |
 | `ai.wiring` | Adaptive wiring with consent (see 6a). |
 | `ai.tests` | Mandatory expansion under TDD loop (see 7). |
@@ -197,7 +197,7 @@ Then report:
 - Wiring applied: file, line, pattern used.
 - Tests authored and pass count per file.
 - Lint + PHPStan result.
-- Outstanding developer actions: composer / npm installs (pilot: `--install-links`), `npm run build` (blocks), secrets to set, branch-protection note (CI).
+- Outstanding developer actions: composer / npm installs, `npm run build` (blocks), secrets to set, branch-protection note (CI).
 
 ## Pilot environment + engine quirks (this skeleton)
 

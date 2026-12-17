@@ -40,8 +40,10 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
 	 * Constructor.
+	 *
+	 * @param string $env_file Path to the .env.local file read for HMR and BrowserSync settings.
 	 */
-	public function __construct() {
+	public function __construct( private readonly string $env_file = PROJECT_NAME_FEATURES_PATH . '.env.local' ) {
 		parent::__construct(
 			(string) PROJECT_NAME_FEATURES_PATH,
 			(string) PROJECT_NAME_FEATURES_URL,
@@ -183,14 +185,12 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	 * @return string|null The value, or null when not found.
 	 */
 	private function get_env_value( string $key ): ?string {
-		$env_file = PROJECT_NAME_FEATURES_PATH . '.env.local';
-
-		if ( ! is_readable( $env_file ) ) {
+		if ( ! is_readable( $this->env_file ) ) {
 			return null;
 		}
 
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents, WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Local dev only; reading a small project file, not remote.
-		$contents = file_get_contents( $env_file );
+		$contents = file_get_contents( $this->env_file );
 
 		if ( false === $contents ) {
 			return null;
