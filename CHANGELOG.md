@@ -6,6 +6,25 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## [1.0.2](https://github.com/rtCamp/plugin-elementary/compare/v1.0.1...v1.0.2) (2026-12-18)
+
+
+### Changed
+
+* **deps-dev:** adopt rtcamp/wp-phpcs 2 ([#107](https://github.com/rtCamp/plugin-elementary/issues/107)) ([ab254c6](https://github.com/rtCamp/plugin-elementary/commit/ab254c66b9c2b1c714e5fd4c6302b4d6acb1fa69))
+* **deps-dev:** bump @babel/core from 7.29.7 to 7.29.19 ([#88](https://github.com/rtCamp/plugin-elementary/issues/88)) ([e018895](https://github.com/rtCamp/plugin-elementary/commit/e0188951ec0e249067bbc276368f4cb915e22b32))
+* **deps-dev:** bump browserslist from 4.29.2 to 4.29.6 ([#89](https://github.com/rtCamp/plugin-elementary/issues/89)) ([0bc21f2](https://github.com/rtCamp/plugin-elementary/commit/0bc21f20bad520abb9d7d3c26e019295544cb7d1))
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#109](https://github.com/rtCamp/plugin-elementary/issues/109)) ([9273993](https://github.com/rtCamp/plugin-elementary/commit/927399390266db6cd47af2c7847767f901d06d43))
+* **deps-dev:** bump phpstan/extension-installer from 1.4.3 to 1.4.4 ([#114](https://github.com/rtCamp/plugin-elementary/issues/114)) ([fb1056c](https://github.com/rtCamp/plugin-elementary/commit/fb1056c56b69de5edfe3988495b78fbbaa7b16da))
+* **deps-dev:** bump phpstan/phpstan-deprecation-rules ([7763f86](https://github.com/rtCamp/plugin-elementary/commit/7763f86e12d69658916914b1c87534c893966d10))
+* **deps-dev:** bump phpstan/phpstan-deprecation-rules from 2.0.5 to 2.0.7 ([#115](https://github.com/rtCamp/plugin-elementary/issues/115)) ([7763f86](https://github.com/rtCamp/plugin-elementary/commit/7763f86e12d69658916914b1c87534c893966d10))
+* **deps-dev:** bump phpstan/phpstan-phpunit from 2.1.1 to 2.1.11 ([#120](https://github.com/rtCamp/plugin-elementary/issues/120)) ([65581c1](https://github.com/rtCamp/plugin-elementary/commit/65581c1bcf39fb399d2c64268a567ccdf855cfbf))
+* **deps-dev:** bump terser from 5.51.2 to 5.51.4 ([#110](https://github.com/rtCamp/plugin-elementary/issues/110)) ([af0e166](https://github.com/rtCamp/plugin-elementary/commit/af0e166a0f5fafd9d972c99b96fb7d59475f40e0))
+* **deps-dev:** bump wp-phpunit/wp-phpunit from 7.1.3 to 7.2.0 ([#121](https://github.com/rtCamp/plugin-elementary/issues/121)) ([bb68ded](https://github.com/rtCamp/plugin-elementary/commit/bb68dedf9295ac38b7b70f1144420791c20bc95e))
+* **deps:** bump amannn/action-semantic-pull-request ([2918ecf](https://github.com/rtCamp/plugin-elementary/commit/2918ecf5b6b0db0f3695655ff0eff3fed1c4a5e0))
+* **deps:** bump amannn/action-semantic-pull-request from 6.1.1 to 6.1.4 ([#104](https://github.com/rtCamp/plugin-elementary/issues/104)) ([2918ecf](https://github.com/rtCamp/plugin-elementary/commit/2918ecf5b6b0db0f3695655ff0eff3fed1c4a5e0))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.3 ([#119](https://github.com/rtCamp/plugin-elementary/issues/119)) ([5fdb536](https://github.com/rtCamp/plugin-elementary/commit/5fdb536a9c9f5f117bb11efd1e8b8da57c747b75))
+
 ## [1.0.1](https://github.com/rtCamp/plugin-elementary/compare/v1.0.0...v1.0.1) (2026-11-12)
 
 
