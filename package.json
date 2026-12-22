@@ -34,7 +34,7 @@
     "@wordpress/env": "12.3.0",
     "@wordpress/eslint-plugin": "30.0.1",
     "@wordpress/i18n": "6.25.0",
-    "@wordpress/interactivity": "8.0.0",
+    "@wordpress/interactivity": "8.4.1",
     "@wordpress/scripts": "37.3.0",
     "@wordpress/server-side-render": "7.1.0",
     "@wordpress/theme": "4.0.0",
