@@ -44,7 +44,7 @@ final class ExampleShortcode extends AbstractShortcode {
 	 * @return string Rendered shortcode output.
 	 */
 	protected function render( array $atts, ?string $content ): string {
-		$title = sanitize_text_field( (string) $atts['title'] );
+		$title = is_string( $atts['title'] ) ? sanitize_text_field( $atts['title'] ) : '';
 		$count = absint( $atts['count'] );
 
 		ob_start();
