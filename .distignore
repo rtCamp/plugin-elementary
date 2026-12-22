@@ -10,6 +10,7 @@
 /graphify-out/
 /node_modules/
 /scripts/
+# Build sources only: src/components/ ships, its PHP is loaded at runtime.
 /src/blocks/
 /src/css/
 /src/js/

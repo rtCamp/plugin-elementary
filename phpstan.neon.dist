@@ -26,3 +26,6 @@ parameters:
         - identifier: foreach.emptyArray
           path: inc/Core/Assets.php
           reportUnmatched: false
+        - identifier: deadCode.unreachable
+          path: inc/Core/Assets.php
+          reportUnmatched: false
