@@ -22,6 +22,20 @@ updates:
     versioning-strategy: increase
     labels:
       - Dependencies
+    ignore:
+      # WordPress loads these from core at runtime, so they stay on the versions
+      # the minimum supported WordPress (6.9) ships. Only take patch updates, and
+      # move them when the minimum changes.
+      - dependency-name: "@wordpress/block-editor"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/blocks"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/i18n"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/interactivity"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/server-side-render"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: composer
     directory: '/'
