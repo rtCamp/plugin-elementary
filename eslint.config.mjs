@@ -11,8 +11,7 @@ export default [
 	...rtCampConfig,
 	{
 		settings: {
-			// The WordPress 6.9 release of this package has a broken `types` path,
-			// so the import resolver cannot find it. WordPress loads it at runtime.
+			// WP 6.9's package has a broken `types` path, so the resolver misses it.
 			'import/core-modules': [ '@wordpress/block-editor' ],
 		},
 	},

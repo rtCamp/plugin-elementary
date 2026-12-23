@@ -23,9 +23,7 @@ updates:
     labels:
       - Dependencies
     ignore:
-      # WordPress loads these from core at runtime, so they stay on the versions
-      # the minimum supported WordPress (6.9) ships. Only take patch updates, and
-      # move them when the minimum changes.
+      # Keep on WP 6.9 core versions.
       - dependency-name: "@wordpress/block-editor"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "@wordpress/blocks"
