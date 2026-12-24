@@ -225,9 +225,13 @@ module.exports = {
 			// Admin.
 			capability( 'settings', 'Settings Pages', 'Admin', {
 				module: 'Settings',
+				strip: [ 'uninstall.php', 'tests/php/UninstallTest.php' ],
 			} ),
 			capability( 'admin', 'Admin Pages', 'Admin', { module: 'Admin' } ),
-			capability( 'roles', 'User Roles', 'Admin', { module: 'Roles' } ),
+			capability( 'roles', 'User Roles', 'Admin', {
+				module: 'Roles',
+				strip: [ 'uninstall.php', 'tests/php/UninstallTest.php' ],
+			} ),
 
 			// Utilities - usage examples for the wp-primitives utility services.
 			// (Logger is demonstrated in always-loaded inc/Core/PluginSetup.php, not here,

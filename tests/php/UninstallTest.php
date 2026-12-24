@@ -10,6 +10,9 @@ declare( strict_types = 1 );
 namespace Project_Name\Features\Tests;
 
 use Project_Name\Features\Core\PluginSetup;
+// wp:example:roles
+use Project_Name\Features\Modules\Roles\ExampleUserRole;
+// wp:example:roles:end
 
 /**
  * Class UninstallTest
@@ -17,12 +20,18 @@ use Project_Name\Features\Core\PluginSetup;
 final class UninstallTest extends TestCase {
 
 	/**
-	 * Uninstalling removes the version option that activation writes.
+	 * Uninstalling removes the data the plugin stores.
 	 *
 	 * The file declares functions, so it can only be loaded once per run.
 	 */
-	public function test_uninstall_deletes_the_version_option(): void {
+	public function test_uninstall_deletes_the_stored_data(): void {
 		( new PluginSetup() )->activate();
+		// wp:example:settings
+		update_option( 'project_name_features_example_text', 'saved' );
+		// wp:example:settings:end
+		// wp:example:roles
+		( new ExampleUserRole() )->maybe_update_role();
+		// wp:example:roles:end
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 			define( 'WP_UNINSTALL_PLUGIN', plugin_basename( PROJECT_NAME_FEATURES_FILE ) );
@@ -31,5 +40,12 @@ final class UninstallTest extends TestCase {
 		require dirname( __DIR__, 2 ) . '/uninstall.php';
 
 		$this->assertFalse( get_option( 'project_name_features_version' ) );
+		// wp:example:settings
+		$this->assertFalse( get_option( 'project_name_features_example_text' ) );
+		// wp:example:settings:end
+		// wp:example:roles
+		$this->assertFalse( get_option( 'project_name_content_editor_role_version' ) );
+		$this->assertNull( get_role( 'project_name_content_editor' ) );
+		// wp:example:roles:end
 	}
 }

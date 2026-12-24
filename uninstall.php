@@ -39,6 +39,13 @@ function run_uninstaller(): void {
  */
 function uninstall(): void {
 	delete_option( 'project_name_features_version' );
+	// wp:example:settings
+	delete_option( 'project_name_features_example_text' );
+	// wp:example:settings:end
+	// wp:example:roles
+	delete_option( 'project_name_content_editor_role_version' );
+	remove_role( 'project_name_content_editor' );
+	// wp:example:roles:end
 }
 
 run_uninstaller();
