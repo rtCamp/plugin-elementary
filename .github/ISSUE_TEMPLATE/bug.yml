@@ -1,50 +1,34 @@
-name: Bug Report Form
-description: If something isn't working as expected
+name: Bug report
+description: Something in the plugin-elementary skeleton is broken or behaves unexpectedly.
+type: Bug
 labels:
-  - bug
+  - "Type: Bug"
 body:
-  - type: textarea
+  - type: markdown
     attributes:
-      label: Current Behaviour
-      description: A clear and concise description of the buggy behavior.
+      value: >-
+        Found a security issue? Please
+        [report it privately](https://github.com/rtCamp/plugin-elementary/security/advisories/new)
+        instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw and what you expected. Paste errors, logs or screenshots here, with passwords, keys and private details removed.
     validations:
       required: true
   - type: textarea
+    id: reproduce
     attributes:
-      label: Expected Behaviour
-      description: >-
-        A clear and concise description of what you expected to happen (or
-        code).
+      label: How to reproduce it
+      description: The steps, and whether it happens in the skeleton itself or in a plugin you created from it.
     validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Steps to reproduce the bug
-      description: Steps to reproduce if any.
-      placeholder: Steps to reproduce bug.
-      value: |-
-        1. Go to '...'
-        2. Click on '....'
-        3. Scroll down to '....'
-        4. See error
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Testing Environment (if applicable)
-      description: Steps to reproduce if any.
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Additional context/Screenshots
-      description: >-
-        Add any other context about the problem here. If applicable, add
-        screenshots to help explain.
-    validations:
-      required: true
+      required: false
   - type: input
+    id: versions
     attributes:
-      label: Estimated time in hours
-      description: Enter the estimated time required to finish this task.
-      placeholder: 40 Hours
+      label: Versions
+      description: The skeleton version or commit, and your WordPress, PHP and Node versions.
+      placeholder: plugin-elementary 1.0.0, WordPress 7.1, PHP 8.3, Node 24
+    validations:
+      required: false

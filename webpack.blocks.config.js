@@ -1,25 +1,14 @@
 /**
  * Wrapper config for the `start:blocks` invocation.
  *
- * Layered on top of wp-scripts' default config to fix the dev-server issue that
- * bites during `wp-scripts start --hot` for blocks in this stack:
- *
- * webpack-dev-server v5 (resolved at the top level for the CVE-2025-30359 /
- * CVE-2025-30360 fix) is what `webpack serve` loads, but `@wordpress/scripts`
- * still defines `devServer.proxy` in the webpack-dev-server v4 object form, so
- * v5's schema rejects it with "options.proxy should be an array". The bundled
- * `/build` rewrite has no `target`, isn't needed for block HMR, and would fail
- * at runtime even if converted to the v5 array form, so we remove it.
- *
- * All dev-server knobs are read from `.env.local` so they can change without
- * editing this file.
+ * Adjusts the webpack-dev-server setup that `wp-scripts start --hot` runs for
+ * blocks, with settings read from `.env.local`.
  */
 
 /**
  * External dependencies
  */
-// `quiet: true` suppresses dotenv's per-run "injecting env" banner, which is
-// noisy on every rebuild in watch mode.
+// `quiet: true` hides dotenv's "injected env" log line.
 require( 'dotenv' ).config( { path: '.env.local', quiet: true } );
 
 /**
@@ -31,7 +20,7 @@ const DEFAULT_DEV_SERVER_PORT = 8886;
 
 /**
  * Parse a TCP port from an env value, falling back when it is missing or not a
- * valid port number (1–65535).
+ * valid port number (1-65535).
  *
  * @param {string|undefined} value    Raw env value.
  * @param {number}           fallback Port to use when `value` is invalid.
@@ -54,7 +43,7 @@ const devServerPort = toPort(
  * Apply the dev-server fixes to a single webpack config.
  *
  * @param {Object} singleConfig A webpack configuration object.
- * @return {Object} The same config, dev-server v5 compatible.
+ * @return {Object} The same config, with the dev-server changes applied.
  */
 const fixDevServer = ( singleConfig ) => {
 	// Only the script config carries a devServer; the module config sets it to
@@ -63,8 +52,8 @@ const fixDevServer = ( singleConfig ) => {
 		return singleConfig;
 	}
 
-	// webpack-dev-server v5 requires `proxy` to be an array; wp-scripts ships a
-	// v4-style object. Not needed for block HMR, so drop it.
+	// wp-scripts adds a `/build` proxy hardcoded to localhost:8887. Block HMR
+	// doesn't need it, and with a custom port it would hit another server.
 	delete singleConfig.devServer.proxy;
 
 	// Multiple sites can run the dev server at once, so the port is read from

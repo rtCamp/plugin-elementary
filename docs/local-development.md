@@ -98,7 +98,7 @@ If your host deploys from a build step or a site repository instead, run the fir
 
 `release:zip` packs the working tree as it is on disk and never reads `.gitignore`. That is how the built `vendor/` and `assets/build/` get in, but it also means:
 
-- The plugin ships a `.distignore` that leaves out development files: dotfiles (including the gitignored `.env.local` and `.wp-env.override.json`), `src/`, `docs/`, `scripts/`, `tests/`, `bin/`, `graphify-out/`, build and lint configs, and the lock files.
+- The plugin ships a `.distignore` that leaves out development files: dotfiles (including the gitignored `.env.local` and `.wp-env.override.json`), `src/` (except `src/components/`), `docs/`, `scripts/`, `tests/`, `bin/`, `graphify-out/`, build and lint configs, the lock files, and `README.md` (a developer guide whose links point at files the zip leaves out).
 - A `.distignore` replaces the built-in default list rather than extending it, and does not support `!` negation, so it must list everything to leave out. Keep it up to date when you add files that should not ship.
 - Without a `.distignore`, only `.git/`, `dist/`, `tests/`, `node_modules/`, `bin/`, `.github/`, `*.config.js` and `package-lock.json` would be left out.
 
@@ -113,7 +113,10 @@ The shipped `.distignore`:
 /graphify-out/
 /node_modules/
 /scripts/
-/src/
+# Build sources only: src/components/ ships, its PHP is loaded at runtime.
+/src/blocks/
+/src/css/
+/src/js/
 /tests/
 /*.config.js
 /*.config.mjs
@@ -122,12 +125,13 @@ The shipped `.distignore`:
 /CLAUDE.md
 /CONTRIBUTING.md
 /DEVELOPMENT.md
+/README.md
 /composer.lock
 /package.json
 /package-lock.json
 ```
 
-It keeps the main plugin file, `inc/`, `templates/`, `languages/`, `assets/`, `vendor/`, `composer.json`, `README.md`, `CHANGELOG.md` and `LICENSE.md`. Check the result with `unzip -l dist/*.zip`.
+It keeps the main plugin file, `inc/`, `templates/`, `src/components/` (component PHP loaded at runtime), `languages/`, `assets/`, `vendor/`, `composer.json`, `CHANGELOG.md` and `LICENSE.md`. Check the result with `unzip -l dist/*.zip`.
 
 ### Release scripts
 
@@ -137,9 +141,11 @@ Related scripts from `@rtcamp/wp-tooling`:
 | --- | --- |
 | `npm run release:bump` | Bump the version in the plugin header and `package.json`. |
 | `npm run release:changelog` | Generate `CHANGELOG.md` entries from Conventional Commits. |
-| `npm run pot` | Regenerate `languages/<text-domain>.pot` (runs WP-CLI's `i18n make-pot` through Composer). |
+| `npm run pot` | Build the production assets, then regenerate `languages/<text-domain>.pot` from the PHP and the built JS (WP-CLI's `i18n make-pot` through Composer; a bare `composer pot` skips the build). JS translations ship as JSON: run `wp i18n make-json languages --no-purge` after updating a `.po`. |
 
 Run each with `-- --help` for the options your installed revision supports.
+
+Classic scripts read their JSON from `languages/` on every supported WordPress version. Block scripts registered from `block.json` find it there from WordPress 6.9; on 6.7 and 6.8, copy their JSON files to `wp-content/languages/plugins/`.
 
 ## Troubleshooting
 

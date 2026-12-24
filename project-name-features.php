@@ -10,7 +10,9 @@
  * Plugin Name:       Project Name Features
  * Plugin URI:        https://rtcamp.com
  * Description:       All backend functionality: post types, taxonomies, blocks, REST endpoints, settings, shortcodes, and custom roles.
- * Version:           1.0.0
+ * x-release-please-start-version
+ * Version:           1.0.1
+ * x-release-please-end
  * Author:            rtCamp
  * Author URI:        https://rtcamp.com
  * License:           GPL-2.0-or-later
@@ -54,9 +56,8 @@ function constants(): void {
 	define( 'PROJECT_NAME_FEATURES_URL', plugin_dir_url( PROJECT_NAME_FEATURES_FILE ) );
 
 	/**
-	 * Whether Tailwind CSS is enabled. Off by default; the scaffold's Tailwind
-	 * feature flips this to true on enable. Define it in wp-config.php to force
-	 * it either way.
+	 * Whether Tailwind CSS is enabled. The init Tailwind feature toggles this
+	 * default; define it in wp-config.php to override.
 	 */
 	if ( ! defined( 'PROJECT_NAME_FEATURES_ENABLE_TAILWIND' ) ) {
 		define( 'PROJECT_NAME_FEATURES_ENABLE_TAILWIND', false );
@@ -71,7 +72,6 @@ if ( ! class_exists( Autoloader::class ) || ! Autoloader::autoload() ) {
 	return;
 }
 
-// Load the main plugin class.
 if ( class_exists( Main::class ) ) {
 	Main::get_instance();
 }

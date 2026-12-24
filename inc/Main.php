@@ -32,9 +32,7 @@ final class Main {
 		Core\Encryption::class,
 		Core\Logger::class,
 
-		// Optional capabilities - each is keep/remove at init time. Per-capability
-		// init markers (stripped on keep) let the engine drop a capability's line
-		// from this list when it is deselected.
+		// Optional capabilities. `npm run init` drops a line when its capability is deselected.
 		// wp:example:cli
 		Modules\CLI::class,
 		// wp:example:cli:end

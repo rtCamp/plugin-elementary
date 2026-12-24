@@ -1,0 +1,14 @@
+# Skeleton-only files, kept out of plugins made from the skeleton. The
+# export-ignore attribute drops them from the `composer create-project` archive,
+# and `npm run init` removes them from a git clone (cleanup.targets in
+# bin/scaffold.config.js). Keep the two lists in step.
+/.gitattributes                     export-ignore
+/.github/CODEOWNERS                 export-ignore
+/.github/ISSUE_TEMPLATE/bug.yml     export-ignore
+/.github/ISSUE_TEMPLATE/config.yml  export-ignore
+/.github/ISSUE_TEMPLATE/feature.yml export-ignore
+/.github/labels.yml                 export-ignore
+/SECURITY.md                        export-ignore
+/.github/release-starter            export-ignore
+/.github/workflows/release-starter.yml export-ignore
+/tests/js/starter-files.test.js     export-ignore

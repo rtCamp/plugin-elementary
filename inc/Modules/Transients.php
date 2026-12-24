@@ -2,9 +2,8 @@
 /**
  * Transients module.
  *
- * Groups examples that demonstrate the rtcamp/wp-primitives Transients utility.
- * To cache in your own code, instantiate {@see \rtCamp\WPPrimitives\Utils\Transients}
- * directly; this module only ships a usage example.
+ * Usage example for the rtcamp/wp-primitives Transients utility. In your own
+ * code, instantiate {@see \rtCamp\WPPrimitives\Utils\Transients} directly.
  * To add another example: create it in Transients/ and add the class-string here.
  *
  * @package Project_Name\Features

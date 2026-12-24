@@ -1,36 +1,27 @@
 /**
- * Scaffold config for plugin-elementary, consumed by bin/init.js and
- * handed to the @rtcamp/wp-tooling init engine.
+ * Scaffold config for plugin-elementary, read by bin/init.js and passed to the
+ * `@rtcamp/wp-tooling` init engine.
  *
  * The `Project_Name` / `project-name` tokens already cover the composer package
- * and PHP namespace, so no explicit tokens are needed. Search tokens are
- * embedded verbatim; safe because the engine never search-replaces files under
- * bin/.
+ * and PHP namespace, so no explicit tokens are needed. Search tokens can appear
+ * verbatim here because the engine never search-replaces files under bin/.
  *
- * Capability model
- * ----------------
- * Every optional capability is keep-or-remove at init time, presented in ONE
- * categorized "Select the capabilities to include" prompt. Removing a capability
- * deletes it ENTIRELY: its concrete classes, its `inc/Modules/<X>.php` module
- * file, and its line in `Main::CLASSES` (stripped via a per-key `wp:example:<key>`
- * marker in inc/Main.php). Kept capabilities stay as clean, working references.
- *
- * Capabilities that carry their own deps/build config (Tailwind, HMR) are
- * `features` instead, so the engine can add/remove those deps on toggle.
+ * Every optional capability is keep-or-remove at init time. Removing one deletes
+ * its classes, its `inc/Modules/<X>.php` file and its `Main::CLASSES` line (via
+ * the `wp:example:<key>` marker in inc/Main.php). Capabilities with their own
+ * deps or build config (Tailwind, HMR) are `features`, so the engine can add and
+ * remove those deps on toggle.
  */
 
 const mainFile = ( api ) => `${ api.identity.package.split( '/' )[ 1 ] }.php`;
 const tailwindConst = ( api ) =>
 	`${ api.identity.constantPrefix }_FEATURES_ENABLE_TAILWIND`;
 
-// One keep/remove capability. inc/Main.php is always a strip target (the
-// Main::CLASSES line); `module` adds the module file + its class dir to the
-// removal set. `strip`/`remove` add any extra files/globs (e.g. a Core file
-// whose region must be cleaned, or built assets).
-// A capability's footprint includes its tests: removing it must also delete
-// `tests/php/<Module>Test.php`, or the suite is left referencing deleted classes.
-// `tests` overrides the derived name (default `tests/php/<module>Test.php`); pass
-// `[]` for a capability that ships no test.
+// One keep/remove capability. inc/Main.php is always stripped (its Main::CLASSES
+// line); `module` also removes the module file, its class dir and its test, so
+// the suite never references deleted classes. `strip`/`remove` add extra files
+// or globs. `tests` overrides the default `tests/php/<module>Test.php`; pass `[]`
+// for a capability with no test.
 const capability = (
 	key,
 	label,
@@ -40,8 +31,7 @@ const capability = (
 	key,
 	label,
 	category,
-	// Exposed so `--list --json` reports which inc/Modules/<Name> backs this
-	// capability without deriving it from file paths.
+	// Reported by `--list --json`.
 	module: module || null,
 	marker: `wp:example:${ key }`,
 	strip: [ 'inc/Main.php', ...strip ],
@@ -54,11 +44,8 @@ const capability = (
 	],
 } );
 
-// A keep/remove CI workflow capability. These are thin caller workflows that
-// invoke the reusable workflows in rtCamp/wp-shared-workflows, so there is no
-// code to strip: deselecting one simply deletes its caller file. Grouped under
-// Developer Tooling. Configure a kept workflow by editing its inputs (versions,
-// the pinned wp-shared-workflows ref) in the YAML.
+// A keep/remove CI workflow. Each is a thin caller of a reusable workflow in
+// rtCamp/wp-shared-workflows, so deselecting one just deletes the file.
 const workflow = ( key, label, file ) => ( {
 	key,
 	label,
@@ -68,6 +55,28 @@ const workflow = ( key, label, file ) => ( {
 	strip: [],
 	remove: [ `.github/workflows/${ file }` ],
 } );
+
+const fs = require( 'fs' );
+const path = require( 'path' );
+
+// plugin-elementary's own repository files, kept out of new projects. Removed on
+// first setup only (before .wp-scaffold.json exists): cleanup also runs on
+// re-init, and a project's own CODEOWNERS, SECURITY.md or issue forms live at
+// these paths. tests/js/starter-files.test.js checks this list against the
+// export-ignore paths in .gitattributes.
+const SKELETON_REPO_FILES = [
+	'tests/js/starter-files.test.js',
+	'.gitattributes',
+	'.github/CODEOWNERS',
+	'.github/ISSUE_TEMPLATE/bug.yml',
+	'.github/ISSUE_TEMPLATE/config.yml',
+	'.github/ISSUE_TEMPLATE/feature.yml',
+	'.github/labels.yml',
+	'SECURITY.md',
+];
+const firstSetup = ! fs.existsSync(
+	path.join( __dirname, '..', '.wp-scaffold.json' )
+);
 
 module.exports = {
 	kind: 'plugin',
@@ -102,7 +111,7 @@ module.exports = {
 		{ path: 'package.json', kind: 'json', key: 'version' },
 	],
 
-	steps: { composer: true, cleanup: false, git: true, hooks: true },
+	steps: { composer: true, cleanup: true, git: true, hooks: true },
 
 	// Dep/build-config-carrying capabilities. Toggling adds/removes their deps.
 	featuresDir: 'bin/features',
@@ -161,8 +170,7 @@ module.exports = {
 		},
 	],
 
-	// Keep/remove capabilities. Removing deletes the module + classes + its
-	// Main::CLASSES line (and, for cron/blocks, cleans the coupled Core regions).
+	// Keep/remove capabilities. Cron and blocks also clean regions in Core files.
 	examples: {
 		marker: 'wp:example',
 		groups: [
@@ -220,25 +228,32 @@ module.exports = {
 			capability( 'admin', 'Admin Pages', 'Admin', { module: 'Admin' } ),
 			capability( 'roles', 'User Roles', 'Admin', { module: 'Roles' } ),
 
-			// Utilities - usage examples for the wp-primitives utility services.
-			// (Logger is demonstrated in always-loaded inc/Core/PluginSetup.php, not here,
-			// since it is cross-cutting and should survive any capability selection.)
+			// Utilities: usage examples for the wp-primitives services. Logger is shown
+			// in inc/Core/PluginSetup.php instead, so it survives any selection.
 			capability( 'cache', 'Cache', 'Utilities', { module: 'Cache' } ),
 			capability( 'transients', 'Transients', 'Utilities', {
 				module: 'Transients',
 			} ),
 
-			// Developer Tooling - the consolidated CI caller. One thin workflow
-			// delegates lint/test/build (+ optional a11y) to the wp-ci.yml
-			// orchestrator in rtCamp/wp-shared-workflows, with every job gated
-			// on detected changes; deselecting it deletes the caller file.
-			// Per-check callers remain available via `npx wp-tooling add ci/<check>`.
-			// (HMR lives in this category too, as a feature.)
+			// Developer Tooling: one CI caller that hands lint, test and build to the
+			// wp-ci.yml orchestrator in rtCamp/wp-shared-workflows. For per-check
+			// callers, use `npx wp-tooling add ci/<check>`.
 			workflow(
 				'test-measure',
 				'CI: Test & Measure (all checks)',
 				'test-measure.yml'
 			),
+		],
+	},
+
+	// Skeleton-only files. A git clone has them (create-project copies don't), so
+	// init removes them. The release paths are skeleton-only, so re-init can't
+	// delete a project's own release-please files.
+	cleanup: {
+		targets: [
+			...( firstSetup ? SKELETON_REPO_FILES : [] ),
+			'.github/release-starter',
+			'.github/workflows/release-starter.yml',
 		],
 	},
 
