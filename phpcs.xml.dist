@@ -48,7 +48,7 @@
 				<element value="project_name_features"/>
 				<element value="PROJECT_NAME_FEATURES"/>
 				<element value="Project_Name\Features"/>
-				<!-- Legacy helpers predate the `_features` suffix. Keep them working. -->
+				<!-- Also allows the shorter `project_name` prefix. No current hook, constant or global needs it. -->
 				<element value="project_name"/>
 			</property>
 		</properties>
@@ -56,9 +56,8 @@
 		<exclude-pattern>src/blocks/*/render.php</exclude-pattern>
 	</rule>
 
-	<!-- Relax noisy rules in test files. Test code legitimately changes runtime
-	     config, does /tmp file ops and log capture, fetches fixtures, reassigns
-	     WordPress core globals, and documents methods by name. -->
+	<!-- Tests change ini settings, write temp files, fetch fixtures, override core
+	     globals and start docblocks with method names. -->
 	<rule ref="WordPress-Docs">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
@@ -77,16 +76,14 @@
 	<rule ref="Generic.Commenting.DocComment.ShortNotCapital">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
-	<!-- The abstract TestCase base is intentionally empty; the empty-braces sniff
-	     cannot be satisfied for an empty class (it wants both one line after the
-	     opening brace and zero before the closing brace). -->
+	<!-- The empty TestCase class can't satisfy this sniff: it wants a blank line
+	     after the opening brace and none before the closing one. -->
 	<rule ref="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 
-	<!-- These files carry `// wp:example:<key>` marker comments that the init
-	     engine matches verbatim to add/remove capabilities; they are structural,
-	     not prose, so they cannot take trailing punctuation. -->
+	<!-- The init engine matches `// wp:example:<key>` markers in these files
+	     verbatim, so they can't end with punctuation. -->
 	<rule ref="Squiz.Commenting.InlineComment.InvalidEndChar">
 		<exclude-pattern>inc/Main.php</exclude-pattern>
 		<exclude-pattern>inc/Core/Assets.php</exclude-pattern>

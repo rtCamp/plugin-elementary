@@ -2,10 +2,6 @@
 /**
  * Tests for the Settings module and its example settings page.
  *
- * Runs under real WordPress (wp-env): register_settings() actually registers
- * the option via the Settings API and register_page() actually adds the
- * submenu, so assertions go through the WordPress globals these calls populate.
- *
  * @package Project_Name\Features
  */
 
@@ -33,8 +29,8 @@ final class SettingsTest extends TestCase {
 	private const OPTION = 'project_name_features_example_text';
 
 	/**
-	 * Admin pages and the Settings API gate on admin context and capability,
-	 * so set up an administrator and clean admin-menu globals.
+	 * Log in an administrator (admin pages check capability) and reset the
+	 * admin-menu globals.
 	 */
 	public function set_up(): void {
 		parent::set_up();

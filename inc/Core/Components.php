@@ -17,10 +17,7 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 /**
  * Class Components
  *
- * The plugin's component loader. Its components live in the plugin but can be
- * overridden by the active theme — child theme over parent theme — following the
- * WordPress template hierarchy, which falls out of get_asset_loaders()
- * automatically (self == plugin).
+ * The active theme can override these components (child theme first, then parent).
  */
 final class Components extends ComponentLoader implements Shareable {
 

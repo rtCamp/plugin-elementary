@@ -2,9 +2,8 @@
 /**
  * Cache module.
  *
- * Groups examples that demonstrate the rtcamp/wp-primitives Cache utility.
- * To cache in your own code, instantiate {@see \rtCamp\WPPrimitives\Utils\Cache}
- * directly; this module only ships a usage example.
+ * Usage example for the rtcamp/wp-primitives Cache utility. In your own code,
+ * instantiate {@see \rtCamp\WPPrimitives\Utils\Cache} directly.
  * To add another example: create it in Cache/ and add the class-string here.
  *
  * @package Project_Name\Features

@@ -43,8 +43,7 @@ class PluginSetup implements Registrable {
 	/**
 	 * Runs on successful plugin deactivation.
 	 *
-	 * For uninstall-time cleanup (option/table removal), use the root
-	 * `uninstall.php` file instead — that runs only on actual uninstall.
+	 * Put uninstall cleanup (options, tables) in a root `uninstall.php` instead.
 	 */
 	public function deactivate(): void {
 		// wp:example:cron

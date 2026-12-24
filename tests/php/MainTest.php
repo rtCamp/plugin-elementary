@@ -20,8 +20,7 @@ final class MainTest extends TestCase {
 	/**
 	 * The bootstrap class autoloads under its FQN.
 	 *
-	 * Catches PSR-4 / namespace breakage at the cheapest possible level;
-	 * if this fails, every other test in the suite is meaningless.
+	 * A cheap check for PSR-4 or namespace breakage.
 	 */
 	public function test_main_class_exists(): void {
 		$this->assertTrue( class_exists( Main::class ) );
@@ -54,12 +53,11 @@ final class MainTest extends TestCase {
 	}
 
 	/**
-	 * register_hooks() wires the always-on Core hooks (textdomain on init), and
-	 * deactivate() stays callable for any capability set.
+	 * register_hooks() wires the textdomain hook on init, and deactivate() runs
+	 * with any capability set.
 	 *
-	 * The example-cron unschedule path is exercised by the cron capability's own
-	 * test, which ships and is removed with that capability; Core stays decoupled
-	 * from any example.
+	 * Cron unscheduling is tested in CronTest, which is removed with the cron
+	 * capability.
 	 */
 	public function test_register_hooks_wires_core_hooks(): void {
 		$setup = new PluginSetup();
