@@ -2,9 +2,6 @@
 /**
  * Tests for the Taxonomies module and its example taxonomies.
  *
- * Runs under real WordPress: register() actually registers the taxonomies,
- * so assertions go through taxonomy_exists() and get_taxonomy().
- *
  * @package Project_Name\Features
  */
 

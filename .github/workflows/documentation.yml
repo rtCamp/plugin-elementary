@@ -1,8 +1,8 @@
 name: Documentation
 
-# Builds docs/ into a Docusaurus site with the shared rtCamp builder and
-# publishes it to GitHub Pages from the supported v2 branch. Pull requests build
-# only. Maintainer notes: docs/internal/maintenance.md#documentation-publishing
+# Builds docs/ into a Docusaurus site and publishes it to GitHub Pages from
+# main. Pull requests only build. Maintainer notes:
+# docs/internal/maintenance.md#documentation-publishing
 
 on:
   push:

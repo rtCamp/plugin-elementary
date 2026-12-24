@@ -10,7 +10,10 @@
 /graphify-out/
 /node_modules/
 /scripts/
-/src/
+# Build sources only: src/components/ ships, its PHP is loaded at runtime.
+/src/blocks/
+/src/css/
+/src/js/
 /tests/
 /*.config.js
 /*.config.mjs
@@ -19,6 +22,7 @@
 /CLAUDE.md
 /CONTRIBUTING.md
 /DEVELOPMENT.md
+/README.md
 /composer.lock
 /package.json
 /package-lock.json

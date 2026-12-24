@@ -2,12 +2,9 @@
 /**
  * Example Admin Page: a plain Tools subpage.
  *
- * Demonstrates AbstractAdminPage: a menu or submenu screen with custom HTML
- * and NO Settings API wiring (reach for AbstractSettingsPage when you need
- * registered options). Here it is a read-only panel registered as a submenu
- * under Tools.
- *
- * Copy this class as a starting point for any custom admin screen.
+ * An AbstractAdminPage screen with custom HTML and no Settings API wiring (use
+ * AbstractSettingsPage when you need registered options). Copy it as a starting
+ * point for a custom admin screen.
  *
  * @package Project_Name\Features
  */

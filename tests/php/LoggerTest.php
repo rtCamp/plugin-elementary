@@ -18,11 +18,9 @@ use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 /**
  * Class LoggerTest
  *
- * Runs against real WordPress (wp-env), where WP_DEBUG is true, so the plugin
- * logger writes. Output is captured by pointing PHP's error_log at a per-test
- * temp file (the same approach the framework LoggerTest uses), and assertions
- * match on the unique message each test logs so unrelated error_log noise from
- * the environment cannot make a test flaky.
+ * WP_DEBUG is true under wp-env, so the logger writes. error_log points at a
+ * per-test temp file, and assertions match each test's unique message so other
+ * log noise can't make them flaky.
  */
 final class LoggerTest extends TestCase {
 
@@ -107,8 +105,8 @@ final class LoggerTest extends TestCase {
 	}
 
 	/**
-	 * The level methods run and write the level label, the plugin prefix, the
-	 * message, and JSON context, exactly like the framework logger under WP_DEBUG.
+	 * The level methods write the level label, plugin prefix, message and JSON
+	 * context.
 	 */
 	public function test_levels_write_label_prefix_message_and_context(): void {
 		$this->assertTrue( defined( 'WP_DEBUG' ) && WP_DEBUG, 'wp-env should run tests with WP_DEBUG enabled.' );

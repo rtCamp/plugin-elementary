@@ -15,11 +15,6 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class CacheTest
- *
- * Runs against real WordPress (wp-env): get_recent_post_ids() uses the framework
- * Cache utility, which goes straight through to WordPress's object cache. Since
- * the example caches into the 'project_name_features:queries' namespaced group,
- * each test flushes that group in tear_down() so nothing leaks between tests.
  */
 final class CacheTest extends TestCase {
 
@@ -65,20 +60,17 @@ final class CacheTest extends TestCase {
 	}
 
 	/**
-	 * The first call computes and the result is written into the object cache
-	 * under the example's namespaced group, so a direct wp_cache_get() finds it.
+	 * The first call computes the value and stores it in the example's cache group.
 	 */
 	public function test_first_call_computes_and_populates_the_cache(): void {
 		$post_ids = self::factory()->post->create_many( 3, [ 'post_status' => 'publish' ] );
 
 		$result = ( new ExampleCache() )->get_recent_post_ids();
 
-		// The published posts we created are returned.
 		foreach ( $post_ids as $id ) {
 			$this->assertContains( $id, $result );
 		}
 
-		// The computed value is now sitting in the object cache under the group.
 		$found  = false;
 		$cached = wp_cache_get( self::KEY, self::RESOLVED_GROUP, false, $found );
 		$this->assertTrue( $found, 'Expected the computed value to be cached after the first call.' );
@@ -86,16 +78,14 @@ final class CacheTest extends TestCase {
 	}
 
 	/**
-	 * A call returns the cached value WITHOUT recomputing. Proven by seeding the
-	 * example's cache slot with a sentinel: remember() short-circuits on the hit
-	 * and returns the sentinel rather than querying the database. (Creating posts
-	 * to prove this cannot work here: the booted plugin wires flush() onto
-	 * save_post, so any new post would invalidate the very group under test.)
+	 * A cache hit returns the stored value without recomputing.
+	 *
+	 * Seeds the slot with a sentinel: creating posts would fire save_post, which
+	 * the booted plugin hooks to flush the group.
 	 */
 	public function test_returns_cached_value_without_recomputing(): void {
 		self::factory()->post->create_many( 3, [ 'post_status' => 'publish' ] );
 
-		// Seed the example's exact cache slot with a sentinel value.
 		wp_cache_set( self::KEY, [ 4242 ], self::RESOLVED_GROUP );
 
 		$result = ( new ExampleCache() )->get_recent_post_ids();
@@ -104,9 +94,7 @@ final class CacheTest extends TestCase {
 	}
 
 	/**
-	 * flush() drops the example's group, so the next call recomputes and now
-	 * reflects content added after the original cache write. This is the same
-	 * group the save_post / deleted_post invalidation hooks flush.
+	 * flush() drops the group, so the next call recomputes and sees new content.
 	 */
 	public function test_flush_invalidates_the_group_and_forces_recompute(): void {
 		self::factory()->post->create_many( 3, [ 'post_status' => 'publish' ] );
@@ -129,8 +117,7 @@ final class CacheTest extends TestCase {
 	}
 
 	/**
-	 * register_hooks() wires invalidation onto save_post and deleted_post so the
-	 * cached query can never go stale on content change.
+	 * register_hooks() flushes the cache on save_post and deleted_post.
 	 */
 	public function test_register_hooks_wires_invalidation_on_content_change(): void {
 		$example = new ExampleCache();

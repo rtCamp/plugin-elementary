@@ -1,8 +1,7 @@
-# Skeleton-only files: plugin-elementary's own repository settings, which must
-# not reach a plugin created from the skeleton. `composer create-project`
-# installs the Packagist dist archive, and export-ignore leaves these out of
-# it. For a git clone, `npm run init` removes the same files (cleanup.targets
-# in bin/scaffold.config.js); keep the two lists in step.
+# Skeleton-only files, kept out of plugins made from the skeleton. The
+# export-ignore attribute drops them from the `composer create-project` archive,
+# and `npm run init` removes them from a git clone (cleanup.targets in
+# bin/scaffold.config.js). Keep the two lists in step.
 /.gitattributes                     export-ignore
 /.github/CODEOWNERS                 export-ignore
 /.github/ISSUE_TEMPLATE/bug.yml     export-ignore

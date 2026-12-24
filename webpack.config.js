@@ -19,15 +19,12 @@ const isWatch =
 	process.argv.includes( '--hot' );
 
 if ( isWatch ) {
-	// `quiet: true` suppresses dotenv's per-run "injecting env" banner, which is
-	// noisy on every rebuild in watch mode.
+	// `quiet: true` hides dotenv's "injected env" log line.
 	require( 'dotenv' ).config( { path: '.env.local', quiet: true } );
 }
 
-// HMR (BrowserSync) master switch read from .env.local (ENABLE_HMR), defaulting
-// on; only an explicit off value disables it. Mirrors is_hmr_enabled() in
-// inc/Core/Assets.php so one flag controls both the BrowserSync server (here)
-// and its client enqueue (PHP).
+// HMR switch (ENABLE_HMR in .env.local), on unless set to an off value. Keep it
+// in step with is_hmr_enabled() in inc/Core/Assets.php.
 const hmrFlag = String( process.env.ENABLE_HMR || '' ).toLowerCase();
 const isHmrEnabled = ! [ 'false', '0', 'no', 'off' ].includes( hmrFlag );
 
@@ -35,7 +32,7 @@ const DEFAULT_BS_PORT = 3003;
 
 /**
  * Parse a TCP port from an env value, falling back when it is missing or not a
- * valid port number (1–65535).
+ * valid port number (1-65535).
  *
  * @param {string|undefined} value    Raw env value.
  * @param {number}           fallback Port to use when `value` is invalid.
@@ -64,9 +61,8 @@ const BROWSER_SYNC_FILES = [
 /**
  * Create BrowserSync only for watch mode.
  *
- * BrowserSync watches build output and PHP templates. CSS is injected in place;
- * everything else triggers a full reload. A custom host and SSL cert paths (for
- * HTTPS local sites) are read from .env.local when present.
+ * CSS is injected in place; other changes reload the page. WP_HOST and the SSL
+ * paths in .env.local are used when set.
  *
  * @return {Array} BrowserSync plugin instances.
  */
@@ -117,23 +113,16 @@ if ( hasExperimentalModulesFlag ) {
 	scriptConfig = require( '@wordpress/scripts/config/webpack.config' );
 }
 
-// The base @wordpress/scripts config adds copy-webpack-plugin (whose class is
-// named `CopyPlugin`, not `CopyWebpackPlugin` — that's just wp-scripts' import
-// alias) to copy block.json/render.php from the source blocks directory into
-// the output. Block compilation is owned by the dedicated `build:blocks`
-// script (it scans src/blocks/ and outputs to assets/build/blocks/). Now that
-// our source lives in `src/` — wp-scripts' default location — this `build:assets`
-// run would otherwise re-discover the blocks and copy them into
-// assets/build/js/blocks/. Strip only the copy plugin; the other block plugins
-// (PhpFilePaths, manifest, dependency) have interdependencies the script/css
-// build still relies on.
+// Drop wp-scripts' copy plugin (class name `CopyPlugin`): `build:blocks` owns
+// block output, and this build would otherwise copy src/blocks/ into
+// assets/build/js/blocks/. The other block plugins stay because the script and
+// CSS builds depend on them.
 const sharedConfig = {
 	...scriptConfig,
 	watchOptions: {
 		...( scriptConfig.watchOptions || {} ),
-		// Ignore build output (and node_modules) so webpack doesn't watch the
-		// files it emits into assets/build and rebuild in a loop — which would
-		// otherwise make BrowserSync reload the browser endlessly.
+		// Ignore build output so webpack doesn't rebuild, and BrowserSync reload,
+		// in a loop.
 		ignored: [
 			'**/node_modules/**',
 			path.resolve( process.cwd(), 'assets', 'build', '**' ),
@@ -169,19 +158,11 @@ const sharedConfig = {
 /**
  * Recursively collect webpack entries from a directory.
  *
- * Walks `dir` and returns a map of entry name → absolute file path. The entry
- * name is the file's path relative to `dir`, without extension and with forward
- * slashes, so the build output mirrors the source folder structure (e.g.
- * `src/js/admin/widget.js` → entry `admin/widget` → `assets/build/js/admin/widget.js`).
- *
- * Files and directories whose names start with `_` or `.` are skipped — use the
- * `_` prefix for partials/imports that should not become their own entry.
- *
- * Edge cases to be aware of: two files differing only by extension in the same
- * directory (e.g. `foo.js` + `foo.ts`) map to the same entry name and the last
- * one walked silently wins — keep a single source file per entry. Also,
- * directory entries are read with `withFileTypes`, whose dirents don't resolve
- * symlinks, so a symlinked subdirectory is skipped rather than walked.
+ * Entry names mirror the source path without the extension, so
+ * `src/js/admin/widget.js` builds to `assets/build/js/admin/widget.js`. Names
+ * starting with `_` or `.` are skipped; use `_` for partials. Two files that
+ * differ only by extension map to the same entry (the last one wins), and
+ * symlinked directories are not walked.
  *
  * @param {string}   dir              Base directory to scan (relative to cwd).
  * @param {string[]} extensions       File extensions to include (with the dot).
@@ -235,9 +216,7 @@ const collectEntries = ( dir, extensions, excludeDirs = [] ) => {
 	return entries;
 };
 
-// Generate a webpack config which includes setup for CSS extraction.
-// Recursively scans src/css (including subfolders) and extracts each stylesheet
-// into a matching path under build/css.
+// Each stylesheet under src/css builds to the same path under assets/build/css.
 const styles = {
 	...sharedConfig,
 	entry: () => collectEntries( './src/css', [ '.css', '.scss', '.sass' ] ),
@@ -252,8 +231,7 @@ const styles = {
 	],
 };
 
-// Recursively scans src/js (including subfolders) for script entry points. The
-// `modules` directory is excluded — it is built separately as ES modules below.
+// Script entries from src/js. `modules` is built separately as ES modules below.
 const scripts = {
 	...sharedConfig,
 	entry: () =>

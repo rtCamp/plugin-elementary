@@ -2,10 +2,8 @@
 /**
  * Example: cache an expensive remote request with the framework Transients utility.
  *
- * Demonstrates {@see \rtCamp\WPPrimitives\Utils\Transients}: prefix-namespaced
- * transients for caching slow or external work. The canonical use case is a
- * remote HTTP call you do not want to repeat on every request. Call
- * get_remote_payload() from a block, shortcode, or REST route in your project.
+ * Shows {@see \rtCamp\WPPrimitives\Utils\Transients} caching a remote HTTP call.
+ * Call get_remote_payload() from a block, shortcode or REST route.
  *
  * @package Project_Name\Features
  */
@@ -44,14 +42,12 @@ final class ExampleTransients implements Registrable {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * The read path is exposed via get_remote_payload(); there is no hook to
-	 * wire for it. A real feature calls that method where it needs the data.
+	 * No hooks: callers use get_remote_payload() directly.
 	 */
 	public function register_hooks(): void {}
 
 	/**
-	 * A remote JSON payload, fetched at most once per hour and served from a
-	 * transient on every later call.
+	 * A remote JSON payload, cached in a transient for an hour.
 	 *
 	 * @return array<mixed> Decoded payload, or [] on failure.
 	 */
