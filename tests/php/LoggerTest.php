@@ -51,4 +51,22 @@ final class LoggerTest extends TestCase {
 		$this->assertSame( $from_container, Util::logger() );
 		$this->assertSame( Util::logger(), Util::logger() );
 	}
+
+	/**
+	 * The plugin logger writes with the `project_name_features` prefix that init renames.
+	 */
+	public function test_logger_writes_the_plugin_prefix(): void {
+		$file     = wp_tempnam( 'project-logger' );
+		$original = (string) ini_get( 'error_log' );
+
+		// phpcs:ignore WordPress.PHP.IniSet.Risky -- Capture this test's logger output; restored below.
+		ini_set( 'error_log', $file );
+		Util::logger()->info( 'prefix-check' );
+		// phpcs:ignore WordPress.PHP.IniSet.Risky -- Restore the original destination.
+		ini_set( 'error_log', $original );
+
+		// phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Reads a local temp file.
+		$this->assertStringContainsString( '[INFO] [project_name_features] prefix-check', (string) file_get_contents( $file ) );
+		wp_delete_file( $file );
+	}
 }
