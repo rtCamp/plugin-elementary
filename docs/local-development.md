@@ -155,7 +155,7 @@ Classic scripts read their JSON from `languages/` on every supported WordPress v
 | `wp-env start` reports a port in use | Another site or the block dev server holds 8888/8889. Stop it or set `WP_ENV_PORT` for the environment you start. |
 | `localhost:8888` shows a webpack 404 page instead of WordPress | `BLOCKS_DEV_SERVER_PORT` in `.env.local` is set to 8888, the `wp-env` site's port. Set it back to 8886 (or another free port) and restart `npm start`. |
 | `npm start` fails with `EADDRINUSE` | Another dev server already holds the block dev server's port; stop it or set `BLOCKS_DEV_SERVER_PORT` in `.env.local`. |
-| `npm run test:php` cannot connect | The environment is not running. Run `npm run wp-env start` and retry. |
+| `npm run test:php` cannot connect | The test environment did not start. Check that Docker is running, then run `npm run wp-env start -- --config=.wp-env.tests.json` and retry. |
 | Admin notice: "The Composer autoloader was not found" | `vendor/autoload.php` is missing. Run `composer install`; the plugin shows this notice instead of a fatal error and loads nothing else. |
 | Plugin inactive after init renamed the main file | Reactivate it: `npm run wp-env run cli -- wp plugin activate acme-content-features`. |
 | A script, style or block is missing | Check the source under `src/`, run `npm run build:dev`, and confirm the file exists under `assets/build/`. |

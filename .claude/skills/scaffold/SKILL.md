@@ -159,7 +159,7 @@ For block scaffolds, surface a developer action before testing: "run `npm run bu
 | Step | Action |
 |---|---|
 | A | Expand the engine's stub into the full suite from §4's checklist. Strip every `markTestIncomplete`. |
-| B | Run: `npm run test:php` (PHP, under wp-env) / `npm run test:js` (JS). Expect red. PHP tests need the WP test env: if the runner cannot connect, surface `npm run wp-env start` as a developer action and retry. |
+| B | Run: `npm run test:php` (PHP, under wp-env) / `npm run test:js` (JS). Expect red. `npm run test:php` starts the WP test env itself: if the runner still cannot connect, surface `npm run wp-env start -- --config=.wp-env.tests.json` as a developer action and retry. |
 | C | Implement just enough production code to flip **one** failing test green. |
 | D | Re-run. Confirm that one test passes. |
 | E | Loop B-D one test at a time. |
