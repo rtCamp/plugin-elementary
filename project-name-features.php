@@ -20,8 +20,8 @@
  * Text Domain:       project-name-features
  * Domain Path:       /languages
  * Requires PHP:      8.2
- * Requires at least: 6.7
- * Tested up to:      7.1
+ * Requires at least: 6.9
+ * Tested up to:      7.2
  */
 
 declare( strict_types = 1 );
