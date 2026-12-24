@@ -42,15 +42,17 @@ final class TransientsTest extends TestCase {
 
 	/**
 	 * Fully namespaced key WordPress actually stores under:
-	 * strlen(prefix) ':' prefix '_' key. strlen('project_name_features') === 21.
+	 * strlen(prefix) ':' prefix '_' key.
 	 */
-	private const NAMESPACED_KEY = '21:project_name_features_remote_payload';
+	private static function namespaced_key(): string {
+		return strlen( self::PREFIX ) . ':' . self::PREFIX . '_' . self::KEY;
+	}
 
 	/**
 	 * Delete the namespaced transient so nothing leaks between tests.
 	 */
 	public function tear_down(): void {
-		delete_transient( self::NAMESPACED_KEY );
+		delete_transient( self::namespaced_key() );
 
 		parent::tear_down();
 	}
@@ -84,7 +86,7 @@ final class TransientsTest extends TestCase {
 
 		// Bare, unprefixed key must not resolve; the namespaced one must.
 		$this->assertFalse( get_transient( self::KEY ) );
-		$this->assertSame( [ 'hello' => 'world' ], get_transient( self::NAMESPACED_KEY ) );
+		$this->assertSame( [ 'hello' => 'world' ], get_transient( self::namespaced_key() ) );
 	}
 
 	/**
@@ -99,7 +101,7 @@ final class TransientsTest extends TestCase {
 		];
 
 		// Seed the same namespaced key the example reads from.
-		set_transient( self::NAMESPACED_KEY, $payload, HOUR_IN_SECONDS );
+		set_transient( self::namespaced_key(), $payload, HOUR_IN_SECONDS );
 
 		$first  = ( new ExampleTransients() )->get_remote_payload();
 		$second = ( new ExampleTransients() )->get_remote_payload();
@@ -108,7 +110,7 @@ final class TransientsTest extends TestCase {
 		$this->assertSame( $first, $second, 'A second call within TTL returns the same cached value.' );
 
 		// The underlying transient is still in place.
-		$this->assertSame( $payload, get_transient( self::NAMESPACED_KEY ) );
+		$this->assertSame( $payload, get_transient( self::namespaced_key() ) );
 	}
 
 	/**
@@ -123,7 +125,7 @@ final class TransientsTest extends TestCase {
 
 		$this->assertTrue( $store->delete( self::KEY ) );
 		$this->assertFalse( $store->get( self::KEY ) );
-		$this->assertFalse( get_transient( self::NAMESPACED_KEY ) );
+		$this->assertFalse( get_transient( self::namespaced_key() ) );
 	}
 
 	/**
