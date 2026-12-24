@@ -2,9 +2,6 @@
 /**
  * Tests for the Cron module and the example cron job.
  *
- * MainTest already covers deactivate() unscheduling the event, so that path
- * is not repeated here.
- *
  * @package Project_Name\Features
  */
 
@@ -25,8 +22,7 @@ final class CronTest extends TestCase {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * Start from a clean schedule: the booted plugin schedules the event on init,
-	 * so clear it before each test asserts on a pristine state.
+	 * The booted plugin schedules the event on init, so clear it first.
 	 */
 	public function set_up(): void {
 		parent::set_up();

@@ -3,12 +3,8 @@
 /* eslint no-console: 0 */
 
 /**
- * Plugin setup; thin wrapper that delegates to the shared init engine in
- * `@rtcamp/wp-tooling`, passing this plugin's bin/scaffold.config.js.
- *
- * Requires `npm install`. Invoke with `npm run init`. Help and the flag list
- * are printed by the engine (single source of truth); run
- * `npm run init -- --help` to see them.
+ * Plugin setup: runs the `@rtcamp/wp-tooling` init engine with
+ * bin/scaffold.config.js. See `npm run init -- --help` for options.
  */
 
 /**
@@ -24,8 +20,8 @@ const config = require( './scaffold.config' );
 
 const argv = process.argv.slice( 2 );
 
-// Query-only commands (help / list) skip the post-run sync-ai: nothing changed
-// on disk to sync, and stray output would corrupt the `--list --json` line.
+// Help and list skip sync-ai: nothing changed, and extra output would break
+// the `--list --json` line.
 const isQuery =
 	argv.includes( '--help' ) ||
 	argv.includes( '-h' ) ||
@@ -70,9 +66,7 @@ for the full option list.`
 run( config, { root: path.resolve( __dirname, '..' ) } )
 	.then( () => {
 		if ( isQuery ) {
-			// Engine help / list already printed. Add the one skeleton-specific
-			// note the engine cannot know about, then let node exit on its own
-			// so stdout flushes fully (process.exit here can truncate pipes).
+			// Let node exit on its own: process.exit() here can truncate piped stdout.
 			if ( argv.includes( '--help' ) || argv.includes( '-h' ) ) {
 				console.log(
 					'\nAfter a successful init, this plugin also runs `npm run sync-ai`.'
@@ -81,10 +75,8 @@ run( config, { root: path.resolve( __dirname, '..' ) } )
 			process.exitCode = process.exitCode || 0;
 			return;
 		}
-		// Keep the shared AI instruction files in sync after a successful init.
-		// Done here (not in the npm script) so `npm run init -- <flags>` forwards
-		// the flags to this script instead of to a chained `sync-ai`, and gated
-		// on the exit code so a failed init does not claim a successful sync.
+		// Sync AI instruction files here, not as a chained npm script, so
+		// `npm run init -- <flags>` passes the flags to init. Skipped if init failed.
 		if ( ! process.exitCode ) {
 			try {
 				execFileSync(

@@ -2,10 +2,6 @@
 /**
  * Tests for the Shortcodes module and the ExampleShortcode.
  *
- * Integration tests against real WordPress (wp-env): asserts the example
- * shortcode is wired into the Shortcodes module, registers its tag, and renders
- * through do_shortcode() with its default attributes merged.
- *
  * @package Project_Name\Features
  */
 

@@ -2,7 +2,7 @@
 /**
  * Taxonomies module.
  *
- * Groups all custom taxonomy classes so Main is decoupled from individual registrations.
+ * Groups all custom taxonomy classes.
  * To add a new taxonomy: create it in Taxonomies/ and add the class-string here.
  *
  * @package Project_Name\Features

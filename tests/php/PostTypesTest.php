@@ -2,9 +2,6 @@
 /**
  * Tests for the PostTypes module and its example post types.
  *
- * Runs under real WordPress: register() actually registers the post types,
- * so assertions go through post_type_exists() and get_post_type_object().
- *
  * @package Project_Name\Features
  */
 

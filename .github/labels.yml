@@ -1,17 +1,15 @@
 # Labels for rtCamp/plugin-elementary.
 #
-# Labels are repository settings, not files, so adding an entry here does not
-# create the label. A maintainer applies this list by running
+# Labels are repository settings, so editing this file changes nothing by
+# itself. A maintainer applies it by running
 # `gh label create <name> --color <color> --description <description> --force`
-# for each entry: missing labels are created and existing ones updated. That
-# never deletes a label, so removing an entry here does not remove it on GitHub.
+# per entry, which creates or updates labels but never deletes them.
 #
-# The "Shared" sections are the same in all five rtCamp framework repositories
-# (wp-shared-workflows, wp-primitives, wp-tooling, theme-elementary and
-# plugin-elementary), apart from the wording of the BC descriptions; change them
-# in all five together. The sections after them belong to this repository.
-# release-please writes the release notes from pull request titles, so these
-# labels are for triage only.
+# The "Shared" sections match the other rtCamp framework repositories
+# (wp-shared-workflows, wp-primitives, wp-tooling, theme-elementary) apart from
+# the BC descriptions; change all five together. Release notes come from pull
+# request titles, so labels don't affect them. The autorelease labels at the end
+# are used by release-please.
 
 # --- Shared: type ------------------------------------------------------------
 - name: "Type: Bug"
