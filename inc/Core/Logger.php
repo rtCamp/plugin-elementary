@@ -15,10 +15,7 @@ use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 /**
  * Class - Logger
  *
- * The plugin's shared Logger. Extends the framework Logger, prefixed with the
- * plugin slug, and shared through the container so every part of the plugin
- * writes through one instance (like a singleton, but via the framework
- * Shareable contract). Stays silent unless WP_DEBUG. Access it from anywhere
+ * Shared logger prefixed with the plugin slug. Silent unless WP_DEBUG; use it
  * via Helpers\Util::logger().
  */
 final class Logger extends FrameworkLogger implements Shareable {

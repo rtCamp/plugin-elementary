@@ -17,9 +17,7 @@ namespace Project_Name\Features;
 final class Autoloader {
 
 	/**
-	 * Attempts to autoload the Composer dependencies.
-	 *
-	 * If the autoloader is missing, it will display an admin notice.
+	 * Load the Composer autoloader, or show an admin notice if it is missing.
 	 *
 	 * @return bool Whether the autoloader was successfully loaded.
 	 */

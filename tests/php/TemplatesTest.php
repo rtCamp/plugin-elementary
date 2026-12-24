@@ -42,9 +42,8 @@ final class TemplatesTest extends TestCase {
 	/**
 	 * It resolves a plugin-shipped template part by slug.
 	 *
-	 * Self-contained: writes a throwaway template into the plugin's `templates/`
-	 * dir and removes it, so the test does not depend on any example capability
-	 * (the example block template is deleted when `blocks` is removed at init).
+	 * Writes its own throwaway template, since the example block template is
+	 * deleted when `blocks` is removed at init.
 	 */
 	public function test_resolves_a_plugin_template(): void {
 		$templates_dir = PROJECT_NAME_FEATURES_PATH . 'templates';

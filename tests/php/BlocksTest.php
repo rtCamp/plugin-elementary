@@ -2,10 +2,6 @@
 /**
  * Tests for the Blocks module and the ExampleDynamicBlock.
  *
- * Integration tests against real WordPress (wp-env): asserts the example block
- * is wired into the Blocks module, registers its init hook, and renders to a
- * string through its template.
- *
  * @package Project_Name\Features
  */
 

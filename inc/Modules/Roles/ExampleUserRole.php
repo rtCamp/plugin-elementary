@@ -14,9 +14,9 @@ use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole;
 /**
  * Class - ExampleUserRole
  *
- * Defines a custom "Content Editor" role with limited capabilities.
- * Increment {@see get_version()} whenever capabilities change — the role
- * will be re-registered automatically on the next admin request.
+ * A "Content Editor" role with limited capabilities. Bump {@see get_version()}
+ * when the capabilities change and the role is re-registered on the next admin
+ * request.
  */
 final class ExampleUserRole extends AbstractUserRole {
 
@@ -51,8 +51,6 @@ final class ExampleUserRole extends AbstractUserRole {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * Increment this when configuration changes for role.
 	 */
 	protected function get_version(): int {
 		return 1;
