@@ -177,24 +177,34 @@ module.exports = {
 			// Content modeling.
 			// The example taxonomies attach to the example post types, so removing
 			// post types also strips that link from the kept taxonomies.
-			capability( 'post-types', 'Post Types', 'Content', {
-				module: 'PostTypes',
-				strip: [
-					'inc/Modules/Taxonomies/ExampleTaxonomy.php',
-					'inc/Modules/Taxonomies/ExampleTaxonomyTwo.php',
-					'tests/php/TaxonomiesTest.php',
-				],
-			} ),
+			capability(
+				'post-types',
+				'Post Types (linked to Taxonomies)',
+				'Content',
+				{
+					module: 'PostTypes',
+					strip: [
+						'inc/Modules/Taxonomies/ExampleTaxonomy.php',
+						'inc/Modules/Taxonomies/ExampleTaxonomyTwo.php',
+						'tests/php/TaxonomiesTest.php',
+					],
+				}
+			),
 			// The example post types list the example taxonomies as supported, so
 			// removing taxonomies also strips that link from the kept post types.
-			capability( 'taxonomies', 'Taxonomies', 'Content', {
-				module: 'Taxonomies',
-				strip: [
-					'inc/Modules/PostTypes/ExamplePostType.php',
-					'inc/Modules/PostTypes/ExamplePostTypeTwo.php',
-					'tests/php/PostTypesTest.php',
-				],
-			} ),
+			capability(
+				'taxonomies',
+				'Taxonomies (linked to Post Types)',
+				'Content',
+				{
+					module: 'Taxonomies',
+					strip: [
+						'inc/Modules/PostTypes/ExamplePostType.php',
+						'inc/Modules/PostTypes/ExamplePostTypeTwo.php',
+						'tests/php/PostTypesTest.php',
+					],
+				}
+			),
 
 			// Editor & Front-end.
 			capability( 'blocks', 'Blocks', 'Editor & Front-end', {
