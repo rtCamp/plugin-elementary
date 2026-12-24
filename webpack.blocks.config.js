@@ -1,21 +1,14 @@
 /**
  * Wrapper config for the `start:blocks` invocation.
  *
- * Layered on top of wp-scripts' default config to adjust the webpack-dev-server
- * 6 setup that `wp-scripts start --hot` runs for blocks. The stock config adds
- * a `/build` proxy whose target is hardcoded to `localhost:8887`. Block HMR
- * doesn't use it, and once the port comes from `BLOCKS_DEV_SERVER_PORT` it
- * would point at whatever else listens on 8887, so we remove it.
- *
- * All dev-server knobs are read from `.env.local` so they can change without
- * editing this file.
+ * Adjusts the webpack-dev-server setup that `wp-scripts start --hot` runs for
+ * blocks, with settings read from `.env.local`.
  */
 
 /**
  * External dependencies
  */
-// `quiet: true` suppresses dotenv's per-run "injecting env" banner, which is
-// noisy on every rebuild in watch mode.
+// `quiet: true` hides dotenv's "injected env" log line.
 require( 'dotenv' ).config( { path: '.env.local', quiet: true } );
 
 /**
@@ -27,7 +20,7 @@ const DEFAULT_DEV_SERVER_PORT = 8886;
 
 /**
  * Parse a TCP port from an env value, falling back when it is missing or not a
- * valid port number (1–65535).
+ * valid port number (1-65535).
  *
  * @param {string|undefined} value    Raw env value.
  * @param {number}           fallback Port to use when `value` is invalid.

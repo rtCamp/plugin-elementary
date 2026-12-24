@@ -2,12 +2,6 @@
 /**
  * Tests for the Core Components loader.
  *
- * Integration tests against real WordPress (wp-env): asserts the plugin's
- * component loader extends the framework ComponentLoader, is shareable, is
- * registered in Main, and exposes a sane context slug. The plugin ships no
- * component partials of its own, so rendering is exercised only when a
- * component file actually exists.
- *
  * @package Project_Name\Features
  */
 

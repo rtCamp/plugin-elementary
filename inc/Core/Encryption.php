@@ -15,13 +15,10 @@ use rtCamp\WPPrimitives\Utils\Encryptor;
 /**
  * Class - Encryption
  *
- * The plugin's shared Encryptor. Extends the framework Encryptor and sources the
- * key via the key() seam from the PROJECT_NAME_FEATURES_ENCRYPTION_KEY constant;
- * define it in wp-config.php before using encryption. There is deliberately no
- * salt fallback: an auth salt should not double as an encryption key, and
- * rotating WordPress salts must not invalidate encrypted data. Shared through
- * the container; access it via Helpers\Util::encryption(), e.g.
- * Util::encryption()->encrypt( $value ) / Util::encryption()->decrypt( $value ).
+ * Shared Encryptor keyed by PROJECT_NAME_FEATURES_ENCRYPTION_KEY, which you
+ * define in wp-config.php. There is no salt fallback, so rotating WordPress
+ * salts can't break encrypted data. Use it via Util::encryption()->encrypt()
+ * and ->decrypt().
  */
 final class Encryption extends Encryptor implements Shareable {
 

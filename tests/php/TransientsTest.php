@@ -17,16 +17,9 @@ use rtCamp\WPPrimitives\Utils\Transients as FrameworkTransients;
 /**
  * Class TransientsTest
  *
- * Runs against real WordPress (wp-env): get/set hit the real transient API,
- * which (with no persistent object cache) is backed by the options table and
- * rolled back per test by WP_UnitTestCase's DB transaction. We also delete the
- * namespaced transient in tear_down() as belt-and-braces.
- *
- * The example's get_remote_payload() makes a real wp_remote_get() to example.com
- * on a cache miss, so the network-touching path is exercised only indirectly:
- * we pre-seed the prefix-namespaced transient and assert the example serves it
- * from cache (the read path), and verify namespacing/expiry through the same
- * framework Transients wrapper the example uses.
+ * On a cache miss get_remote_payload() calls example.com, so its test pre-seeds
+ * the namespaced transient and covers only the cached read. The other tests
+ * check namespacing and delete through the framework Transients wrapper.
  */
 final class TransientsTest extends TestCase {
 
@@ -77,9 +70,8 @@ final class TransientsTest extends TestCase {
 	}
 
 	/**
-	 * The example stores under a prefix-namespaced transient: a value written
-	 * through the framework wrapper with the example's prefix is readable as the
-	 * namespaced key but NOT as the bare logical key.
+	 * A value written with the example's prefix is readable under the namespaced
+	 * key but not the bare key.
 	 */
 	public function test_value_is_stored_under_the_namespaced_key(): void {
 		( new FrameworkTransients( self::PREFIX ) )->set( self::KEY, [ 'hello' => 'world' ] );
@@ -90,9 +82,8 @@ final class TransientsTest extends TestCase {
 	}
 
 	/**
-	 * On a hit, get_remote_payload() returns the cached value from the
-	 * prefix-namespaced transient without making a remote request. We pre-seed
-	 * the transient under the exact namespaced key, then assert it is served.
+	 * On a hit, get_remote_payload() serves the cached transient without a
+	 * remote request.
 	 */
 	public function test_get_remote_payload_serves_cached_value_within_ttl(): void {
 		$payload = [
@@ -129,8 +120,7 @@ final class TransientsTest extends TestCase {
 	}
 
 	/**
-	 * register_hooks() is intentionally a no-op for this example (the read path
-	 * is exposed via get_remote_payload()); it must run without error.
+	 * register_hooks() is a no-op for this example and must run without error.
 	 */
 	public function test_register_hooks_is_a_safe_noop(): void {
 		$this->expectNotToPerformAssertions();
