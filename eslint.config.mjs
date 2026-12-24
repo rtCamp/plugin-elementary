@@ -9,6 +9,12 @@ import rtCampConfig from '@rtcamp/eslint-config';
 export default [
 	...rtCampConfig,
 	{
+		settings: {
+			// WP 6.9's package has a broken `types` path, so the resolver misses it.
+			'import/core-modules': [ '@wordpress/block-editor' ],
+		},
+	},
+	{
 		ignores: [
 			'**/*.min.js',
 			'**/node_modules/**',
