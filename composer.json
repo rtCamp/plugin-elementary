@@ -1,11 +1,11 @@
 {
     "name": "rtcamp/plugin-elementary",
-    "description": "All backend functionality: post types, taxonomies, blocks, REST endpoints, settings, shortcodes, and custom roles.",
+    "description": "Project Name features plugin, built on rtCamp plugin-elementary.",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {
         "php": "^8.2",
-        "rtcamp/wp-primitives": "^2.1.0"
+        "rtcamp/wp-primitives": "^2.2.0"
     },
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
@@ -57,7 +57,7 @@
         "lint": "phpcs",
         "phpstan": "phpstan analyse --memory-limit=1G",
         "test": "vendor/bin/phpunit -c phpunit.xml.dist",
-        "test-multisite": "WP_MULTISITE=1 phpunit --exclude-group=ms-excluded",
+        "test-multisite": "WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist --exclude-group=ms-excluded",
         "pot": "wp i18n make-pot . ./languages/project-name-features.pot --domain=project-name-features --include=\"inc,templates,assets/build\""
     }
 }

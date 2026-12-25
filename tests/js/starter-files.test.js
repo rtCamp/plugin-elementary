@@ -10,7 +10,7 @@ const root = path.resolve( import.meta.dirname, '../..' );
 const inSkeleton = ! fs.existsSync( path.join( root, '.wp-scaffold.json' ) );
 
 describe.runIf( inSkeleton )( 'skeleton-only files', () => {
-	test( 'every export-ignore path is also an init cleanup target', () => {
+	test( 'export-ignore paths and init cleanup targets are the same list', () => {
 		const ignored = fs
 			.readFileSync( path.join( root, '.gitattributes' ), 'utf8' )
 			.split( '\n' )
@@ -19,8 +19,8 @@ describe.runIf( inSkeleton )( 'skeleton-only files', () => {
 			.map( ( line ) => line.split( /\s+/ )[ 0 ].replace( /^\//, '' ) );
 
 		expect( ignored.length ).toBeGreaterThan( 0 );
-		expect( scaffoldConfig.cleanup.targets ).toEqual(
-			expect.arrayContaining( ignored )
+		expect( [ ...scaffoldConfig.cleanup.targets ].sort() ).toEqual(
+			ignored.sort()
 		);
 	} );
 } );

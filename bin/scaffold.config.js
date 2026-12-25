@@ -61,9 +61,9 @@ const path = require( 'path' );
 
 // plugin-elementary's own repository files, kept out of new projects. Removed on
 // first setup only (before .wp-scaffold.json exists): cleanup also runs on
-// re-init, and a project's own CODEOWNERS, SECURITY.md or issue forms live at
-// these paths. tests/js/starter-files.test.js checks this list against the
-// export-ignore paths in .gitattributes.
+// re-init, and a project's own CODEOWNERS, SECURITY.md, issue forms or docs
+// workflow live at these paths. tests/js/starter-files.test.js checks this list
+// against the export-ignore paths in .gitattributes.
 const SKELETON_REPO_FILES = [
 	'tests/js/starter-files.test.js',
 	'.gitattributes',
@@ -72,6 +72,7 @@ const SKELETON_REPO_FILES = [
 	'.github/ISSUE_TEMPLATE/config.yml',
 	'.github/ISSUE_TEMPLATE/feature.yml',
 	'.github/labels.yml',
+	'.github/workflows/documentation.yml',
 	'SECURITY.md',
 ];
 const firstSetup = ! fs.existsSync(
@@ -175,12 +176,36 @@ module.exports = {
 		marker: 'wp:example',
 		groups: [
 			// Content modeling.
-			capability( 'post-types', 'Post Types', 'Content', {
-				module: 'PostTypes',
-			} ),
-			capability( 'taxonomies', 'Taxonomies', 'Content', {
-				module: 'Taxonomies',
-			} ),
+			// The example taxonomies attach to the example post types, so removing
+			// post types also strips that link from the kept taxonomies.
+			capability(
+				'post-types',
+				'Post Types (linked to Taxonomies)',
+				'Content',
+				{
+					module: 'PostTypes',
+					strip: [
+						'inc/Modules/Taxonomies/ExampleTaxonomy.php',
+						'inc/Modules/Taxonomies/ExampleTaxonomyTwo.php',
+						'tests/php/TaxonomiesTest.php',
+					],
+				}
+			),
+			// The example post types list the example taxonomies as supported, so
+			// removing taxonomies also strips that link from the kept post types.
+			capability(
+				'taxonomies',
+				'Taxonomies (linked to Post Types)',
+				'Content',
+				{
+					module: 'Taxonomies',
+					strip: [
+						'inc/Modules/PostTypes/ExamplePostType.php',
+						'inc/Modules/PostTypes/ExamplePostTypeTwo.php',
+						'tests/php/PostTypesTest.php',
+					],
+				}
+			),
 
 			// Editor & Front-end.
 			capability( 'blocks', 'Blocks', 'Editor & Front-end', {
