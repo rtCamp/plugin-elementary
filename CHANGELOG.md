@@ -6,6 +6,52 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## [1.0.2](https://github.com/rtCamp/plugin-elementary/compare/v1.0.1...v1.0.2) (2026-12-25)
+
+
+### Fixed
+
+* **i18n:** include built JS strings in the POT and load script translations ([#98](https://github.com/rtCamp/plugin-elementary/issues/98)) ([f292c84](https://github.com/rtCamp/plugin-elementary/commit/f292c843f05152345619b568a2354b10fd5ea277))
+* **init:** drop the docs workflow and starter descriptions ([#95](https://github.com/rtCamp/plugin-elementary/issues/95)) ([8efe090](https://github.com/rtCamp/plugin-elementary/commit/8efe0901f2bbdee0c5deafa0fbb039e3cee6ffcb))
+* **init:** unlink example taxonomies when post-types is removed ([#82](https://github.com/rtCamp/plugin-elementary/issues/82)) ([8f68921](https://github.com/rtCamp/plugin-elementary/commit/8f68921c31149acdf888a855374cb584cc8c4344))
+* **release:** ship src/components in the release zip ([#83](https://github.com/rtCamp/plugin-elementary/issues/83)) ([0ef1525](https://github.com/rtCamp/plugin-elementary/commit/0ef1525c932695ff33e7e6c970da507628532d51))
+* **test:** derive the transient key length from the prefix ([#122](https://github.com/rtCamp/plugin-elementary/issues/122)) ([5ac0d5e](https://github.com/rtCamp/plugin-elementary/commit/5ac0d5ed2a3fb7e9bbdc9f307ab76c5867dba741))
+* **test:** run multisite tests in wp-env and reuse a running test env ([#96](https://github.com/rtCamp/plugin-elementary/issues/96)) ([e9af097](https://github.com/rtCamp/plugin-elementary/commit/e9af09790cc7ad047d5b76f32fe8b82fbb387b5a))
+
+
+### Changed
+
+* **deps-dev:** adopt rtcamp/wp-phpcs 2 ([#107](https://github.com/rtCamp/plugin-elementary/issues/107)) ([ab254c6](https://github.com/rtCamp/plugin-elementary/commit/ab254c66b9c2b1c714e5fd4c6302b4d6acb1fa69))
+* **deps-dev:** bump @babel/core from 7.29.19 to 7.29.21 ([#127](https://github.com/rtCamp/plugin-elementary/issues/127)) ([87b1c33](https://github.com/rtCamp/plugin-elementary/commit/87b1c330b5e6df0ffb426c5b4f66693369d64256))
+* **deps-dev:** bump @babel/core from 7.29.7 to 7.29.19 ([#88](https://github.com/rtCamp/plugin-elementary/issues/88)) ([e018895](https://github.com/rtCamp/plugin-elementary/commit/e0188951ec0e249067bbc276368f4cb915e22b32))
+* **deps-dev:** bump @wordpress/babel-preset-default ([8f7ffc7](https://github.com/rtCamp/plugin-elementary/commit/8f7ffc7361eabb51576564660c650044c446cc39))
+* **deps-dev:** bump @wordpress/babel-preset-default from 10.1.0 to 10.4.1 ([#146](https://github.com/rtCamp/plugin-elementary/issues/146)) ([8f7ffc7](https://github.com/rtCamp/plugin-elementary/commit/8f7ffc7361eabb51576564660c650044c446cc39))
+* **deps-dev:** bump @wordpress/browserslist-config from 7.0.0 to 7.4.1 ([#130](https://github.com/rtCamp/plugin-elementary/issues/130)) ([7c1e230](https://github.com/rtCamp/plugin-elementary/commit/7c1e2309eb9cfc4f423f8d52c591d659a2000595))
+* **deps-dev:** bump @wordpress/env from 12.3.0 to 12.4.1 ([#149](https://github.com/rtCamp/plugin-elementary/issues/149)) ([91daa0d](https://github.com/rtCamp/plugin-elementary/commit/91daa0d4e596a692e05fee315cf4509e161219e1))
+* **deps-dev:** bump @wordpress/eslint-plugin from 27.0.0 to 30.0.1 ([#128](https://github.com/rtCamp/plugin-elementary/issues/128)) ([5a3d2ae](https://github.com/rtCamp/plugin-elementary/commit/5a3d2ae2d2bcacad9a2a596dab8f1d91a902c381))
+* **deps-dev:** bump browserslist from 4.29.2 to 4.29.6 ([#89](https://github.com/rtCamp/plugin-elementary/issues/89)) ([0bc21f2](https://github.com/rtCamp/plugin-elementary/commit/0bc21f20bad520abb9d7d3c26e019295544cb7d1))
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#109](https://github.com/rtCamp/plugin-elementary/issues/109)) ([9273993](https://github.com/rtCamp/plugin-elementary/commit/927399390266db6cd47af2c7847767f901d06d43))
+* **deps-dev:** bump eslint-import-resolver-typescript ([f537c1b](https://github.com/rtCamp/plugin-elementary/commit/f537c1b4bee5eba6be0cee0b88cd24c92c577671))
+* **deps-dev:** bump eslint-import-resolver-typescript from 4.4.5 to 4.4.6 ([#144](https://github.com/rtCamp/plugin-elementary/issues/144)) ([f537c1b](https://github.com/rtCamp/plugin-elementary/commit/f537c1b4bee5eba6be0cee0b88cd24c92c577671))
+* **deps-dev:** bump eslint-plugin-jest from 29.17.5 to 29.18.2 ([#145](https://github.com/rtCamp/plugin-elementary/issues/145)) ([304406b](https://github.com/rtCamp/plugin-elementary/commit/304406bd452f004bd7dccd90b6cc93641ffdca67))
+* **deps-dev:** bump lint-staged from 17.6.2 to 17.7.1 ([#148](https://github.com/rtCamp/plugin-elementary/issues/148)) ([fd894a4](https://github.com/rtCamp/plugin-elementary/commit/fd894a41c6ab50047be613556e0f6541a1425b4f))
+* **deps-dev:** bump phpstan/extension-installer from 1.4.3 to 1.4.4 ([#114](https://github.com/rtCamp/plugin-elementary/issues/114)) ([fb1056c](https://github.com/rtCamp/plugin-elementary/commit/fb1056c56b69de5edfe3988495b78fbbaa7b16da))
+* **deps-dev:** bump phpstan/phpstan-deprecation-rules ([7763f86](https://github.com/rtCamp/plugin-elementary/commit/7763f86e12d69658916914b1c87534c893966d10))
+* **deps-dev:** bump phpstan/phpstan-deprecation-rules from 2.0.5 to 2.0.7 ([#115](https://github.com/rtCamp/plugin-elementary/issues/115)) ([7763f86](https://github.com/rtCamp/plugin-elementary/commit/7763f86e12d69658916914b1c87534c893966d10))
+* **deps-dev:** bump phpstan/phpstan-phpunit from 2.1.1 to 2.1.11 ([#120](https://github.com/rtCamp/plugin-elementary/issues/120)) ([65581c1](https://github.com/rtCamp/plugin-elementary/commit/65581c1bcf39fb399d2c64268a567ccdf855cfbf))
+* **deps-dev:** bump terser from 5.51.2 to 5.51.4 ([#110](https://github.com/rtCamp/plugin-elementary/issues/110)) ([af0e166](https://github.com/rtCamp/plugin-elementary/commit/af0e166a0f5fafd9d972c99b96fb7d59475f40e0))
+* **deps-dev:** bump webpack-dev-server from 6.0.0 to 6.4.1 ([#132](https://github.com/rtCamp/plugin-elementary/issues/132)) ([439e3d9](https://github.com/rtCamp/plugin-elementary/commit/439e3d974bd088b4c7bd6f62b3aa254da6d52d90))
+* **deps-dev:** bump wp-phpunit/wp-phpunit from 7.1.3 to 7.2.0 ([#121](https://github.com/rtCamp/plugin-elementary/issues/121)) ([bb68ded](https://github.com/rtCamp/plugin-elementary/commit/bb68dedf9295ac38b7b70f1144420791c20bc95e))
+* **deps-dev:** move to @rtcamp/eslint-config 2 and its Jest entry ([#84](https://github.com/rtCamp/plugin-elementary/issues/84)) ([2deec1a](https://github.com/rtCamp/plugin-elementary/commit/2deec1a9e9ce6f436a831845d3b3a5a9ffa5d218))
+* **deps:** bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 ([#142](https://github.com/rtCamp/plugin-elementary/issues/142)) ([0a1047f](https://github.com/rtCamp/plugin-elementary/commit/0a1047f6accd198889ebb7a11466afcb0863ab0f))
+* **deps:** bump amannn/action-semantic-pull-request ([2918ecf](https://github.com/rtCamp/plugin-elementary/commit/2918ecf5b6b0db0f3695655ff0eff3fed1c4a5e0))
+* **deps:** bump amannn/action-semantic-pull-request from 6.1.1 to 6.1.4 ([#104](https://github.com/rtCamp/plugin-elementary/issues/104)) ([2918ecf](https://github.com/rtCamp/plugin-elementary/commit/2918ecf5b6b0db0f3695655ff0eff3fed1c4a5e0))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.3 ([#119](https://github.com/rtCamp/plugin-elementary/issues/119)) ([5fdb536](https://github.com/rtCamp/plugin-elementary/commit/5fdb536a9c9f5f117bb11efd1e8b8da57c747b75))
+* **deps:** bump googleapis/release-please-action from 5.0.3 to 5.0.4 ([#143](https://github.com/rtCamp/plugin-elementary/issues/143)) ([4b50a8d](https://github.com/rtCamp/plugin-elementary/commit/4b50a8d3af2b9d915adcea51517b2aa89f1033cc))
+* **deps:** bump postcss-selector-parser ([#137](https://github.com/rtCamp/plugin-elementary/issues/137)) ([79f68ec](https://github.com/rtCamp/plugin-elementary/commit/79f68ecd571de89ea7f026bc7f7f524f79156ac7))
+* **deps:** match package versions with theme-elementary and WordPress 6.9 ([#138](https://github.com/rtCamp/plugin-elementary/issues/138)) ([447a40b](https://github.com/rtCamp/plugin-elementary/commit/447a40b3ec3abe149e962dd626041682c327c50f))
+* require WordPress 6.9 or newer ([#136](https://github.com/rtCamp/plugin-elementary/issues/136)) ([11d7251](https://github.com/rtCamp/plugin-elementary/commit/11d72516042636508253cc56614e46c81f4b0521))
+
 ## [1.0.1](https://github.com/rtCamp/plugin-elementary/compare/v1.0.0...v1.0.1) (2026-11-12)
 
 
