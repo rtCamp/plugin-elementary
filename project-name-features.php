@@ -9,7 +9,7 @@
  *
  * Plugin Name:       Project Name Features
  * Plugin URI:        https://rtcamp.com
- * Description:       All backend functionality: post types, taxonomies, blocks, REST endpoints, settings, shortcodes, and custom roles.
+ * Description:       Project Name features plugin, built on rtCamp plugin-elementary.
  * x-release-please-start-version
  * Version:           1.0.1
  * x-release-please-end

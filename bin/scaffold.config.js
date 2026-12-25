@@ -61,9 +61,9 @@ const path = require( 'path' );
 
 // plugin-elementary's own repository files, kept out of new projects. Removed on
 // first setup only (before .wp-scaffold.json exists): cleanup also runs on
-// re-init, and a project's own CODEOWNERS, SECURITY.md or issue forms live at
-// these paths. tests/js/starter-files.test.js checks this list against the
-// export-ignore paths in .gitattributes.
+// re-init, and a project's own CODEOWNERS, SECURITY.md, issue forms or docs
+// workflow live at these paths. tests/js/starter-files.test.js checks this list
+// against the export-ignore paths in .gitattributes.
 const SKELETON_REPO_FILES = [
 	'tests/js/starter-files.test.js',
 	'.gitattributes',
@@ -72,6 +72,7 @@ const SKELETON_REPO_FILES = [
 	'.github/ISSUE_TEMPLATE/config.yml',
 	'.github/ISSUE_TEMPLATE/feature.yml',
 	'.github/labels.yml',
+	'.github/workflows/documentation.yml',
 	'SECURITY.md',
 ];
 const firstSetup = ! fs.existsSync(
