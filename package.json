@@ -1,6 +1,6 @@
 {
   "name": "project-name-features",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Project Name features plugin, built on rtCamp plugin-elementary.",
   "private": true,
   "author": "rtCamp",
