@@ -18,4 +18,14 @@ use WP_UnitTestCase;
  */
 abstract class TestCase extends WP_UnitTestCase {
 
+	/**
+	 * Empty WordPress' admin menu globals so a test registers pages from scratch.
+	 */
+	protected function reset_admin_menu(): void {
+		// phpcs:disable WordPress.WP.GlobalVariablesOverride.Prohibited -- Test isolation.
+		$GLOBALS['menu']             = [];
+		$GLOBALS['submenu']          = [];
+		$GLOBALS['admin_page_hooks'] = [];
+		// phpcs:enable WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
 }

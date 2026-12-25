@@ -38,7 +38,7 @@ Modules\Cron::class,
 // wp:example:cron:end
 ```
 
-On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), and the example post types and their test (`taxonomies`: the link to the example taxonomies). CI workflows use `wp:ci:<key>`.
+On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), the example post types and their test (`taxonomies`: the link to the example taxonomies), and `uninstall.php` with `tests/php/UninstallTest.php` (`settings`, `roles` and `cron`: the stored options, the role and the scheduled event). CI workflows use `wp:ci:<key>`.
 
 Rules that keep init working for every downstream project:
 
@@ -175,7 +175,4 @@ Keep implementation follow-ups out of documentation pull requests; record each w
 
 - **Scaffold wiring targets:** `wp/rest` and `wp/cli` suggest `inc/Modules/Rest.php` and `inc/Modules/Cli.php`, but this skeleton's modules are `REST.php` and `CLI.php`, which are different files on case-sensitive filesystems. Keep the uppercase names (they match WordPress acronym style and the framework's `AbstractRESTController` / `CLICommand`); the skill adapts, and CLI users edit the existing file. Fix upstream in wp-tooling.
 - **Block scaffolder:** `npm run create:block` writes meta blocks to `src/blocks/meta-blocks/`, which `Assets::STATIC_BLOCKS` cannot register.
-- **Dangling references:** `PluginSetup::deactivate()` mentions a root `uninstall.php` and `Util::get_data()` reads `inc/data/`; neither ships.
-- **Stale wording:** `.npmrc` still calls `wp-tooling` a private repository, and `bin/init.js` suggests the pilot `npm install --install-links`.
-- **Lockfile URLs:** `package-lock.json` resolves `@rtcamp/*` over `git+ssh://`. Confirm a clean `npm ci` works for a developer without a GitHub SSH key.
 - **Starter install commands after init:** `README.md`, `docs/getting-started.md` and this file name the starter's Composer package, which is also the init identity token `source.package`, so a generated plugin's `composer create-project` commands name its own `<slug>-features` package, which does not exist on Packagist. Capitalised `rtCamp/plugin-elementary` links (`docs/getting-started.md`, `CHANGELOG.md`) are not rewritten and keep pointing at the starter. Decide whether init should drop these starter-only sections.

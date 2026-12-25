@@ -229,15 +229,23 @@ module.exports = {
 			} ),
 			capability( 'cron', 'Cron Jobs', 'APIs & Automation', {
 				module: 'Cron',
-				strip: [ 'inc/Core/PluginSetup.php' ],
+				strip: [
+					'inc/Core/PluginSetup.php',
+					'uninstall.php',
+					'tests/php/UninstallTest.php',
+				],
 			} ),
 
 			// Admin.
 			capability( 'settings', 'Settings Pages', 'Admin', {
 				module: 'Settings',
+				strip: [ 'uninstall.php', 'tests/php/UninstallTest.php' ],
 			} ),
 			capability( 'admin', 'Admin Pages', 'Admin', { module: 'Admin' } ),
-			capability( 'roles', 'User Roles', 'Admin', { module: 'Roles' } ),
+			capability( 'roles', 'User Roles', 'Admin', {
+				module: 'Roles',
+				strip: [ 'uninstall.php', 'tests/php/UninstallTest.php' ],
+			} ),
 
 			// Utilities: usage examples for the wp-primitives services. Logger is shown
 			// in inc/Core/PluginSetup.php instead, so it survives any selection.
