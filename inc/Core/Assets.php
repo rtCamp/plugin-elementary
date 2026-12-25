@@ -247,8 +247,8 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	 * register_block_type() takes the textdomain from block.json, and WordPress
 	 * 6.9+ finds the JSON files in the path load_plugin_textdomain() registers.
 	 *
-	 * @param string $handle   Script handle.
-	 * @param string $filename Asset path relative to assets/build, without the extension.
+	 * @param non-empty-string $handle   Script handle.
+	 * @param string           $filename Asset path relative to assets/build, without the extension.
 	 *
 	 * @return bool Whether the script was registered.
 	 */
