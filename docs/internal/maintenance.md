@@ -38,7 +38,7 @@ Modules\Cron::class,
 // wp:example:cron:end
 ```
 
-On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), the example post types and their test (`taxonomies`: the link to the example taxonomies), and `uninstall.php` with `tests/php/UninstallTest.php` (`settings` and `roles`: the stored options and the role). CI workflows use `wp:ci:<key>`.
+On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), the example post types and their test (`taxonomies`: the link to the example taxonomies), and `uninstall.php` with `tests/php/UninstallTest.php` (`settings`, `roles` and `cron`: the stored options, the role and the scheduled event). CI workflows use `wp:ci:<key>`.
 
 Rules that keep init working for every downstream project:
 

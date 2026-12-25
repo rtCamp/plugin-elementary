@@ -39,13 +39,16 @@ function run_uninstaller(): void {
  */
 function uninstall(): void {
 	delete_option( 'project_name_features_version' );
-	// wp:example:settings
+	// wp:example:settings.
 	delete_option( 'project_name_features_example_text' );
-	// wp:example:settings:end
-	// wp:example:roles
+	// wp:example:settings:end.
+	// wp:example:roles.
 	delete_option( 'project_name_content_editor_role_version' );
 	remove_role( 'project_name_content_editor' );
-	// wp:example:roles:end
+	// wp:example:roles:end.
+	// wp:example:cron.
+	wp_clear_scheduled_hook( 'project_name_features_daily_cleanup' );
+	// wp:example:cron:end.
 }
 
 run_uninstaller();

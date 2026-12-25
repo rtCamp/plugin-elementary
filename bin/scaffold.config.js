@@ -229,7 +229,11 @@ module.exports = {
 			} ),
 			capability( 'cron', 'Cron Jobs', 'APIs & Automation', {
 				module: 'Cron',
-				strip: [ 'inc/Core/PluginSetup.php' ],
+				strip: [
+					'inc/Core/PluginSetup.php',
+					'uninstall.php',
+					'tests/php/UninstallTest.php',
+				],
 			} ),
 
 			// Admin.
