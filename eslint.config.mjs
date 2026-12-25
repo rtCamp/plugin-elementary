@@ -1,10 +1,11 @@
 /**
  * rtCamp shared ESLint flat config.
  *
- * Extends `@rtcamp/eslint-config` (which bundles `@wordpress/eslint-plugin`,
- * eslint-comments and the jest config for test files) with project ignores.
+ * Extends the Jest entry of `@rtcamp/eslint-config` (which bundles
+ * `@wordpress/eslint-plugin`, eslint-comments and the Jest rules for test files)
+ * with project ignores.
  */
-import rtCampConfig from '@rtcamp/eslint-config';
+import rtCampConfig from '@rtcamp/eslint-config/jest';
 
 export default [
 	...rtCampConfig,
