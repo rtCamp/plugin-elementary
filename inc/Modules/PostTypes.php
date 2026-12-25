@@ -2,7 +2,7 @@
 /**
  * Post Types module.
  *
- * Groups all custom post type classes so Main is decoupled from individual registrations.
+ * Groups all custom post type classes.
  * To add a new post type: create it in PostTypes/ and add the class-string here.
  *
  * @package Project_Name\Features

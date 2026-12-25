@@ -22,6 +22,18 @@ updates:
     versioning-strategy: increase
     labels:
       - Dependencies
+    ignore:
+      # Keep on WP 6.9 core versions.
+      - dependency-name: "@wordpress/block-editor"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/blocks"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/i18n"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/interactivity"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "@wordpress/server-side-render"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: composer
     directory: '/'

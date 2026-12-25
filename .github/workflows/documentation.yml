@@ -1,8 +1,8 @@
 name: Documentation
 
-# Builds docs/ into a Docusaurus site with the shared rtCamp builder and
-# publishes it to GitHub Pages from the supported v2 branch. Pull requests build
-# only. Maintainer notes: docs/internal/maintenance.md#documentation-publishing
+# Builds docs/ into a Docusaurus site and publishes it to GitHub Pages from
+# main. Pull requests only build. Maintainer notes:
+# docs/internal/maintenance.md#documentation-publishing
 
 on:
   push:
@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   build:
-    # Generated plugins inherit this file; only the skeleton repository builds its docs site.
+    # Skeleton-only: init removes this file from generated plugins. The guard keeps forks from building the site.
     if: github.repository == 'rtCamp/plugin-elementary'
     name: Build documentation
     runs-on: ubuntu-latest
@@ -67,7 +67,7 @@ jobs:
         if: >-
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
           github.ref_type == 'branch' && github.ref_name == 'main'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ steps.docs.outputs.build-directory }}
           include-hidden-files: true

@@ -2,9 +2,8 @@
 /**
  * Example: cache an expensive query with the framework Cache utility.
  *
- * Demonstrates {@see \rtCamp\WPPrimitives\Utils\Cache}: a per-plugin namespaced
- * cache, `remember()` to compute-once-and-reuse, and group invalidation on
- * content changes. Swap the query for your own expensive work.
+ * Shows {@see \rtCamp\WPPrimitives\Utils\Cache} namespacing, `remember()` and
+ * group invalidation. Swap the query for your own expensive work.
  *
  * @package Project_Name\Features
  */
@@ -27,8 +26,7 @@ final class ExampleCache implements Registrable {
 	private const GROUP = 'queries';
 
 	/**
-	 * Framework cache, namespaced to this plugin so its groups can never
-	 * collide with another consumer's.
+	 * Framework cache, namespaced to this plugin.
 	 *
 	 * @var Cache
 	 */
@@ -43,9 +41,6 @@ final class ExampleCache implements Registrable {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * Invalidate the cached query whenever content changes, so it can never
-	 * go stale.
 	 */
 	public function register_hooks(): void {
 		add_action( 'save_post', [ $this, 'flush' ] );
@@ -53,8 +48,8 @@ final class ExampleCache implements Registrable {
 	}
 
 	/**
-	 * IDs of the most recent published posts. Computed at most once per cache
-	 * window and reused on every later call until invalidated.
+	 * IDs of the most recent published posts, cached until a post changes or
+	 * the entry expires.
 	 *
 	 * @return int[] Post IDs.
 	 */

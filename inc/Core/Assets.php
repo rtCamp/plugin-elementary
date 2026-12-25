@@ -15,21 +15,18 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 
 /**
  * Class - Assets
- *
- * Extends the framework's AssetLoader to register the plugin's own assets.
  */
 final class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
-	 * Asset handle prefix, namespacing this plugin's handles. Overrides the
-	 * framework default; read by AssetLoader::handle().
+	 * Asset handle prefix, read by AssetLoader::handle().
 	 */
 	public const HANDLE_PREFIX = 'project-name-features-';
 
 	/**
-	 * Static blocks to register (build dir names, no render_callback needed).
+	 * Static blocks to register, by directory name under assets/build/blocks/.
 	 *
-	 * Dynamic blocks are registered via their own AbstractBlock subclasses.
+	 * Dynamic blocks register themselves through AbstractBlock subclasses.
 	 */
 	private const STATIC_BLOCKS = [
 		// wp:example:blocks
@@ -52,9 +49,8 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	}
 
 	/**
-	 * Whether Tailwind CSS is enabled. Resolved at enqueue time (not in the
-	 * constructor) so the project_name_features_tailwind_enabled filter can be
-	 * added by themes/plugins that load after this one.
+	 * Whether Tailwind CSS is enabled. Checked at enqueue time so themes and
+	 * plugins that load later can still filter it.
 	 */
 	private function is_tailwind_enabled(): bool {
 		return (bool) apply_filters( 'project_name_features_tailwind_enabled', PROJECT_NAME_FEATURES_ENABLE_TAILWIND );
@@ -75,12 +71,9 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Enqueue the BrowserSync client script for local live reload.
 	 *
-	 * Only runs in the `local` environment, while HMR is on (ENABLE_HMR in
-	 * .env.local, the master switch honoured by webpack and PHP alike) and not
-	 * disabled via DISABLE_BS. The client URL is derived from the site URL and the
-	 * BrowserSync port (BS_PORT in .env.local, default 3003), or taken verbatim
-	 * from the PROJECT_NAME_FEATURES_BROWSER_SYNC_URL constant when defined (for
-	 * custom ports or remote/proxied setups).
+	 * Runs only in the `local` environment, with HMR on and DISABLE_BS off.
+	 * Define PROJECT_NAME_FEATURES_BROWSER_SYNC_URL to override the client URL
+	 * (for remote or proxied setups).
 	 */
 	public function enqueue_browser_sync(): void {
 		if ( 'local' !== wp_get_environment_type() || ! $this->is_hmr_enabled() || $this->is_browser_sync_disabled() ) {
@@ -101,14 +94,8 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	}
 
 	/**
-	 * Read the BrowserSync port from .env.local (BS_PORT), defaulting to 3003.
-	 *
-	 * Keeps the enqueued client URL in sync with the port webpack/BrowserSync
-	 * actually bind to, which is read from the same .env.local on the build side.
-	 * Falls back to the default when BS_PORT is absent or not a valid TCP port
-	 * (1–65535).
-	 *
-	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
+	 * Read the BrowserSync port from BS_PORT in .env.local, which webpack also
+	 * reads. Falls back to 3003 when it is missing or not a valid port.
 	 *
 	 * @return int BrowserSync port.
 	 */
@@ -130,13 +117,8 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Whether HMR (BrowserSync live reload) is enabled via ENABLE_HMR in .env.local.
 	 *
-	 * Master switch for both sides: webpack only starts the BrowserSync server,
-	 * and PHP only enqueues its client, when this is on. Defaults ON when the key
-	 * is absent. Off values are `0`, `false`, `no`, and `off` (case-insensitive).
-	 * DISABLE_BS still works as a finer client-only override. Toggle it from
-	 * `npm run init` (manage mode) or by editing .env.local directly.
-	 *
-	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
+	 * Webpack reads the same switch. On when the key is absent; `0`, `false`,
+	 * `no` and `off` turn it off.
 	 *
 	 * @return bool True when HMR is enabled.
 	 */
@@ -151,14 +133,10 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	}
 
 	/**
-	 * Whether BrowserSync is disabled via DISABLE_BS in .env.local.
+	 * Whether BrowserSync is disabled via DISABLE_BS in .env.local (`1`, `true`,
+	 * `yes` or `on`).
 	 *
-	 * Disabling prevents PHP from enqueuing the BrowserSync client script. The
-	 * BrowserSync server still starts (webpack still runs it), but the browser
-	 * won't connect to it. Truthy values are `1`, `true`, `yes`, and `on`
-	 * (case-insensitive); anything else (or an absent key) keeps it enabled.
-	 *
-	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
+	 * This only skips the client script; webpack still starts the server.
 	 *
 	 * @return bool True when BrowserSync should be disabled.
 	 */
@@ -173,12 +151,7 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	}
 
 	/**
-	 * Read a single key's value from .env.local.
-	 *
-	 * Returns the trimmed value (without surrounding single/double quotes) for
-	 * the given key, or null when the file is unreadable or the key is absent.
-	 *
-	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
+	 * Read a key from .env.local, without surrounding quotes. Local development only.
 	 *
 	 * @param string $key Environment variable name to read.
 	 *
@@ -205,8 +178,6 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
 	 * Register static blocks.
-	 *
-	 * Dynamic blocks self-register via their AbstractBlock subclass.
 	 */
 	public function register_blocks(): void {
 		$blocks_dir = $this->base_dir . 'assets/build/blocks/';
@@ -221,11 +192,9 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
 	 * Register assets for the frontend.
-	 *
-	 * Assets are registered once centrally and enqueued in modules that need them.
 	 */
 	public function register_assets(): void {
-		$this->register_script( $this->handle( 'frontend' ), 'js/main' );
+		$this->register_translated_script( $this->handle( 'frontend' ), 'js/main' );
 		$this->register_style( $this->handle( 'frontend' ), 'css/main' );
 
 		wp_enqueue_script( $this->handle( 'frontend' ) );
@@ -241,21 +210,19 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 	 * Register assets for the admin.
 	 */
 	public function register_admin_assets(): void {
-		$this->register_script( $this->handle( 'admin' ), 'js/admin' );
+		$this->register_translated_script( $this->handle( 'admin' ), 'js/admin' );
 		$this->register_style( $this->handle( 'admin' ), 'css/admin' );
 	}
 
 	/**
 	 * Register assets for the block editor.
 	 *
-	 * The editor entry is optional: webpack only emits `js/editor` and
-	 * `css/editor` once `src/js/editor.js` / `src/css/editor.scss` exist. Register
-	 * only what the build produced, so a project without an editor entry does
-	 * not raise an "Asset file is missing" notice on every editor load.
+	 * Webpack only builds the editor entry once `src/js/editor.js` or
+	 * `src/css/editor.scss` exists, so register only what was built.
 	 */
 	public function register_editor_assets(): void {
 		if ( $this->has_asset( 'js/editor', 'js' ) ) {
-			$this->register_script( $this->handle( 'editor' ), 'js/editor' );
+			$this->register_translated_script( $this->handle( 'editor' ), 'js/editor' );
 		}
 
 		if ( $this->has_asset( 'css/editor', 'css' ) ) {
@@ -270,5 +237,32 @@ final class Assets extends AssetLoader implements Registrable, Shareable {
 		if ( $this->register_script_module( '@project-name-features/module', 'js/modules/module', [ '@wordpress/interactivity' ] ) ) {
 			wp_enqueue_script_module( '@project-name-features/module' );
 		}
+	}
+
+	/**
+	 * Register a classic script and point it at the plugin's JS translations.
+	 *
+	 * Translations are only set when the script depends on wp-i18n, so a script
+	 * without strings doesn't pull in wp-i18n. Block scripts don't need this:
+	 * register_block_type() takes the textdomain from block.json, and WordPress
+	 * 6.9+ finds the JSON files in the path load_plugin_textdomain() registers.
+	 *
+	 * @param string $handle   Script handle.
+	 * @param string $filename Asset path relative to assets/build, without the extension.
+	 *
+	 * @return bool Whether the script was registered.
+	 */
+	private function register_translated_script( string $handle, string $filename ): bool {
+		if ( ! $this->register_script( $handle, $filename ) ) {
+			return false;
+		}
+
+		$script = wp_scripts()->query( $handle );
+
+		if ( $script instanceof \_WP_Dependency && in_array( 'wp-i18n', $script->deps, true ) ) {
+			wp_set_script_translations( $handle, 'project-name-features', $this->base_dir . 'languages' );
+		}
+
+		return true;
 	}
 }

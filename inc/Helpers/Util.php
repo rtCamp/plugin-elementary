@@ -2,11 +2,7 @@
 /**
  * General-purpose plugin utility helpers.
  *
- * Stateless: final + private constructor, used statically only.
- *
- * The service accessors (logger / encryption / templates) return the plugin's
- * shared framework service from the container, so callers use the framework
- * API directly with no extra wrapping:
+ * The service accessors return the plugin's shared framework services:
  *
  *   Util::logger()->info( 'Cache warmed', [ 'items' => 42 ] );
  *   $cipher = Util::encryption()->encrypt( $secret );
@@ -33,7 +29,7 @@ use Project_Name\Features\Main;
 final class Util {
 
 	/**
-	 * Disallow instantiation - this class only exposes static helpers.
+	 * Static helpers only; no instances.
 	 */
 	private function __construct() {}
 

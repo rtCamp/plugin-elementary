@@ -2,11 +2,6 @@
 /**
  * Tests for the Admin module and its example admin page.
  *
- * Runs under real WordPress (wp-env): register_page() actually registers the
- * submenu with WordPress' admin-menu globals, so assertions read those globals.
- * add_submenu_page() gates on the current user's capability, so an
- * administrator is set up in set_up().
- *
  * @package Project_Name\Features
  */
 
@@ -34,8 +29,8 @@ final class AdminTest extends TestCase {
 	private const PARENT = 'tools.php';
 
 	/**
-	 * Admin pages register only in admin context and gate on capability, so
-	 * set up an administrator and clean admin-menu globals.
+	 * Log in an administrator (add_submenu_page() checks capability) and reset
+	 * the admin-menu globals.
 	 */
 	public function set_up(): void {
 		parent::set_up();

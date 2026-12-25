@@ -13,15 +13,11 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
 
 /**
  * Class - CLI
- *
- * Registers WP-CLI commands for the plugin.
  */
 final class CLI implements ConditionallyRegistrable {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * Skip registration entirely when not running under WP-CLI.
 	 */
 	public function can_register(): bool {
 		return defined( 'WP_CLI' ) && WP_CLI;

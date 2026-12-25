@@ -1,6 +1,6 @@
 <?php
 /**
- * Handles efficient plugin template loading (and overriding from themes).
+ * Plugin template loading, with theme overrides.
  *
  * @package Project_Name\Features
  */
@@ -15,11 +15,8 @@ use rtCamp\WPPrimitives\TemplateLoader;
 /**
  * Class - Templates
  *
- * The plugin's template loader: ships template parts the active theme can
- * override (child theme > parent theme > plugin). Extends the framework
- * TemplateLoader and is shared through the container, mirroring the Assets
- * loader. Access it from anywhere via Helpers\Util::templates(), e.g.
- * Util::templates()->render( $slug ) or Util::templates()->get( $slug ).
+ * Template parts the active theme can override (child theme > parent theme >
+ * plugin). Use it via Util::templates()->render( $slug ) or ->get( $slug ).
  */
 final class Templates extends TemplateLoader implements Shareable {
 

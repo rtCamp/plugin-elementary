@@ -2,9 +2,8 @@
 /**
  * Tests for the CLI module and the Healthcheck command.
  *
- * WP_CLI is generally not defined under the test runner, so run() is never
- * invoked here; the command contract is asserted via reflection and static
- * accessors only.
+ * WP_CLI isn't defined under PHPUnit, so run() is checked by reflection and
+ * never called.
  *
  * @package Project_Name\Features
  */
@@ -58,8 +57,6 @@ final class CLITest extends TestCase {
 
 	/**
 	 * run() exists as a static method with the documented signature.
-	 *
-	 * Asserted via reflection so WP_CLI:: calls inside the body never fire.
 	 */
 	public function test_run_has_expected_static_signature(): void {
 		$method = new ReflectionMethod( Healthcheck::class, 'run' );
@@ -101,7 +98,6 @@ final class CLITest extends TestCase {
 	 * The module skips registration when not running under WP-CLI.
 	 */
 	public function test_module_does_not_register_outside_wp_cli(): void {
-		// WP_CLI is not defined under the PHPUnit runner.
 		$this->assertFalse( ( new CLI() )->can_register() );
 	}
 }

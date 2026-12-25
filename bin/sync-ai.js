@@ -3,11 +3,8 @@
 /* eslint no-console: 0 */
 
 /**
- * Thin wrapper around the framework's sync tool.
- *
- * Runs vendor/rtcamp/wp-primitives/bin/sync-ai-instructions.js if the framework
- * is installed, otherwise skips cleanly (for example before `composer install`
- * has fetched it). Forwards any arguments, so `npm run sync-ai -- --check` works.
+ * Runs the framework's sync-ai-instructions.js, or skips if wp-primitives isn't
+ * installed yet. Arguments are forwarded: `npm run sync-ai -- --check`.
  */
 
 const fs = require( 'fs' );

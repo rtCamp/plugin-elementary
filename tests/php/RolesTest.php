@@ -2,10 +2,8 @@
 /**
  * Tests for the Roles module and its example custom role.
  *
- * Runs under real WordPress (wp-env): maybe_update_role() actually registers
- * the role and writes its version option, so assertions go through get_role()
- * and get_option(). Roles live in an in-memory singleton that is not rolled
- * back per test, so the role is removed in tear_down().
+ * Roles live in an in-memory singleton that isn't rolled back per test, so
+ * tear_down() removes the role.
  *
  * @package Project_Name\Features
  */
@@ -34,8 +32,7 @@ final class RolesTest extends TestCase {
 	private const VERSION_KEY = 'project_name_content_editor_role_version';
 
 	/**
-	 * maybe_update_role() runs on admin_init and the role lives in an in-memory
-	 * singleton, so set up an administrator context.
+	 * Log in an administrator and reset the admin-menu globals.
 	 */
 	public function set_up(): void {
 		parent::set_up();
