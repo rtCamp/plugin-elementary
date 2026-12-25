@@ -35,9 +35,9 @@ final class ExampleDynamicBlock extends AbstractBlock {
 	/**
 	 * {@inheritDoc}
 	 *
-	 * @param array     $attributes Block attributes.
-	 * @param string    $content Block inner content.
-	 * @param \WP_Block $block Full block instance.
+	 * @param array<string, mixed> $attributes Block attributes.
+	 * @param string               $content    Block inner content.
+	 * @param \WP_Block            $block      Full block instance.
 	 *
 	 * @return string Rendered block HTML.
 	 */
