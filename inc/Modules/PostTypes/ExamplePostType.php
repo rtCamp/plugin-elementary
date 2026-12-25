@@ -27,14 +27,14 @@ final class ExamplePostType extends AbstractPostType {
 	 * {@inheritDoc}
 	 */
 	public function get_singular_label(): string {
-		return __( 'Post Type Label', 'project-name-features' ) ?: 'Post Type Label';
+		return __( 'Post Type Label', 'project-name-features' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function get_plural_label(): string {
-		return __( 'Post Type Labels', 'project-name-features' ) ?: 'Post Type Labels';
+		return __( 'Post Type Labels', 'project-name-features' );
 	}
 
 	/**

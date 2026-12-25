@@ -42,14 +42,14 @@ final class ExampleTaxonomy extends AbstractTaxonomy {
 	 * {@inheritDoc}
 	 */
 	public function get_singular_label(): string {
-		return __( 'Taxonomy Label', 'project-name-features' ) ?: 'Taxonomy Label';
+		return __( 'Taxonomy Label', 'project-name-features' );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function get_plural_label(): string {
-		return __( 'Taxonomy Labels', 'project-name-features' ) ?: 'Taxonomy Labels';
+		return __( 'Taxonomy Labels', 'project-name-features' );
 	}
 
 	/**
