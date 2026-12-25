@@ -54,6 +54,7 @@ Run the focused test first, then the full set before opening a pull request.
 # PHP tests — run inside the wp-env test environment (started on demand).
 npm run test:php -- --filter ShortcodesTest   # one test class
 npm run test:php                              # the whole suite
+npm run test:php:multisite                    # the whole suite on multisite
 
 # PHP style and static analysis — run on the host (PHP 8.2+).
 composer lint          # PHPCS (rtCampWP ruleset)
@@ -67,7 +68,7 @@ npm run lint:css
 npm run lint:package-json
 ```
 
-`npm run test:php` needs `npm run wp-env start` first; its `pretest` step runs `composer install` inside the container when `vendor/` is missing. `composer test` expects a WordPress test library on the host and is not the supported route.
+`npm run test:php` starts the test environment unless it is already up with its database ready, and runs `composer install` inside it when `composer.lock` is newer than `vendor/autoload.php` or `vendor/bin/phpunit` is missing. A running environment is reused as it is, so restart it with `npm run wp-env start -- --config=.wp-env.tests.json` after editing `.wp-env.tests.json`. `npm run test:php:multisite` runs the same suite with `WP_MULTISITE=1`. `composer test` and `composer test-multisite` expect a WordPress test library on the host and are not the supported route.
 
 **Coverage:** start the environment with Xdebug, then run the coverage script. The HTML report is written to `coverage/`.
 
@@ -154,7 +155,7 @@ Classic scripts read their JSON from `languages/` on every supported WordPress v
 | `wp-env start` reports a port in use | Another site or the block dev server holds 8888/8889. Stop it or set `WP_ENV_PORT` for the environment you start. |
 | `localhost:8888` shows a webpack 404 page instead of WordPress | `BLOCKS_DEV_SERVER_PORT` in `.env.local` is set to 8888, the `wp-env` site's port. Set it back to 8886 (or another free port) and restart `npm start`. |
 | `npm start` fails with `EADDRINUSE` | Another dev server already holds the block dev server's port; stop it or set `BLOCKS_DEV_SERVER_PORT` in `.env.local`. |
-| `npm run test:php` cannot connect | The environment is not running. Run `npm run wp-env start` and retry. |
+| `npm run test:php` cannot connect | The test environment did not start. Check that Docker is running, then run `npm run wp-env start -- --config=.wp-env.tests.json` and retry. |
 | Admin notice: "The Composer autoloader was not found" | `vendor/autoload.php` is missing. Run `composer install`; the plugin shows this notice instead of a fatal error and loads nothing else. |
 | Plugin inactive after init renamed the main file | Reactivate it: `npm run wp-env run cli -- wp plugin activate acme-content-features`. |
 | A script, style or block is missing | Check the source under `src/`, run `npm run build:dev`, and confirm the file exists under `assets/build/`. |
