@@ -1,79 +1,70 @@
 # AGENTS.md: Plugin Elementary
 
-Source of truth for this project's conventions, shared across all AI coding tools (Claude Code, GitHub Copilot, Codex, Cursor). [`CLAUDE.md`](CLAUDE.md) and [`.github/copilot-instructions.md`](.github/copilot-instructions.md) are thin pointers to this file. Path-scoped detail lives in [`.github/instructions/`](.github/instructions/).
+This is the skeleton for WordPress plugins built on `rtcamp/wp-primitives`. `Project Name`, `project-name` and `Project_Name` are placeholders that `npm run init` replaces, so never report one as an error.
 
-A custom WordPress plugin built on `rtcamp/wp-primitives` (`rtCamp\WPPrimitives`, in the gitignored `vendor/`, not visible at review). This is the **skeleton/template**: names are placeholders (`Project Name` / `project-name` / `Project_Name`) that `npm run init` rewrites per project. Do not assume a specific project name, and never flag a placeholder as an error.
+Read what the task needs:
 
-## Path-scoped rules (full detail)
-
-- `.github/instructions/primitives-php.instructions.md`: framework architecture, security, testing, and the do/don't review flags. Shipped from `rtcamp/wp-primitives`, generated locally by `npm run sync-ai` (absent until then).
-- `.github/instructions/structure.instructions.md`: plugin layout and wiring.
-
-The review rules ARE the coding rules: the files Copilot reviews against are the ones you write to.
-
-## Stack
-
-- **PHP 8.2+**, Composer, PSR-4: `Project_Name\Features\` → `inc/`; tests `Project_Name\Features\Tests\` → `tests/php/` (namespace === directory, filename === class).
-- **PHPUnit + `wp-phpunit`** in `tests/php/` (mirrors `inc/`), run under `wp-env`. **PHPCS** (the shared `rtCampWP` ruleset from `rtcamp/wp-phpcs`: WPCS + VIP + Docs + Slevomat) and **PHPStan** (level 5, the `rtcamp/wp-phpstan` baseline): zero errors before merge.
-- **Node 24**, build via `@wordpress/scripts` + a custom `webpack.config.js`. Source in `src/{blocks,css,js}`, output in `assets/build/`.
-
-## Structure
-
-Entry `project-name-features.php` → `Autoloader::autoload()` → `Main::get_instance()`. `inc/Main.php` lists every loaded class in `Main::CLASSES` and boots them through the framework `Loader` trait.
-
-- `inc/Core/`: always-loaded infrastructure (`Assets`, `Templates`, `Components`, `Encryption`, `Logger`, `PluginSetup`).
-- `inc/Modules/<Domain>.php`: an `AbstractModule` per feature domain (`PostTypes`, `Taxonomies`, `Blocks`, `REST`, `Settings`, `Shortcodes`, `Roles`, `Cron`, `Admin`, `Cache`, `Transients`); its `get_classes()` returns the `Registrable` classes it owns. Exception: `CLI` is a `ConditionallyRegistrable` class (WP-CLI only) whose `CLICommand` classes are listed in `CLI::get_commands()`.
-- `inc/Modules/<Domain>/`: the concrete classes for that domain (each extends the matching framework abstract).
-- `inc/Helpers/`: stateless static utilities.
-
-**Examples are deletable.** `Example*` classes (and any unneeded module) are demos that show the pattern; `npm run init` can strip them per set. Do not assume a specific `Example*` file exists, and never flag one as "missing".
-
-To add a feature: write the test, create the concrete class extending the right abstract, register its `::class` in the owning module's `get_classes()` (a whole new domain → add the module to `Main::CLASSES`). Prefer the **`scaffold`** skill / `npx wp-tooling add` over hand-writing.
-
-## Key principles
-
-- **TDD:** write the failing PHPUnit test in `tests/php/` first, then the implementation. Never ship code without a test.
-- **Don't default to Singleton.** Hook WordPress via the framework `Loader` + `Registrable`; use `Shareable` only when an instance must be retrieved later via `get_shared()`. `Singleton` is for `Main` only.
-- **Extend the framework abstracts** (`AbstractPostType`, `AbstractRESTController`, `AbstractSettingsPage`, …) instead of hand-rolling `register_post_type` / `add_menu_page` / `register_rest_route`.
-- **WordPress security:** escape on output, sanitize on input, verify nonce + `current_user_can()` before mutations, `$wpdb->prepare()`, a real REST `permission_callback`.
-- `declare( strict_types = 1 );`, full types, `@package` / `@since`, `static::` not `self::`, PSR-4 (namespace === dir).
-- Prefer official WordPress / `@wordpress/*` APIs over custom code. Never modify WordPress core or anything under `vendor/`; extend via actions and filters.
-- British English in prose; American English in code (`color`, `optimize`).
+- **To write or review PHP,** read [primitives-php.instructions.md](.github/instructions/primitives-php.instructions.md) for the framework, security and test rules. `npm run sync-ai` copies it from `rtcamp/wp-primitives`, so don't edit it here.
+- **To add or move a class,** read [structure.instructions.md](.github/instructions/structure.instructions.md).
+- **To find a guide,** start at [docs/index.md](docs/index.md). [DEVELOPMENT.md](DEVELOPMENT.md) covers adding features by hand.
+- **To maintain the skeleton,** read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/internal/](docs/internal/README.md).
 
 ## Commands
 
-- PHP: `composer lint` (PHPCS) · `composer format` (phpcbf) · `composer phpstan`; the PHPUnit suite runs under `wp-env` via `npm run test:php`.
-- JS/build: `npm run build:dev` · `npm run build:prod` · `npm run lint` · `npm run test`.
-- Setup / features: `npm run init` (setup + manage wizard) · `npx wp-tooling add <category>/<slug>` (add a feature).
+| Task | Command |
+| --- | --- |
+| Run PHP tests in `wp-env` | `npm run test:php` |
+| Run JS tests | `npm run test:js` |
+| Check PHP | `composer lint` and `composer phpstan` |
+| Fix PHP formatting | `composer format` |
+| Check JS and CSS | `npm run lint:js` and `npm run lint:css` |
+| Build assets | `npm run build:dev` or `npm run build:prod` |
+| Set up or manage the plugin | `npm run init` |
+| Generate a feature | `npx wp-tooling add <category>/<slug>` |
 
-Human documentation: [README.md](README.md) → [docs/index.md](docs/index.md) (developer guides), [DEVELOPMENT.md](DEVELOPMENT.md) (extending by hand), [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/internal/](docs/internal/README.md) (skeleton maintainers). Framework API detail is linked, not copied, from the `rtcamp/wp-primitives` docs at the locked tag.
+Use PHP 8.2+ and Node 24. PHPCS and PHPStan must report no errors.
 
-## AI tooling
+## Structure
 
-The two core tasks, **init** (set up / manage the project) and **scaffold** (add one feature, TDD-first), exist for both assistants and must stay in step:
+`project-name-features.php` starts `inc/Main.php`, which loads the classes listed in `Main::CLASSES`.
 
-- **Claude Code:** skills in [`.claude/skills/`](.claude/skills/) (`init`, `scaffold`). Index: [`.claude/skills/README.md`](.claude/skills/README.md).
-- **GitHub Copilot:** prompt files in [`.github/prompts/`](.github/prompts/) (`init`, `scaffold`), invoked as `/init` and `/scaffold` in Copilot Chat.
-- Both follow this file and the path-scoped rules. `scaffold` tracks `@rtcamp/wp-tooling`; framework instructions re-sync with `npm run sync-ai`.
+- `inc/Core/`: classes that always load, such as `Assets`, `Templates` and `Logger`.
+- `inc/Modules/<Domain>.php`: one `AbstractModule` per feature domain, such as `PostTypes` or `REST`. Its `get_classes()` lists the domain's classes. `CLI` is the exception. It loads only under WP-CLI and lists its commands in `CLI::get_commands()`.
+- `inc/Modules/<Domain>/`: the domain's classes. Each one extends the matching framework abstract, or implements `Registrable` if there isn't one.
+- `inc/Helpers/`: static utilities.
+- `src/{blocks,css,js}/`: asset sources, built into `assets/build/`.
+- `tests/php/<Domain>Test.php`: the PHPUnit tests for each domain.
 
-## Knowledge graph (graphify)
+`Example*` classes are demos that a project can delete, so never report one as missing.
 
-The repo keeps a queryable code graph in `graphify-out/` (`graph.json` + `GRAPH_REPORT.md`) covering this plugin plus `wp-tooling`, `wp-primitives`, and `wp-shared-workflows`. Use it to understand the codebase, and keep it current. Tell the user each graphify step in <=30 words (50 max). Only the `init`/`scaffold` agentic tools run these commands; Copilot review does not.
+To add a feature, use the `scaffold` skill or `npx wp-tooling add` instead of writing the class by hand. List the new class in its module's `get_classes()`. A new domain also needs its module in `Main::CLASSES`.
 
-**Graph-first: do not read source files to understand them when the graph can answer.** Before opening a file to learn what a symbol does, how a subsystem works, or how the repos connect - including `wp-tooling` engine internals (token derivation in `identity.js`, capability removal in `examples.js`, etc.) - query the graph (`/graphify query "<q>"`, `explain "<symbol>"`, `path "A" "B"`). You almost never need to read engine source: the engine is a black box these skills invoke, and the skill already documents the outcome (e.g. how a project name becomes namespace/package/prefixes). Read a file only when the graph does not answer.
+## Rules
 
-**Before answering a question about the codebase, or before reading a file to understand code:**
+- Write a failing test before the code. Never ship code without a test.
+- Extend the framework abstracts, such as `AbstractPostType` and `AbstractRESTController`. Don't call `register_post_type()`, `register_rest_route()` or `add_menu_page()` yourself.
+- Hook into WordPress from a `Registrable` class. Add `Shareable` only when other code fetches the instance with `get_shared()`. Only `Main` is a `Singleton`.
+- Escape output, sanitize input and use `$wpdb->prepare()`. Check a nonce and `current_user_can()` before you change data. Give every REST route a real `permission_callback`.
+- Start every PHP file with `declare( strict_types = 1 );`. Use full types, `@package` and `@since`, and `static::` instead of `self::`. Match the namespace to the folder and the file name to the class.
+- Prefer WordPress and `@wordpress/*` APIs over custom code. Never edit WordPress core or `vendor/`.
+- Write prose in British English and code in American English (`color`, `optimize`).
+- `init` and `scaffold` exist as Claude skills in `.claude/skills/` and as Copilot prompts in `.github/prompts/`. When you change one, change the other.
 
-1. Graph exists (`graphify-out/graph.json`)? → query it: `/graphify query "<question>"`.
-2. graphify installed but no graph? → offer to build (`/graphify .`), say what + rough cost in one line, build on consent.
-3. graphify not installed (`command -v graphify` fails)? → ask "install graphify? (y/n)". On yes: run `scripts/graphify/install.sh`, then `scripts/graphify/verify.sh`, then build. On no: proceed without it.
+## Knowledge graph
 
-**After any task that adds, edits, or deletes code or files**, before the final report: refresh the **local** graph with `graphify update .` (re-extracts only changed files; tree-sitter, no API, seconds). This is a local working copy: **never commit or push `graphify-out/graph.json`.** The committed graph is a maintainer-maintained cross-repo baseline (rebuilt and pushed when this or a shared repo changes); your local refresh stays local. Never run the cross-repo `/graphify . --update` subagent or any `merge-graphs` here (expensive, and it would clobber the baseline). If graphify is not installed or no graph exists, say so in one line; never block the task on it.
+`graphify-out/graph.json` is a code graph of this plugin, `wp-tooling`, `wp-primitives` and `wp-shared-workflows`.
 
-## Guardrails (all AI tools) - BASE, non-negotiable
+- Before you open files to find where something lives or how the repositories connect, run `graphify query "<question>"`. Read the source before you copy or change it.
+- If `graphify` isn't installed, offer to run `scripts/graphify/install.sh`. If the developer declines, carry on without it.
+- After you change code, run `graphify update .` to refresh your local graph. Never commit or push `graphify-out/graph.json`.
+- Never run `/graphify . --update` or `graphify merge-graphs`. Maintainers rebuild the committed graph (see [Knowledge graph](docs/internal/knowledge-graph.md)).
 
-- **Never run history- or remote-affecting `git`/`gh`.** No `commit`, `push`, `branch -D`, `reset --hard`, `rebase`, `tag`, `git add` for a commit, PR create/merge, issue/PR comment, `gh secret set`, or any write to a remote or to git history. Surface every one of those as a developer action: print the exact command for the developer to run. Read/setup git is allowed: `git clone`, `git checkout`, `git status`, `git diff` (e.g. the pilot bootstrap's sibling clones) may run with consent.
-- **Never do a destructive operation outside this plugin directory.** Do not delete or overwrite existing files in sibling repos (`../wp-tooling`, `../wp-primitives`, ...) or anywhere else on disk. Cloning a NEW sibling that does not already exist is additive and allowed; modifying or removing existing out-of-repo content is not.
-- Never run a package manager (`npm install`, `composer require/update`) or `npm run build` without explicit consent; print the command instead. The one consented exception is `npm run init` (the project's own setup script, on a clean tree). In-repo install steps and the pilot bootstrap (sibling clones + `file:`/`path` ref edits + installs) may run with consent.
-- Never read, log, or transmit secret values.
-- Never apply cross-file wiring without showing the diff and getting consent.
+## Guardrails
+
+These rules always apply, in every AI tool, skill and prompt.
+
+- Never run a `git` or `gh` command that changes history or a remote. That includes `git add` for a commit, `commit`, `push`, `rebase`, `tag`, `branch -D`, `reset --hard`, creating or merging a pull request, commenting on an issue or pull request, and `gh secret set`. Print the exact command for the developer to run. With consent, you can run `git clone`, `git checkout`, `git status` and `git diff`.
+- Never delete or overwrite anything outside this plugin's folder, including sibling repositories. You can clone a sibling that doesn't exist yet.
+- Never run a package manager or an asset build without explicit consent. Print the command instead. The one exception is `npm run init`, on a clean working tree.
+- Never read, log or send secret values.
+- Never edit another file to wire in a feature without showing the diff and getting consent.

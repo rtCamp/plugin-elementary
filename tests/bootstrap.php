@@ -66,7 +66,7 @@ $GLOBALS['wp_tests_options'] = [
 ];
 
 // Add filter to ensure the plugin's admin integration and all modules are loaded for tests.
-require_once $_test_root . '/includes/functions.php';
+require_once $_test_root . '/includes/functions.php'; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- WordPress test library path, resolved above.
 tests_add_filter(
 	'plugins_loaded',
 	static function () {
@@ -76,4 +76,4 @@ tests_add_filter(
 );
 
 // Start up the WP testing environment.
-require $_test_root . '/includes/bootstrap.php';
+require $_test_root . '/includes/bootstrap.php'; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- WordPress test library path, resolved above.

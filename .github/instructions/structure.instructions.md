@@ -5,7 +5,7 @@ description: "Plugin structure. Merges with primitives-php.instructions.md and c
 
 # Plugin structure
 
-Namespace `Project_Name\Features\` → `inc/`; tests `Project_Name\Features\Tests\` → `tests/php/`. Text domain `project-name-features`. Constants `PROJECT_NAME_FEATURES_{FILE,VERSION,PATH,URL}`. Entry: `project-name-features.php` → `Autoloader::autoload()` → `Main::get_instance()`. (These `project-name` / `Project_Name` placeholders are renamed per project.)
+Namespace `Project_Name\Features\` → `inc/`; tests `Project_Name\Features\Tests\` → `tests/php/`. Text domain `project-name-features`. Constants `PROJECT_NAME_FEATURES_{FILE,VERSION,PATH,URL}`. Entry: `project-name-features.php` → `Autoloader::autoload()` → `Main::get_instance()`.
 
 Feature domains are grouped by an `AbstractModule` in `inc/Modules/` (`PostTypes`, `Taxonomies`, `Blocks`, `REST`, `Settings`, `Admin`, `Shortcodes`, `Roles`, `Cron`, `Cache`, `Transients`). Concrete classes live in the matching subdir (e.g. `inc/Modules/PostTypes/`). `CLI` is the exception: a `ConditionallyRegistrable` class whose commands are listed in `CLI::get_commands()`. `inc/Core/` holds always-loaded infra; static (`block.json`) blocks are listed in `Assets::STATIC_BLOCKS`.
 

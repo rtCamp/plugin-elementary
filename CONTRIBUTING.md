@@ -32,6 +32,7 @@ npm run lint:css
 Then:
 
 - If you changed an example, a module, `Main::CLASSES` or `bin/scaffold.config.js`, validate init in a disposable clone (see [release validation](docs/internal/maintenance.md#release-validation)).
+- If you changed a file that has a version in [`project-docs/`](project-docs/), update that version too. New plugins get it instead of the skeleton's (see [project docs](docs/internal/maintenance.md#project-docs)).
 - If you changed behaviour a developer sees, update the guide that describes it. Don't edit `CHANGELOG.md`: release-please writes it from the PR title.
 - If you changed the `init` or `scaffold` workflow, update both the Claude skill and the Copilot prompt.
 

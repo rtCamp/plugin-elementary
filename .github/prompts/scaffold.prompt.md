@@ -44,7 +44,7 @@ Apply project-sampled conventions (class suffix, sub-namespace, vendor prefix, b
 - `ai.wiring`: for each snippet, place after its anchor (or last sampled occurrence), show file + line + rendered snippet, get consent, insert idempotently.
 
 ### 7. TDD loop (mandatory)
-Tests before implementation, no exceptions. A. Expand the engine stub into the full suite from §4; strip every `markTestIncomplete`. B. Run `composer test` (PHP) / `npm run test:js` (JS); expect red. C. Implement just enough to flip ONE test green. D. Re-run. E. Loop B-D one test at a time. F. Refactor, re-run. G. Final gates: full PHPUnit, full Vitest if JS touched, PHP compliance (§7a), `npm run lint:js`. For blocks, surface `npm run build` as a developer action before testing. Name editor tests `test/*.jsdom.test.jsx`.
+Tests before implementation, no exceptions. A. Expand the engine stub into the full suite from §4; strip every `markTestIncomplete`. B. Run `composer test` (PHP) / `npm run test:js` (JS); expect red. C. Implement just enough to flip ONE test green. D. Re-run. E. Loop B-D one test at a time. F. Refactor, re-run. G. Final gates: full PHPUnit, full Vitest if JS touched, PHP compliance (§7a), `npm run lint:js`. For blocks, surface `npm run build:dev` as a developer action before testing. Name editor tests `test/*.jsdom.test.jsx`.
 
 ### 7a. PHP compliance (required, on changed PHP)
 Write compliant PHP up front (`declare( strict_types = 1 );`, short arrays, full types, prefixed globals, `@package`/`@since`, `static::`). Then: `composer format` (phpcbf) → `composer lint` (phpcs, `rtCampWP` ruleset) → `composer phpstan` (level 5). Resolve every finding in the generated code. Never silence a real issue with a blanket `phpcs:ignore`/`@phpstan-ignore`; if a fix is unclear or changes behaviour/API, STOP and ask.
@@ -52,11 +52,8 @@ Write compliant PHP up front (`declare( strict_types = 1 );`, short arrays, full
 ### 8. Escalate when stuck (do not guess)
 Stop and report (what you tried, observed, what's blocking, 1-3 options) after: 3 stuck C-D iterations on one test; a result contradicting your model (re-read the file); conflicting project patterns; ambiguity after one clarification.
 
-### 9a. Refresh the knowledge graph
-After all files are green, before the report: `graphify update .` to re-extract changed files into the LOCAL graph (never commit it; never run the cross-repo `/graphify . --update` or `merge-graphs`). <=30 words to the developer. If not installed/built, say so in one line; do not block. See `AGENTS.md` (graphify).
-
-### 9b. Final report
-Files written (by directory), wiring applied (file/line/pattern), tests authored + pass counts, lint result, graph refreshed (or skipped + reason), outstanding developer actions (installs, `npm run build`, secrets, CI branch protection).
+### 9. Final report
+Files written (by directory), wiring applied (file/line/pattern), tests authored + pass counts, lint result, outstanding developer actions (installs, `npm run build:dev`, secrets, CI branch protection).
 
 ## Hard rules
 - Never write production code before its test exists on disk.
@@ -64,7 +61,7 @@ Files written (by directory), wiring applied (file/line/pattern), tests authored
 - Never group multiple kinds under a per-feature folder.
 - Never declare done without its test passing, or PHP done without §7a clean.
 - Never silence a real phpcs/phpstan finding, weaken assertions, or leave `markTestIncomplete`/`@todo`.
-- Never run `composer require`, `npm install`, `npm run build`, or `gh secret set` without consent.
+- Never run `composer require`, `npm install`, `npm run build:*`, or `gh secret set` without consent.
 - Never read/write/log/transmit secret values; never edit branch protection or repo settings.
 - Never commit, push, open PRs, or apply wiring without showing the diff and getting consent.
 - Never modify `composer.json`/`package.json`/lockfiles beyond what the engine wrote.

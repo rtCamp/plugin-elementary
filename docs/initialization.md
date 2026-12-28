@@ -10,7 +10,7 @@ Install dependencies first (see [Getting Started](getting-started.md#2-install-d
 git status --short
 ```
 
-Init rewrites and deletes files in place. A clean checkout is your only undo.
+Init rewrites and deletes files in place. If setup fails, init undoes its changes. Once setup succeeds, a clean checkout is your only undo.
 
 ## CLI or AI
 
@@ -39,7 +39,7 @@ Init rewrites and deletes files in place. A clean checkout is your only undo.
    `.wp-scaffold.json` stores these values. The generated code adds `-features`: plugin header `Acme Content Features`, text domain `acme-content-features`, prefixes `acme_content_features_` and `ACME_CONTENT_FEATURES_`, and main file `acme-content-features.php`.
 
 3. **Select capabilities.** One grouped prompt lists the twelve example sets, the CI workflow and the three optional features. Space toggles, Enter confirms. Unchecking an example set removes it entirely.
-4. **Apply.** Init rewrites the tokens, removes deselected sets, writes `.wp-scaffold.json`, and regenerates the Composer autoloader. The wrapper then runs `npm run sync-ai`.
+4. **Apply.** Init rewrites the tokens, removes deselected sets, replaces the skeleton's docs with the plugin's own, refreshes `composer.lock` and the Composer autoloader, writes `.wp-scaffold.json`, and runs `npm run lint:js:fix`. The wrapper then runs `npm run sync-ai`.
 5. **Git and hooks.** A first run can start a new Git repository. This defaults to **No**; accepting deletes the existing `.git` and the skeleton's history, so decline it when keeping that history or working inside another repository. Non-interactive `--yes` skips optional Git setup.
 
 Defaults: every example set kept, HMR on, Tailwind and Dev Tools off.
@@ -74,8 +74,10 @@ What each set contains is listed in [Included features](features.md).
 | Kept example sets | Stay as working references. Their `// wp:example:<key>` markers are removed. |
 | Optional features | `hmr` edits `.env.local`; `tailwind` adds `src/css/tailwind.css`, `postcss.config.js`, dependencies and flips the Tailwind constant. |
 | State | `.wp-scaffold.json` records identity and feature choices. Do not edit it by hand. |
-| Cleanup | The skeleton's own repository files are removed: `.gitattributes`, `.github/CODEOWNERS`, the bug and feature issue forms and their `config.yml`, `.github/labels.yml`, `SECURITY.md`, its documentation site workflow (`.github/workflows/documentation.yml`), and its release workflow, config and manifest (`.github/workflows/release-starter.yml`, `.github/release-starter/`). A `composer create-project` copy never contains them; a git clone does until init runs. Copilot files, the CI workflow and templates under `.github/` stay. |
-| AI instructions | `sync-ai` refreshes `.github/instructions/framework-php.instructions.md` from the installed framework. |
+| Replaced docs | `README.md`, `CHANGELOG.md`, `docs/index.md`, `docs/initialization.md`, `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` are replaced by the plugin's own versions from `project-docs/`, which is then removed. |
+| Removed skeleton files | `CONTRIBUTING.md`, `SECURITY.md`, `docs/getting-started.md`, `docs/internal/`, the knowledge graph (`graphify-out/`, `scripts/graphify/`), the AI skills' `evals/`, and the skeleton's GitHub files: `CODEOWNERS`, labels, issue forms, and its documentation and release workflows. The guides in `docs/`, the CI workflow, the pull request template and the Copilot files stay. |
+| `package.json` | The `homepage`, `repository` and `bugs` URLs are removed, because they point at the skeleton. Add your repository's own. |
+| AI instructions | `sync-ai` refreshes `.github/instructions/primitives-php.instructions.md` from the installed framework. |
 
 Init does not generate a translation template. Run `npm run pot` when preparing translations.
 
@@ -86,7 +88,7 @@ Init does not generate a translation template. Run `npm run pot` when preparing 
 3. Review `git status` and the diff: removed sets should be gone from `inc/Modules/`, `tests/php/` and `Main::CLASSES`.
 4. Start WordPress and confirm the plugin activates and the kept examples load.
 
-Follow any dependency instructions init prints, run `composer update --lock` (the package was renamed), then make a baseline commit.
+Follow any dependency instructions init prints, then make a baseline commit.
 
 ## Change things later
 
@@ -117,7 +119,8 @@ npm run init -- --help                   # options for your installed engine
 | `Could not load the init engine` | Dependencies are not installed. Run `npm install` from the plugin root and confirm `node_modules/@rtcamp/wp-tooling` exists. |
 | Option rejected | Run `npm run init -- --help`; flags differ between setup and manage mode. |
 | `--name`/`--version` ignored | The project is already set up, so init is in manage mode. Edit identity through bare `npm run init`. |
-| Interrupted or partial setup | Inspect the diff and `.wp-scaffold.json`. Restore the pre-init checkout if needed; do not blindly rerun a destructive setup. |
+| Setup failed | Init undid its changes. Fix the error it printed, then run `npm run init` again. |
+| `Found .wp-init-trash-…` | An earlier setup was interrupted, and that folder holds the files it removed. Restore the pre-init checkout, delete the folder, then run setup again. |
 | Feature enabled but package missing | A declaration is not an installed package. Run the `npm install` or `composer update` command init printed. |
 | An example set is missing | Run `npm run init -- --list`. If it was removed, recover it from a clean skeleton checkout; manage mode cannot restore consumed markers. |
 | `init succeeded but sync-ai failed` | Run `composer install`, then `npm run sync-ai`. |
