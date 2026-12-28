@@ -152,7 +152,7 @@ For each `{ targetFile, anchor, snippet, description }`:
 
 Tests come before implementation. No exceptions. If the developer says "skip tests", explain the policy and decline.
 
-For block scaffolds, surface a developer action before testing: "run `npm run build` so the editor can read the compiled block." Do not run it yourself.
+For block scaffolds, surface a developer action before testing: "run `npm run build:dev` so the editor can read the compiled block." Do not run it yourself.
 
 | Step | Action |
 |---|---|
@@ -193,7 +193,7 @@ Once green, report:
 - Wiring applied: file, line, pattern used.
 - Tests authored and pass count per file.
 - Lint + PHPStan result.
-- Outstanding developer actions: composer / npm installs, `npm run build` (blocks), secrets to set, branch-protection note (CI).
+- Outstanding developer actions: composer / npm installs, `npm run build:dev` (blocks), secrets to set, branch-protection note (CI).
 
 ## Pilot environment + engine quirks (this skeleton)
 
@@ -226,7 +226,7 @@ Once green, report:
 - Never lower assertion strength to make a test pass (`assertTrue(true)`, widened types).
 - Never delete or skip a test the developer would expect to pass.
 - Never leave `markTestIncomplete`, `markTestSkipped`, or `@todo` in committed state.
-- Never run `composer require`, `npm install`, `npm run build`, or any write-side CLI without explicit consent.
+- Never run `composer require`, `npm install`, `npm run build:*`, or any write-side CLI without explicit consent.
 - Never read, write, log, or transmit secret values.
 - Never edit branch protection, repo settings, webhooks, or any GitHub admin surface.
 - Never apply wiring without showing the diff and getting consent.
