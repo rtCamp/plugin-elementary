@@ -4,6 +4,8 @@ Source of truth for this project's conventions, shared across all AI coding tool
 
 A custom WordPress plugin built on `rtcamp/wp-primitives` (`rtCamp\WPPrimitives`, in the gitignored `vendor/`, not visible at review). This is the **skeleton/template**: names are placeholders (`Project Name` / `project-name` / `Project_Name`) that `npm run init` rewrites per project. Do not assume a specific project name, and never flag a placeholder as an error.
 
+Human documentation: [README.md](README.md) → [docs/index.md](docs/index.md) (developer guides), [DEVELOPMENT.md](DEVELOPMENT.md) (extending by hand), [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/internal/](docs/internal/README.md) (skeleton maintainers). Framework API detail is linked, not copied, from the `rtcamp/wp-primitives` docs at the locked tag.
+
 ## Path-scoped rules (full detail)
 
 - `.github/instructions/primitives-php.instructions.md`: framework architecture, security, testing, and the do/don't review flags. Shipped from `rtcamp/wp-primitives`, generated locally by `npm run sync-ai` (absent until then).
@@ -26,7 +28,7 @@ Entry `project-name-features.php` → `Autoloader::autoload()` → `Main::get_in
 - `inc/Modules/<Domain>/`: the concrete classes for that domain (each extends the matching framework abstract).
 - `inc/Helpers/`: stateless static utilities.
 
-**Examples are deletable.** `Example*` classes (and any unneeded module) are demos that show the pattern; `npm run init` can strip them per set. Do not assume a specific `Example*` file exists, and never flag one as "missing".
+**Examples are deletable.** `Example*` classes (and any unneeded module) are demos that show the pattern; the first `npm run init` can strip them per set. Do not assume a specific `Example*` file exists, and never flag one as "missing".
 
 To add a feature: write the test, create the concrete class extending the right abstract, register its `::class` in the owning module's `get_classes()` (a whole new domain → add the module to `Main::CLASSES`). Prefer the **`scaffold`** skill / `npx wp-tooling add` over hand-writing.
 
@@ -45,8 +47,6 @@ To add a feature: write the test, create the concrete class extending the right 
 - PHP: `composer lint` (PHPCS) · `composer format` (phpcbf) · `composer phpstan`; the PHPUnit suite runs under `wp-env` via `npm run test:php`.
 - JS/build: `npm run build:dev` · `npm run build:prod` · `npm run lint` · `npm run test`.
 - Setup / features: `npm run init` (setup + manage wizard) · `npx wp-tooling add <category>/<slug>` (add a feature).
-
-Human documentation: [README.md](README.md) → [docs/index.md](docs/index.md) (developer guides), [DEVELOPMENT.md](DEVELOPMENT.md) (extending by hand), [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/internal/](docs/internal/README.md) (skeleton maintainers). Framework API detail is linked, not copied, from the `rtcamp/wp-primitives` docs at the locked tag.
 
 ## AI tooling
 
@@ -72,8 +72,8 @@ The repo keeps a queryable code graph in `graphify-out/` (`graph.json` + `GRAPH_
 
 ## Guardrails (all AI tools) - BASE, non-negotiable
 
-- **Never run history- or remote-affecting `git`/`gh`.** No `commit`, `push`, `branch -D`, `reset --hard`, `rebase`, `tag`, `git add` for a commit, PR create/merge, issue/PR comment, `gh secret set`, or any write to a remote or to git history. Surface every one of those as a developer action: print the exact command for the developer to run. Read/setup git is allowed: `git clone`, `git checkout`, `git status`, `git diff` (e.g. the pilot bootstrap's sibling clones) may run with consent.
+- **Never run history- or remote-affecting `git`/`gh`.** No `commit`, `push`, `branch -D`, `reset --hard`, `rebase`, `tag`, `git add` for a commit, PR create/merge, issue/PR comment, `gh secret set`, or any write to a remote or to git history. Surface every one of those as a developer action: print the exact command for the developer to run. Read/setup git is allowed with consent: `git clone`, `git checkout`, `git status`, `git diff`.
 - **Never do a destructive operation outside this plugin directory.** Do not delete or overwrite existing files in sibling repos (`../wp-tooling`, `../wp-primitives`, ...) or anywhere else on disk. Cloning a NEW sibling that does not already exist is additive and allowed; modifying or removing existing out-of-repo content is not.
-- Never run a package manager (`npm install`, `composer require/update`) or `npm run build` without explicit consent; print the command instead. The one consented exception is `npm run init` (the project's own setup script, on a clean tree). In-repo install steps and the pilot bootstrap (sibling clones + `file:`/`path` ref edits + installs) may run with consent.
+- Never run a package manager (`npm install`, `composer require/update`) or `npm run build` without explicit consent; print the command instead. The one consented exception is `npm run init` (the project's own setup script, on a clean tree). In-repo install steps may run with consent.
 - Never read, log, or transmit secret values.
 - Never apply cross-file wiring without showing the diff and getting consent.

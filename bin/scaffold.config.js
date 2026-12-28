@@ -13,6 +13,9 @@
  * remove those deps on toggle.
  */
 
+const fs = require( 'fs' );
+const path = require( 'path' );
+
 const mainFile = ( api ) => `${ api.identity.package.split( '/' )[ 1 ] }.php`;
 const tailwindConst = ( api ) =>
 	`${ api.identity.constantPrefix }_FEATURES_ENABLE_TAILWIND`;
@@ -56,28 +59,40 @@ const workflow = ( key, label, file ) => ( {
 	remove: [ `.github/workflows/${ file }` ],
 } );
 
-const fs = require( 'fs' );
-const path = require( 'path' );
-
-// plugin-elementary's own repository files, kept out of new projects. Removed on
-// first setup only (before .wp-scaffold.json exists): cleanup also runs on
-// re-init, and a project's own CODEOWNERS, SECURITY.md, issue forms or docs
-// workflow live at these paths. tests/js/starter-files.test.js checks this list
-// against the export-ignore paths in .gitattributes.
-const SKELETON_REPO_FILES = [
-	'tests/js/starter-files.test.js',
+// plugin-elementary's own files, removed on first setup. `.gitattributes` also
+// keeps some of them out of the `composer create-project` archive; the rest ship
+// in it because the docs link to them until setup replaces those.
+const SKELETON_FILES = [
 	'.gitattributes',
+	'.claude/skills/scaffold/evals',
+	'.claude/skills/setup/evals',
 	'.github/CODEOWNERS',
 	'.github/ISSUE_TEMPLATE/bug.yml',
 	'.github/ISSUE_TEMPLATE/config.yml',
 	'.github/ISSUE_TEMPLATE/feature.yml',
 	'.github/labels.yml',
+	'.github/release-starter',
 	'.github/workflows/documentation.yml',
+	'.github/workflows/release-starter.yml',
+	'CONTRIBUTING.md',
 	'SECURITY.md',
+	'docs/getting-started.md',
+	'docs/internal',
+	'graphify-out',
+	'scripts/graphify',
+	'tests/js/starter-files.test.js',
 ];
-const firstSetup = ! fs.existsSync(
-	path.join( __dirname, '..', '.wp-scaffold.json' )
-);
+
+// Files with a version for the new project in project-docs/, at the same path.
+const PROJECT_DOCS = [
+	'.github/copilot-instructions.md',
+	'AGENTS.md',
+	'CHANGELOG.md',
+	'CLAUDE.md',
+	'README.md',
+	'docs/index.md',
+	'docs/initialization.md',
+];
 
 module.exports = {
 	kind: 'plugin',
@@ -265,16 +280,23 @@ module.exports = {
 		],
 	},
 
-	// Skeleton-only files. A git clone has them (create-project copies don't), so
-	// init removes them. The release paths are skeleton-only, so re-init can't
-	// delete a project's own release-please files.
-	cleanup: {
-		targets: [
-			...( firstSetup ? SKELETON_REPO_FILES : [] ),
-			'.github/release-starter',
-			'.github/workflows/release-starter.yml',
-		],
-	},
+	// The engine runs this on first setup only. Setup deletes `project-docs/`, so a
+	// project that lost its `.wp-scaffold.json` skips it too and keeps its own files.
+	cleanup: fs.existsSync( path.join( __dirname, '../project-docs' ) )
+		? {
+				replace: PROJECT_DOCS.map( ( file ) => ( {
+					from: `project-docs/${ file }`,
+					to: file,
+				} ) ),
+				unset: [
+					{
+						file: 'package.json',
+						keys: [ 'homepage', 'repository', 'bugs' ],
+					},
+				],
+				targets: [ 'project-docs', ...SKELETON_FILES ],
+			}
+		: {},
 
 	docsUrl:
 		'https://github.com/rtCamp/plugin-elementary/blob/main/docs/index.md',

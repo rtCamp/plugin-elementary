@@ -1,12 +1,12 @@
 # Local development
 
-Day-to-day work on an initialized plugin: running WordPress, editing source and seeing the result, checking a change, and building for delivery. Start here after [initialization](initialization.md). Commands run from the plugin directory; examples assume the folder is `acme-content-features`.
+Day-to-day work on an initialized plugin: running WordPress, editing source and seeing the result, checking a change, and building for delivery. Start here after [initialization](initialization.md). Commands run from the plugin directory; examples assume the folder is `project-name-features`.
 
 ## Start and stop WordPress
 
 ```bash
 npm run wp-env start
-npm run wp-env run cli -- wp plugin activate acme-content-features
+npm run wp-env run cli -- wp plugin activate project-name-features
 ```
 
 `wp-env` activates the plugin when it starts; the activate command is for a site where it is not active yet.
@@ -77,9 +77,7 @@ npm run wp-env start -- --xdebug=coverage
 npm run test:php:coverage
 ```
 
-> Use the explicit commands above rather than `npm test` or `npm run lint`. Their `test:*` / `lint:*` wildcards also match the watch, coverage and `:fix` scripts, so they neither terminate cleanly nor stay read-only. See [maintenance known gaps](internal/maintenance.md#known-gaps).
-
-CI runs the same checks through [`.github/workflows/test-measure.yml`](../.github/workflows/test-measure.yml): lint, JS tests, the PHP × WordPress test matrix (edit `php-versions` / `wp-versions` there) and the build, each gated on which files changed. The jobs themselves live in [wp-shared-workflows](https://github.com/rtCamp/wp-shared-workflows).
+Unless you removed it at init, `.github/workflows/test-measure.yml` runs the same checks in CI: lint, JS tests, the PHP × WordPress test matrix (edit `php-versions` / `wp-versions` there) and the build, each gated on which files changed. The jobs themselves live in [wp-shared-workflows](https://github.com/rtCamp/wp-shared-workflows).
 
 The Git hooks installed by `npm install` enforce [Conventional Commits](https://www.conventionalcommits.org/) on commit messages and run lint-staged on staged files before each commit.
 
@@ -90,7 +88,7 @@ The Git hooks installed by `npm install` enforce [Conventional Commits](https://
 ```bash
 composer install --no-dev --optimize-autoloader
 npm run build:prod
-npm run release:zip        # writes dist/acme-content-features-<version>.zip
+npm run release:zip        # writes dist/project-name-features-<version>.zip
 ```
 
 If your host deploys from a build step or a site repository instead, run the first two commands there.
@@ -99,40 +97,11 @@ If your host deploys from a build step or a site repository instead, run the fir
 
 `release:zip` packs the working tree as it is on disk and never reads `.gitignore`. That is how the built `vendor/` and `assets/build/` get in, but it also means:
 
-- The plugin ships a `.distignore` that leaves out development files: dotfiles (including the gitignored `.env.local` and `.wp-env.override.json`), `src/` (except `src/components/`), `docs/`, `scripts/`, `tests/`, `bin/`, `graphify-out/`, build and lint configs, the lock files, and `README.md` (a developer guide whose links point at files the zip leaves out).
+- The plugin ships a [`.distignore`](../.distignore) that leaves out development files: dotfiles (including the gitignored `.env.local` and `.wp-env.override.json`), `src/` (except `src/components/`), `docs/`, `tests/`, `bin/`, build and lint configs, the lock files, and `README.md` (a developer guide whose links point at files the zip leaves out).
 - A `.distignore` replaces the built-in default list rather than extending it, and does not support `!` negation, so it must list everything to leave out. Keep it up to date when you add files that should not ship.
 - Without a `.distignore`, only `.git/`, `dist/`, `tests/`, `node_modules/`, `bin/`, `.github/`, `*.config.js` and `package-lock.json` would be left out.
 
-The shipped `.distignore`:
-
-```text
-# Dotfiles, including .env.local and .wp-env.override.json
-/.*
-/bin/
-/coverage/
-/docs/
-/graphify-out/
-/node_modules/
-/scripts/
-# Build sources only: src/components/ ships, its PHP is loaded at runtime.
-/src/blocks/
-/src/css/
-/src/js/
-/tests/
-/*.config.js
-/*.config.mjs
-/*.dist
-/AGENTS.md
-/CLAUDE.md
-/CONTRIBUTING.md
-/DEVELOPMENT.md
-/README.md
-/composer.lock
-/package.json
-/package-lock.json
-```
-
-It keeps the main plugin file, `inc/`, `templates/`, `src/components/` (component PHP loaded at runtime), `languages/`, `assets/`, `vendor/`, `composer.json`, `CHANGELOG.md` and `LICENSE.md`. Check the result with `unzip -l dist/*.zip`.
+The zip keeps the main plugin file, `inc/`, `templates/`, `src/components/` (component PHP loaded at runtime), `languages/`, `assets/`, `vendor/`, `composer.json`, `CHANGELOG.md` and `LICENSE.md`. Check the result with `unzip -l dist/*.zip`.
 
 ### Release scripts
 
@@ -141,7 +110,7 @@ Related scripts from `@rtcamp/wp-tooling`:
 | Command | Purpose |
 | --- | --- |
 | `npm run release:bump` | Bump the version in the plugin header and `package.json`. |
-| `npm run release:changelog` | Generate `CHANGELOG.md` entries from Conventional Commits. |
+| `npm run release:changelog` | Move the notes under `## Unreleased` in `CHANGELOG.md` to a heading for the new version. It fails if there are none. |
 | `npm run pot` | Build the production assets, then regenerate `languages/<text-domain>.pot` from the PHP and the built JS (WP-CLI's `i18n make-pot` through Composer; a bare `composer pot` skips the build). JS translations ship as JSON: run `wp i18n make-json languages --no-purge` after updating a `.po`. |
 
 Run each with `-- --help` for the options your installed revision supports.
@@ -157,7 +126,7 @@ Classic scripts read their JSON from `languages/` on every supported WordPress v
 | `npm start` fails with `EADDRINUSE` | Another dev server already holds the block dev server's port; stop it or set `BLOCKS_DEV_SERVER_PORT` in `.env.local`. |
 | `npm run test:php` cannot connect | The test environment did not start. Check that Docker is running, then run `npm run wp-env start -- --config=.wp-env.tests.json` and retry. |
 | Admin notice: "The Composer autoloader was not found" | `vendor/autoload.php` is missing. Run `composer install`; the plugin shows this notice instead of a fatal error and loads nothing else. |
-| Plugin inactive after init renamed the main file | Reactivate it: `npm run wp-env run cli -- wp plugin activate acme-content-features`. |
+| Plugin inactive after init renamed the main file | Reactivate it: `npm run wp-env run cli -- wp plugin activate project-name-features`. |
 | A script, style or block is missing | Check the source under `src/`, run `npm run build:dev`, and confirm the file exists under `assets/build/`. |
 | No live reload | Check `ENABLE_HMR`, `WP_HOST` and `WP_ENVIRONMENT_TYPE`; see [hmr.md](hmr.md). |
 | PHPCS reports on the wrong PHP version | Run `composer lint` with PHP 8.2+ on the host. |

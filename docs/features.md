@@ -1,14 +1,14 @@
 # What the plugin includes
 
-The skeleton provides infrastructure you build on, examples you can adapt, and optional development tools you turn on when needed. This page maps all three: what each is, where its source lives, which framework piece it builds on, and how to see it working. [Initialization](initialization.md) owns the commands that keep, remove and toggle them; [Local development](local-development.md) owns builds and checks.
+The plugin provides infrastructure you build on, examples you can adapt, and optional development tools you turn on when needed. This page maps all three: what each is, where its source lives, which framework piece it builds on, and how to see it working. [Initialization](initialization.md) owns the commands that keep, remove and toggle them; [Local development](local-development.md) owns builds and checks.
 
-Names below use an initialized **Acme Content** project. In the unrenamed skeleton, read `acme-content-features` as `project-name-features`, `acme_content` as `project_name` and `ACME_CONTENT` as `PROJECT_NAME`.
+Names below come from a plugin called **Acme Content**. For this plugin, read `acme-content-features` as `project-name-features`, `acme_content` as `project_name` and `ACME_CONTENT` as `PROJECT_NAME`.
 
 ## Plugin infrastructure
 
 These stay in every project, whichever example sets you remove. Most are thin plugin-owned subclasses of a framework class; follow the link for that class's full API.
 
-| Facility | Skeleton source | Framework piece | Default / how to use it |
+| Facility | Source | Framework piece | Default / how to use it |
 | --- | --- | --- | --- |
 | Bootstrap and registration | `acme-content-features.php`, `inc/Autoloader.php`, `inc/Main.php` | `Singleton`, `Loader`, `Registrable`, `Container` ([architecture](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/architecture.md), [contracts](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/contracts.md)) | The entry file defines the `ACME_CONTENT_FEATURES_{FILE,VERSION,PATH,URL}` constants, loads Composer, and boots `Main`. Every loaded class is listed in `Main::CLASSES`. |
 | Feature modules | `inc/Modules/<Domain>.php` | `AbstractModule` ([abstracts](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/abstracts.md#abstractmodule), [modules](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/architecture.md#modules-loaders-that-hold-loaders)) | Each domain's module returns its concrete classes from `get_classes()`. See the [Development guide](../DEVELOPMENT.md#the-module-pattern). |
@@ -58,7 +58,7 @@ After you remove an example, the original stays browsable in the [skeleton sourc
 
 Unlike example sets, these can be turned on and off at any time with `npm run init -- --enable=<key>` / `--disable=<key>`.
 
-| Init key | Skeleton source | Default | Result | More |
+| Init key | Source | Default | Result | More |
 | --- | --- | --- | --- | --- |
 | `hmr` | `webpack.config.js`, `webpack.blocks.config.js`, `inc/Core/Assets.php`, `.env.local` | On | BrowserSync live reload for assets and PHP; Fast Refresh for block editor components. Toggling only flips `ENABLE_HMR`; dependencies stay installed. | [Live reload](hmr.md) |
 | `tailwind` | `bin/features/tailwind/`, `inc/Core/Assets.php`, main plugin file | Off | Adds `src/css/tailwind.css` and `postcss.config.js`, declares Tailwind dependencies, and sets `ACME_CONTENT_FEATURES_ENABLE_TAILWIND` to `true` so the stylesheet is enqueued. | [Tailwind](tailwind.md) |
