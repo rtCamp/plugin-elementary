@@ -194,6 +194,15 @@ const sections = ( markdown ) =>
 		expect( garbled ).toEqual( [] );
 	} );
 
+	test( 'has feature guides that use its own names', () => {
+		// The other guides use "Acme Content" as an example on purpose.
+		const dir = setUp( clonedFiles(), '--name=Nova Press' );
+
+		[ 'docs/features.md', 'docs/tailwind.md' ].forEach( ( file ) =>
+			expect( read( dir, file ) ).not.toMatch( /acme|project.name/i )
+		);
+	}, 60000 );
+
 	test( 'keeps its own files when setup runs again', () => {
 		const dir = setUp( clonedFiles() );
 		const pkg = JSON.parse( read( dir, 'package.json' ) );
