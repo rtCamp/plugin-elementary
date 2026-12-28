@@ -1,6 +1,6 @@
 # Project Name Features
 
-The WordPress features plugin for Project Name. It holds the site's backend functionality, such as post types, blocks, REST endpoints and settings, so the theme only has to handle presentation.
+The WordPress features plugin for Project Name. It holds the site's post types, blocks, REST endpoints, settings and other functionality that doesn't belong in the theme.
 
 ## Requirements
 

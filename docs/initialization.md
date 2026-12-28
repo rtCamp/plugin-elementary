@@ -74,7 +74,7 @@ What each set contains is listed in [Included features](features.md).
 | Kept example sets | Stay as working references. Their `// wp:example:<key>` markers are removed. |
 | Optional features | `hmr` edits `.env.local`; `tailwind` adds `src/css/tailwind.css`, `postcss.config.js`, dependencies and flips the Tailwind constant. |
 | State | `.wp-scaffold.json` records identity and feature choices. Do not edit it by hand. |
-| Replaced docs | `README.md`, `CHANGELOG.md`, `docs/index.md`, `docs/initialization.md`, `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` become the plugin's own. The new README describes the plugin and links back to plugin-elementary. The replacements come from `project-docs/`, which is then removed. |
+| Replaced docs | `README.md`, `CHANGELOG.md`, `docs/index.md`, `docs/initialization.md`, `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` are replaced by the plugin's own versions from `project-docs/`, which is then removed. |
 | Removed skeleton files | `CONTRIBUTING.md`, `SECURITY.md`, `docs/getting-started.md`, `docs/internal/`, the knowledge graph (`graphify-out/`, `scripts/graphify/`), the AI skills' `evals/`, and the skeleton's GitHub files: `CODEOWNERS`, labels, issue forms, and its documentation and release workflows. The guides in `docs/`, the CI workflow, the pull request template and the Copilot files stay. |
 | `package.json` | The `homepage`, `repository` and `bugs` URLs are removed, because they point at the skeleton. Add your repository's own. |
 | AI instructions | `sync-ai` refreshes `.github/instructions/primitives-php.instructions.md` from the installed framework. |

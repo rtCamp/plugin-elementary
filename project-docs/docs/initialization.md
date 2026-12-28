@@ -1,6 +1,6 @@
 # Manage the plugin
 
-The plugin has been set up. `npm run init` now opens manage mode, where you change the plugin's identity and turn optional features on or off. It is a thin wrapper ([`bin/init.js`](../bin/init.js)) around the init engine in `@rtcamp/wp-tooling`, configured by [`bin/scaffold.config.js`](../bin/scaffold.config.js).
+Run `npm run init` to rename the plugin or turn optional features on or off. The command runs the init engine in `@rtcamp/wp-tooling` with the settings in [`bin/scaffold.config.js`](../bin/scaffold.config.js).
 
 Init rewrites files in place. Commit your work first, so you can review or undo its changes.
 

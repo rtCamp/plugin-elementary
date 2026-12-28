@@ -64,7 +64,7 @@ npm run init -- --features=hmr --yes        # exact enabled set (empty = none)
 - Tailwind enabled → developer runs `npm install` (added `src/css/tailwind.css`, `postcss.config.js`, pinned `@rtcamp/tailwind-config`).
 - Suggest `composer dump-autoload`.
 - If you hand-edited PHP under `inc/`, run `composer format` → `composer lint` → `composer phpstan` and resolve every finding. Never silence a real issue; if unclear, STOP and ask.
-- After first setup, read `AGENTS.md` again. Setup removed the skeleton's own files and replaced its README, docs index, init guide, changelog and AI instructions with the project's versions.
+- After first setup, read `AGENTS.md` again, because setup replaced it with the project's version.
 - Report: new identity, capabilities removed/kept, features toggled, outstanding developer actions.
 
 ## Capability model

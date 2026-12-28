@@ -50,8 +50,6 @@ Result: `{ scaffolds: [{ id, slug, category, kind, origin, counts }, ...] }`. Pi
 
 **Reuse `/init`'s findings if it handed off to you in this session.** When `/init` chained here, you already established the resolved identity and conventions while running init - root namespace, base path (`inc/`), tests namespace + path (`<Root>\Tests` -> `tests/php/`), text domain, and constant prefix. They are facts you set, not guesses: reuse them and SKIP the `composer.json` / plugin-header / `Main.php` reads below that only recover them. You still read a sample implementation for the registration pattern (next paragraph). Because init deleted the briefed `Example*`, sample the pattern from the framework abstract for the kind (`vendor/rtcamp/wp-primitives/inc/Contracts/Abstracts/Abstract<Kind>.php`) or any remaining example; do not guess.
 
-**Read the actual file for any pattern you copy:** registration shape, exact namespace, how a module's `get_classes()` lists classes, and wiring location.
-
 Read, in order:
 
 - `composer.json` -> `autoload.psr-4` (root namespace + base path; here `<Root>\` -> `inc/`, e.g. `RT_Testimonial\Features\` -> `inc/`). `autoload-dev.psr-4` for the tests namespace (`<Root>\Tests\` -> `tests/php/`).

@@ -52,7 +52,7 @@ Rules that keep init working for every downstream project:
 
 ### Project docs
 
-First setup replaces the skeleton's README, changelog, docs index, init guide and AI instructions with versions written for the new plugin, and removes the files that only maintain the skeleton. `cleanup` in `bin/scaffold.config.js` lists both. The engine runs it once and never on a later init, so it can't touch a project's own files.
+First setup replaces the skeleton's README, changelog, docs index, init guide and AI instructions with versions written for the new plugin, and removes the files that only maintain the skeleton. `cleanup` in `bin/scaffold.config.js` lists both. It runs on first setup only, so a later init can't touch a project's own files.
 
 - `project-docs/` holds the new versions, at the path each one moves to. Its relative links work only from that path. It sits outside `bin/` and `.claude/`, which init skips when it fills in the plugin's name.
 - Link to the skeleton as `rtCamp/plugin-elementary`, with a capital C. Init replaces the lowercase Composer package name with the new plugin's package.

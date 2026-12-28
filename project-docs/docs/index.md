@@ -15,7 +15,7 @@ Guides for developers working on this plugin. If you are new to it, start with [
 
 ## How the pieces fit
 
-The plugin was created from [plugin-elementary](https://github.com/rtCamp/plugin-elementary) and uses shared rtCamp libraries. It owns its structure, features, build and checks. The libraries own the reusable behaviour.
+The plugin was created from [plugin-elementary](https://github.com/rtCamp/plugin-elementary) and uses these shared rtCamp libraries.
 
 | Piece | What it provides | Where it is documented |
 | --- | --- | --- |
