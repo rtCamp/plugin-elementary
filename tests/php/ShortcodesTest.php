@@ -136,4 +136,18 @@ final class ShortcodesTest extends TestCase {
 		$this->assertStringNotContainsString( '<h2>', $output );
 		$this->assertStringContainsString( 'Showing 5 example items.', $output );
 	}
+
+	/**
+	 * Attributes removed by the shortcode_atts filter render as empty values.
+	 */
+	public function test_missing_attributes_render_as_empty_values(): void {
+		( new ExampleShortcode() )->register_shortcode();
+
+		add_filter( 'shortcode_atts_' . self::TAG, '__return_empty_array' );
+
+		$output = do_shortcode( '[' . self::TAG . ' title="Hello" count="3"]' );
+
+		$this->assertStringNotContainsString( '<h2>', $output );
+		$this->assertStringContainsString( 'Showing 0 example items.', $output );
+	}
 }
