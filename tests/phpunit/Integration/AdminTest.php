@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Admin;
 use Project_Name\Features\Modules\Admin\ExampleAdminPage;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -49,7 +50,6 @@ final class AdminTest extends TestCase {
 	 */
 	private function module_classes(): array {
 		$method = new ReflectionMethod( Admin::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		return $method->invoke( new Admin() );
 	}

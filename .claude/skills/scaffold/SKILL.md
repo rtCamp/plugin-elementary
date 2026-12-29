@@ -7,7 +7,7 @@ description: Add a scaffold (PHP class, block, CI workflow) to the current proje
 
 Drive `@rtcamp/wp-tooling`. Map the developer's request to a scaffold, derive test cases first, invoke the engine, expand tests, implement to green, report.
 
-This skill is the canonical wp-tooling scaffold skill, tailored to this skeleton's structure (`inc/Modules/<Kind>`, namespace `<Root>\Modules\<Kind>`, tests in `tests/php/`) and the private-package pilot.
+This skill is the canonical wp-tooling scaffold skill, tailored to this skeleton's structure (`inc/Modules/<Kind>`, namespace `<Root>\Modules\<Kind>`, tests in `tests/phpunit/Integration/`) and the private-package pilot.
 
 ## Use for
 
@@ -48,11 +48,11 @@ Result: `{ scaffolds: [{ id, slug, category, kind, origin, counts }, ...] }`. Pi
 
 ### 2. Introspect once per session (cache result)
 
-**Reuse `/init`'s findings if it handed off to you in this session.** When `/init` chained here, you already established the resolved identity and conventions while running init - root namespace, base path (`inc/`), tests namespace + path (`<Root>\Tests` -> `tests/php/`), text domain, and constant prefix. They are facts you set, not guesses: reuse them and SKIP the `composer.json` / plugin-header / `Main.php` reads below that only recover them. You still read a sample implementation for the registration pattern (next paragraph). Because init deleted the briefed `Example*`, sample the pattern from the framework abstract for the kind (`vendor/rtcamp/wp-primitives/inc/Contracts/Abstracts/Abstract<Kind>.php`) or any remaining example; do not guess.
+**Reuse `/init`'s findings if it handed off to you in this session.** When `/init` chained here, you already established the resolved identity and conventions while running init - root namespace, base path (`inc/`), tests namespace + path (`<Root>\Tests\Integration` -> `tests/phpunit/Integration/`), text domain, and constant prefix. They are facts you set, not guesses: reuse them and SKIP the `composer.json` / plugin-header / `Main.php` reads below that only recover them. You still read a sample implementation for the registration pattern (next paragraph). Because init deleted the briefed `Example*`, sample the pattern from the framework abstract for the kind (`vendor/rtcamp/wp-primitives/inc/Contracts/Abstracts/Abstract<Kind>.php`) or any remaining example; do not guess.
 
 Read, in order:
 
-- `composer.json` -> `autoload.psr-4` (root namespace + base path; here `<Root>\` -> `inc/`, e.g. `RT_Testimonial\Features\` -> `inc/`). `autoload-dev.psr-4` for the tests namespace (`<Root>\Tests\` -> `tests/php/`).
+- `composer.json` -> `autoload.psr-4` (root namespace + base path; here `<Root>\` -> `inc/`, e.g. `RT_Testimonial\Features\` -> `inc/`). `autoload-dev.psr-4` for the tests namespace (`<Root>\Tests\` -> `tests/phpunit/`).
 - `package.json` -> scripts. For block scaffolds, parse `build:blocks` for `--output-path=<DIR>` and pass as `--build_dir`. Default `assets/build/blocks`.
 - Main plugin file -> bootstrap class (`Main`) + `Main::CLASSES`.
 - 2-3 existing implementations of the same kind under `inc/Modules/<Kind>/` (e.g. `Example*`): registration pattern, class-name suffix, sub-namespace, and how the module's `get_classes()` lists them. **Read these files** - they are the source of truth for the patterns you copy.
@@ -65,21 +65,21 @@ Confirm findings with the developer in one short message. Proceed on confirmatio
 
 ### 3. Canonical layout
 
-Files group by **kind**, never by feature. `<Root>` = this skeleton's `composer.json` `autoload.psr-4` root (e.g. `RT_Testimonial\Features` -> `inc/`); tests autoload via `<Root>\Tests` -> `tests/php/`. **The engine's own defaults target a different layout (`includes/...`, `Inc\...`, `tests/...`), so you MUST pass this skeleton's conventions on every `add` (§5).**
+Files group by **kind**, never by feature. `<Root>` = this skeleton's `composer.json` `autoload.psr-4` root (e.g. `RT_Testimonial\Features` -> `inc/`); tests autoload via `<Root>\Tests\Integration` -> `tests/phpunit/Integration/`. **The engine's own defaults target a different layout (`includes/...`, `Inc\...`, `tests/...`), so you MUST pass this skeleton's conventions on every `add` (§5).**
 
 | Scaffold | Source dir | Source ns | Test dir | Test ns | Module file (wire here) |
 |---|---|---|---|---|---|
-| `wp/cpt` | `inc/Modules/PostTypes/` | `<Root>\Modules\PostTypes` | `tests/php/` | `<Root>\Tests` | `inc/Modules/PostTypes.php` |
-| `wp/taxonomy` | `inc/Modules/Taxonomies/` | `<Root>\Modules\Taxonomies` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Taxonomies.php` |
-| `wp/block-dynamic` | `inc/Modules/Blocks/` + `src/blocks/<slug>/` + `assets/build/blocks/<slug>/` | `<Root>\Modules\Blocks` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Blocks.php` |
-| `wp/rest` | `inc/Modules/REST/` | `<Root>\Modules\REST` | `tests/php/` | `<Root>\Tests` | `inc/Modules/REST.php` |
-| `wp/shortcode` | `inc/Modules/Shortcodes/` | `<Root>\Modules\Shortcodes` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Shortcodes.php` |
-| `wp/admin-page` | `inc/Modules/Admin/` | `<Root>\Modules\Admin` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Admin.php` |
-| `wp/settings-page` | `inc/Modules/Settings/` | `<Root>\Modules\Settings` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Settings.php` |
-| `wp/user-role` | `inc/Modules/Roles/` | `<Root>\Modules\Roles` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Roles.php` |
-| `wp/cli` | `inc/Modules/CLI/` | `<Root>\Modules\CLI` | `tests/php/` | `<Root>\Tests` | `inc/Modules/CLI.php` |
-| `wp/cron` | `inc/Modules/Cron/` | `<Root>\Modules\Cron` | `tests/php/` | `<Root>\Tests` | `inc/Modules/Cron.php` |
-| `wp/registrable` | `inc/Modules/<Module>/` | `<Root>\Modules\<Module>` | `tests/php/` | `<Root>\Tests` | `inc/Modules/<Module>.php` |
+| `wp/cpt` | `inc/Modules/PostTypes/` | `<Root>\Modules\PostTypes` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/PostTypes.php` |
+| `wp/taxonomy` | `inc/Modules/Taxonomies/` | `<Root>\Modules\Taxonomies` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Taxonomies.php` |
+| `wp/block-dynamic` | `inc/Modules/Blocks/` + `src/blocks/<slug>/` + `assets/build/blocks/<slug>/` | `<Root>\Modules\Blocks` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Blocks.php` |
+| `wp/rest` | `inc/Modules/REST/` | `<Root>\Modules\REST` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/REST.php` |
+| `wp/shortcode` | `inc/Modules/Shortcodes/` | `<Root>\Modules\Shortcodes` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Shortcodes.php` |
+| `wp/admin-page` | `inc/Modules/Admin/` | `<Root>\Modules\Admin` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Admin.php` |
+| `wp/settings-page` | `inc/Modules/Settings/` | `<Root>\Modules\Settings` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Settings.php` |
+| `wp/user-role` | `inc/Modules/Roles/` | `<Root>\Modules\Roles` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Roles.php` |
+| `wp/cli` | `inc/Modules/CLI/` | `<Root>\Modules\CLI` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/CLI.php` |
+| `wp/cron` | `inc/Modules/Cron/` | `<Root>\Modules\Cron` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/Cron.php` |
+| `wp/registrable` | `inc/Modules/<Module>/` | `<Root>\Modules\<Module>` | `tests/phpunit/Integration/` | `<Root>\Tests\Integration` | `inc/Modules/<Module>.php` |
 
 Match the existing directory case exactly (`REST`, `CLI`, not `Rest`/`Cli`).
 
@@ -113,7 +113,7 @@ Always invoke the engine for any kind it covers. Hand-writing is not a substitut
 ```bash
 npx wp-tooling add wp/<kind> --non-interactive --json \
     --namespace='<Root>\Modules\<Kind>' --base_path=inc/Modules/<Kind> \
-    --tests_namespace='<Root>\Tests' --tests_path=tests/php --text_domain=<text-domain> \
+    --tests_namespace='<Root>\Tests\Integration' --tests_path=tests/phpunit/Integration --text_domain=<text-domain> \
     --slug=<slug> --class=<Class> --<other-inputs>=<value> ...
 ```
 
@@ -157,7 +157,7 @@ For block scaffolds, surface a developer action before testing: "run `npm run bu
 | Step | Action |
 |---|---|
 | A | Expand the engine's stub into the full suite from §4's checklist. Strip every `markTestIncomplete`. |
-| B | Run: `npm run test:php` (PHP, under wp-env) / `npm run test:js` (JS). Expect red. `npm run test:php` starts the WP test env itself: if the runner still cannot connect, surface `npm run wp-env start -- --config=.wp-env.tests.json` as a developer action and retry. |
+| B | Run: `npm run test:php` (PHP, under wp-env) / `npm run test:js` (JS). Expect red. `npm run test:php` starts the WP test env itself: if the runner still cannot connect, surface `npm run wp-env:test -- start` as a developer action and retry. |
 | C | Implement just enough production code to flip **one** failing test green. |
 | D | Re-run. Confirm that one test passes. |
 | E | Loop B-D one test at a time. |
@@ -201,7 +201,7 @@ Once green, report:
 - Always use `npx wp-env` (or `node_modules/.bin/wp-env`), never bare `wp-env`.
 - If `wp-env start` reports a port already allocated, start on a free alternate: `WP_ENV_PORT=8890 npm run wp-env start`, or `WP_ENV_PORT=8891 npm run test:php` for the test environment in `.wp-env.tests.json` (find a free port with `lsof -nP -iTCP:<port> -sTCP:LISTEN`).
 - `wp-env start` can flake on a transient image pull (TLS timeout); one retry is allowed, and exit 0 does not mean "up" - confirm `WordPress development site started` appears in the output.
-- `pretest:php` skips `composer install` when `vendor/autoload.php` is newer than `composer.lock` and `vendor/bin/phpunit` exists; if `npm run test:php` still fails on it, run PHPUnit directly: `npx wp-env run --config=.wp-env.tests.json cli --env-cwd=wp-content/plugins/$(basename "$PWD") -- vendor/bin/phpunit -c phpunit.xml.dist`.
+- `pretest:php` skips `composer install` when `vendor/autoload.php` is newer than `composer.lock` and `vendor/bin/phpunit` exists; if `npm run test:php` still fails on it, run PHPUnit directly: `npm run wp-env:test -- run cli --env-cwd=wp-content/plugins/$(basename "$PWD") -- vendor/bin/phpunit -c phpunit.xml.dist --no-coverage`.
 
 **Generated-code quirks (write the code right up front; these survive `composer format`):**
 - **Fully-qualify WP global classes** (`\WP_Error`, `\WP_REST_Request`, `\WP_REST_Response`) everywhere they appear - in code AND docblocks - with NO `use` statement for them. Reason: `composer format` force-qualifies `WP_Error` (Slevomat `FullyQualifiedExceptions` treats `*Error` as an exception) and then strips the now-unused imports, including docblock-only ones like `WP_REST_Request` (`UnusedUses` runs without `searchAnnotations`); PHPStan (scanning `inc/`) then reports `class.notFound` / `return.type` for `<Namespace>\WP_Error`. Writing them fully-qualified avoids the format -> phpstan round-trip.

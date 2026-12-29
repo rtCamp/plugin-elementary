@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\REST;
 use Project_Name\Features\Modules\REST\ExampleRESTController;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -52,7 +53,6 @@ final class RESTTest extends TestCase {
 	 */
 	public function test_controller_is_in_module_get_classes(): void {
 		$method = new ReflectionMethod( REST::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		$this->assertContains( ExampleRESTController::class, $method->invoke( new REST() ) );
 	}

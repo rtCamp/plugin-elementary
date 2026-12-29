@@ -7,9 +7,10 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Core\Assets;
+use Project_Name\Features\Tests\TestCase;
 
 /**
  * Class AssetsHmrTest
@@ -63,7 +64,6 @@ final class AssetsHmrTest extends TestCase {
 	 */
 	private function invoke( string $method ) {
 		$ref = new \ReflectionMethod( Assets::class, $method );
-		$ref->setAccessible( true );
 
 		return $ref->invoke( new Assets( $this->env_file ) );
 	}

@@ -35,7 +35,7 @@ Where generated files go:
 | `wp/cli` | `inc/Modules/CLI/` | The list in `CLI::get_commands()` |
 | `wp/module` | `inc/Modules/<Domain>.php` | `Main::CLASSES` |
 
-Tests go in `tests/php/`. If you removed a domain's example set at init, its module no longer exists: generate one with `wp/module` first (or let `/scaffold` do it).
+Tests go in `tests/phpunit/Integration/`. If you removed a domain's example set at init, its module no longer exists: generate one with `wp/module` first (or let `/scaffold` do it).
 
 ## CLI route
 
@@ -51,20 +51,20 @@ Generate the features in dependency order. Append `--dry-run` to preview a comma
 # Book post type
 npx wp-tooling add wp/cpt --non-interactive --json \
   --namespace='Acme_Content\Features\Modules\PostTypes' --base_path=inc/Modules/PostTypes \
-  --tests_namespace='Acme_Content\Features\Tests' --tests_path=tests/php \
+  --tests_namespace='Acme_Content\Features\Tests\Integration' --tests_path=tests/phpunit/Integration \
   --text_domain=acme-content-features --slug=book --singular=Book --plural=Books --class=Book
 
 # Genre taxonomy, attached to book (--object_type)
 npx wp-tooling add wp/taxonomy --non-interactive --json \
   --namespace='Acme_Content\Features\Modules\Taxonomies' --base_path=inc/Modules/Taxonomies \
-  --tests_namespace='Acme_Content\Features\Tests' --tests_path=tests/php \
+  --tests_namespace='Acme_Content\Features\Tests\Integration' --tests_path=tests/phpunit/Integration \
   --text_domain=acme-content-features --slug=genre --object_type=book \
   --singular=Genre --plural=Genres --class=Genre
 
 # REST controller that creates books in draft: /wp-json/acme-content-features/v1/book-import
 npx wp-tooling add wp/rest --non-interactive --json \
   --namespace='Acme_Content\Features\Modules\REST' --base_path=inc/Modules/REST \
-  --tests_namespace='Acme_Content\Features\Tests' --tests_path=tests/php \
+  --tests_namespace='Acme_Content\Features\Tests\Integration' --tests_path=tests/phpunit/Integration \
   --name=book-import --rest_namespace=acme-content-features
 ```
 

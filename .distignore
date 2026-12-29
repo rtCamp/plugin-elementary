@@ -5,7 +5,6 @@
 # Dotfiles, including .env.local and .wp-env.override.json
 /.*
 /bin/
-/coverage/
 /docs/
 /graphify-out/
 /node_modules/

@@ -7,11 +7,12 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Main;
 use Project_Name\Features\Modules\Shortcodes;
 use Project_Name\Features\Modules\Shortcodes\ExampleShortcode;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -55,7 +56,6 @@ final class ShortcodesTest extends TestCase {
 	 */
 	public function test_module_lists_the_example_shortcode(): void {
 		$method = new ReflectionMethod( Shortcodes::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		$classes = $method->invoke( new Shortcodes() );
 

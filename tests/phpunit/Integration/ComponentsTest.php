@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Core\Components;
 use Project_Name\Features\Main;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -55,7 +56,6 @@ final class ComponentsTest extends TestCase {
 	 */
 	public function test_context_is_the_plugin_slug(): void {
 		$method = new ReflectionMethod( Components::class, 'get_context' );
-		$method->setAccessible( true );
 
 		$this->assertSame( 'project-name-features', $method->invoke( new Components() ) );
 	}

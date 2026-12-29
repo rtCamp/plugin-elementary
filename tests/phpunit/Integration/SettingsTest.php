@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Settings;
 use Project_Name\Features\Modules\Settings\ExampleSettingsPage;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -59,7 +60,6 @@ final class SettingsTest extends TestCase {
 	 */
 	private function module_classes(): array {
 		$method = new ReflectionMethod( Settings::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		return $method->invoke( new Settings() );
 	}

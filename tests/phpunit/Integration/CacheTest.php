@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Cache;
 use Project_Name\Features\Modules\Cache\ExampleCache;
+use Project_Name\Features\Tests\TestCase;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
@@ -51,9 +52,8 @@ final class CacheTest extends TestCase {
 	 * The example is listed in the Cache module's classes.
 	 */
 	public function test_listed_in_cache_module(): void {
-		$module = new \ReflectionClass( Cache::class );
-		$method = $module->getMethod( 'get_classes' );
-		$method->setAccessible( true );
+		$module  = new \ReflectionClass( Cache::class );
+		$method  = $module->getMethod( 'get_classes' );
 		$classes = $method->invoke( new Cache() );
 
 		$this->assertContains( ExampleCache::class, $classes );

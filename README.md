@@ -86,7 +86,7 @@ inc/                        # PSR-4 root: Project_Name\Features\ → inc/
     └── Cache/  Transients/
 src/{blocks,css,js}/        # editable sources → assets/build/ (generated)
 templates/                  # theme-overridable PHP templates
-tests/{php,js}/             # PHPUnit (mirrors inc/) and Vitest
+tests/{phpunit,js}/         # PHPUnit and Vitest
 bin/                        # init wrapper, scaffold config, block scaffolder, helper scripts
 docs/                       # these guides; docs/internal/ is for skeleton maintainers
 project-docs/               # README, docs and AI instructions that init gives the new plugin

@@ -7,11 +7,12 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\PostTypes;
 use Project_Name\Features\Modules\PostTypes\ExamplePostType;
 use Project_Name\Features\Modules\PostTypes\ExamplePostTypeTwo;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -26,7 +27,6 @@ final class PostTypesTest extends TestCase {
 	 */
 	private function module_classes(): array {
 		$method = new ReflectionMethod( PostTypes::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		return $method->invoke( new PostTypes() );
 	}

@@ -7,11 +7,12 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Taxonomies;
 use Project_Name\Features\Modules\Taxonomies\ExampleTaxonomy;
 use Project_Name\Features\Modules\Taxonomies\ExampleTaxonomyTwo;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -26,7 +27,6 @@ final class TaxonomiesTest extends TestCase {
 	 */
 	private function module_classes(): array {
 		$method = new ReflectionMethod( Taxonomies::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		return $method->invoke( new Taxonomies() );
 	}

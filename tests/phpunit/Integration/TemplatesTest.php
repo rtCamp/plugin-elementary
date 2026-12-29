@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Core\Templates;
 use Project_Name\Features\Main;
+use Project_Name\Features\Tests\TestCase;
 
 /**
  * Class TemplatesTest

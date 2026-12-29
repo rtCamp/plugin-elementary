@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Cron;
 use Project_Name\Features\Modules\Cron\ExampleCronJob;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
@@ -60,7 +61,6 @@ final class CronTest extends TestCase {
 	 */
 	public function test_job_is_in_module_get_classes(): void {
 		$method = new ReflectionMethod( Cron::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		$this->assertContains( ExampleCronJob::class, $method->invoke( new Cron() ) );
 	}

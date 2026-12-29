@@ -7,11 +7,12 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Core\Encryption;
 use Project_Name\Features\Helpers\Util;
 use Project_Name\Features\Main;
+use Project_Name\Features\Tests\TestCase;
 use rtCamp\WPPrimitives\Utils\Encryptor;
 
 /**
