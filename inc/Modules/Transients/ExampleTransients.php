@@ -41,10 +41,10 @@ final class ExampleTransients implements Registrable {
 
 	/**
 	 * {@inheritDoc}
-	 *
-	 * No hooks: callers use get_remote_payload() directly.
 	 */
-	public function register_hooks(): void {}
+	public function register_hooks(): void {
+		// No-op. Callers use get_remote_payload() directly.
+	}
 
 	/**
 	 * A remote JSON payload, cached in a transient for an hour.

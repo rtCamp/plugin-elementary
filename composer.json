@@ -15,6 +15,7 @@
         "phpunit/phpunit": "^9.6",
         "rtcamp/wp-phpcs": "^2.0",
         "rtcamp/wp-phpstan": "^2.0",
+        "sirbrillig/phpcs-variable-analysis": "3.0.0 as 2.99.99",
         "wp-cli/i18n-command": "^2.4",
         "wp-phpunit/wp-phpunit": "^7.2",
         "yoast/phpunit-polyfills": "^4.0"

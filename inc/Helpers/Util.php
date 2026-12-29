@@ -29,11 +29,6 @@ use Project_Name\Features\Main;
 final class Util {
 
 	/**
-	 * Static helpers only; no instances.
-	 */
-	private function __construct() {}
-
-	/**
 	 * The plugin's shared Logger. Silent unless WP_DEBUG.
 	 *
 	 * @return Logger Shared logger.
