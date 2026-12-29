@@ -82,7 +82,7 @@ grep -A 8 '"autoload"' composer.json 2>/dev/null
 **Existing tooling configs (skip if present):**
 
 ```bash
-ls .editorconfig phpcs.xml.dist phpstan.neon.dist eslint.config.js .stylelintrc.js \
+ls .editorconfig phpcs.xml.dist phpstan.neon.dist eslint.config.{js,mjs,cjs} stylelint.config.{js,mjs,cjs} .stylelintrc{,.js,.json} \
    phpunit.xml.dist {jest,vitest}.config.{js,cjs,mjs,ts,cts,mts,json} .pa11yci.json 2>/dev/null
 ```
 
@@ -108,8 +108,8 @@ Construct the plan in two phases: **project setup** and **feature scaffolds**.
 | Non-VIP project | `lint/phpcs/full` | `phpcs.xml.dist` exists |
 | Developer explicitly chose core-only PHPCS | `lint/phpcs/core` | `phpcs.xml.dist` exists |
 | PHP present | `lint/phpstan` | `phpstan.neon.dist` exists |
-| JS present | `lint/eslint` | `eslint.config.js` exists |
-| CSS or SCSS present | `lint/stylelint` | `.stylelintrc.js` exists |
+| JS present | `lint/eslint` | `eslint.config.*` exists |
+| CSS or SCSS present | `lint/stylelint` | A Stylelint config exists |
 | Developer wants PHP tests | `setup/phpunit` | `phpunit.xml.dist` exists |
 | Developer wants JS tests | `setup/vitest` | `vitest.config.*` or a Jest config exists |
 | Developer wants a11y tests | `setup/pa11y` | `.pa11yci.json` exists |
