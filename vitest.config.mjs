@@ -27,7 +27,7 @@ export default defineConfig( {
 			// Untested files report 0% instead of being left out.
 			include: [ `src/**/*.${ EXT }` ],
 			reporter: [ 'lcov', 'text-summary' ],
-			reportsDirectory: 'tests/logs',
+			reportsDirectory: 'tests/_output/js-coverage',
 		},
 		projects: [
 			{

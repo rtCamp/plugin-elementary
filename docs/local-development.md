@@ -77,9 +77,9 @@ npm run wp-env:test -- start --xdebug=coverage
 npm run test:php:coverage
 ```
 
-For JavaScript, `npm run test:js:coverage` writes `tests/logs/lcov.info` and an HTML report in `tests/logs/lcov-report/`.
+For JavaScript, `npm run test:js:coverage` writes `tests/_output/js-coverage/lcov.info` and an HTML report in `tests/_output/js-coverage/lcov-report/`.
 
-PHPUnit's cache and the WordPress debug logs go in `tests/_output/` too.
+Tool caches and the WordPress debug logs go in `tests/_output/` too.
 
 Unless you removed it at init, `.github/workflows/test-measure.yml` runs the same checks in CI: lint, JS tests, the PHP × WordPress test matrix (edit `php-versions` / `wp-versions` there) and the build, each gated on which files changed. The jobs themselves live in [wp-shared-workflows](https://github.com/rtCamp/wp-shared-workflows).
 

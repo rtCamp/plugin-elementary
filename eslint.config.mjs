@@ -20,6 +20,7 @@ export default [
 			'**/node_modules/**',
 			'**/vendor/**',
 			'assets/build/**',
+			'tests/_output/**',
 		],
 	},
 ];
