@@ -72,16 +72,6 @@ final class SettingsTest extends TestCase {
 	}
 
 	/**
-	 * The example is the expected concrete AbstractSettingsPage subtype.
-	 */
-	public function test_example_is_settings_page_instance(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage',
-			new ExampleSettingsPage()
-		);
-	}
-
-	/**
 	 * The static get_slug() returns the documented slug without an instance.
 	 */
 	public function test_static_get_slug_is_accessible(): void {

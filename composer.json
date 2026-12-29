@@ -39,6 +39,20 @@
             "ignore": [
                 "szepeviktor/phpstan-wordpress"
             ]
+        },
+        "strauss": {
+            "target_directory": "vendor-prefixed",
+            "namespace_prefix": "Project_Name\\Features\\Vendor\\",
+            "classmap_prefix": "Project_Name_Features_Vendor_",
+            "constant_prefix": "PROJECT_NAME_FEATURES_VENDOR_",
+            "packages": [
+                "rtcamp/wp-primitives"
+            ],
+            "update_call_sites": false,
+            "delete_vendor_packages": true,
+            "optimize_autoloader": true,
+            "include_modified_date": false,
+            "include_author": false
         }
     },
     "autoload": {
@@ -52,6 +66,18 @@
         }
     },
     "scripts": {
+        "prefix-namespaces": [
+            "@php bin/download-strauss.php",
+            "@php tests/_output/strauss.phar",
+            "@php -r \"unlink( 'vendor/composer/autoload_aliases.php' );\"",
+            "@composer dump-autoload"
+        ],
+        "post-install-cmd": "@prefix-namespaces",
+        "post-update-cmd": "@prefix-namespaces",
+        "post-autoload-dump": [
+            "@php bin/download-strauss.php",
+            "@php tests/_output/strauss.phar include-autoloader"
+        ],
         "format": "phpcbf",
         "lint": "phpcs",
         "phpstan": "phpstan analyse --memory-limit=1G",

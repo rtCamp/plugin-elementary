@@ -2,7 +2,7 @@
 /**
  * Example: cache an expensive query with the framework Cache utility.
  *
- * Shows {@see \rtCamp\WPPrimitives\Utils\Cache} namespacing, `remember()` and
+ * Shows {@see \Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Cache} namespacing, `remember()` and
  * group invalidation. Swap the query for your own expensive work.
  *
  * @package Project_Name\Features
@@ -12,8 +12,8 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Cache;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
-use rtCamp\WPPrimitives\Utils\Cache;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Cache;
 
 /**
  * Class - ExampleCache

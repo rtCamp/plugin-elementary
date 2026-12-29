@@ -51,7 +51,7 @@ templates/                  # PHP templates a theme can override
 tests/{php,js}/             # PHPUnit and Vitest tests
 bin/                        # setup and scaffolding scripts
 docs/                       # developer guides
-vendor/rtcamp/wp-primitives/ # the framework, installed by Composer (never edit)
+vendor-prefixed/            # the framework, prefixed by Strauss (never edit)
 ```
 
 ## Credits

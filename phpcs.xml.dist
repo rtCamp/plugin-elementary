@@ -54,6 +54,15 @@
 		</properties>
 		<exclude-pattern>tests/*</exclude-pattern>
 		<exclude-pattern>src/blocks/*/render.php</exclude-pattern>
+		<exclude-pattern>/bin/*</exclude-pattern>
+	</rule>
+
+	<!-- Scripts in bin/ run on the command line, outside WordPress and VIP. -->
+	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
+		<exclude-pattern>/bin/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
+		<exclude-pattern>/bin/*</exclude-pattern>
 	</rule>
 
 	<rule ref="WordPress-Docs">
@@ -102,6 +111,7 @@
 
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
 	<exclude-pattern>*/build/*</exclude-pattern>
 	<exclude-pattern>/assets/build/js/*.asset.php</exclude-pattern>
 	<exclude-pattern>*/.github/*</exclude-pattern>

@@ -15,6 +15,7 @@ parameters:
     paths:
         - project-name-features.php
         - inc
+        - bin
     excludePaths:
         # Optional: absent until the first build.
         - assets/build (?)

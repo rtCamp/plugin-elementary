@@ -12,7 +12,7 @@ namespace Project_Name\Features\Modules\Taxonomies;
 // wp:example:post-types.
 use Project_Name\Features\Modules\PostTypes\ExamplePostType;
 // wp:example:post-types:end.
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
 
 /**
  * Class - ExampleTaxonomy

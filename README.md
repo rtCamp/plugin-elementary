@@ -91,7 +91,7 @@ bin/                        # init wrapper, scaffold config, block scaffolder, h
 docs/                       # these guides; docs/internal/ is for skeleton maintainers
 project-docs/               # README, docs and AI instructions that init gives the new plugin
 .github/                    # CI caller, issue/PR templates, Copilot instructions and prompts
-vendor/rtcamp/wp-primitives/ # the framework (Composer-managed; never edit)
+vendor-prefixed/            # the framework, prefixed by Strauss (never edit)
 ```
 
 Some of these folders hold examples that initialization can remove; see [Included features](docs/features.md#supplied-examples).

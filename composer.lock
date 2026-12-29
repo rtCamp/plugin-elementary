@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6cc1718cfd9b6e9ce773dec3afb9b8ae",
+    "content-hash": "1d5ef0e261cc9efb5ffedd0ffc3f7d94",
     "packages": [
         {
             "name": "rtcamp/wp-primitives",

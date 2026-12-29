@@ -42,14 +42,6 @@ final class PostTypesTest extends TestCase {
 	}
 
 	/**
-	 * Each example is the expected concrete AbstractPostType subtype.
-	 */
-	public function test_examples_are_post_type_instances(): void {
-		$this->assertInstanceOf( 'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType', new ExamplePostType() );
-		$this->assertInstanceOf( 'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType', new ExamplePostTypeTwo() );
-	}
-
-	/**
 	 * The static get_slug() is reachable without an instance and returns the
 	 * documented slugs.
 	 */

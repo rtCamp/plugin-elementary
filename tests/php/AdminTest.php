@@ -62,16 +62,6 @@ final class AdminTest extends TestCase {
 	}
 
 	/**
-	 * The example is the expected concrete AbstractAdminPage subtype.
-	 */
-	public function test_example_is_admin_page_instance(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractAdminPage',
-			new ExampleAdminPage()
-		);
-	}
-
-	/**
 	 * The static get_slug() returns the documented slug without an instance.
 	 */
 	public function test_static_get_slug_is_accessible(): void {

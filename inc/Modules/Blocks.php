@@ -14,7 +14,7 @@ declare( strict_types = 1 );
 namespace Project_Name\Features\Modules;
 
 use Project_Name\Features\Modules\Blocks\ExampleDynamicBlock;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
 
 /**
  * Class - Blocks

@@ -17,6 +17,7 @@ Thumbs.db
 
 # Packages
 /vendor/
+/vendor-prefixed/
 /node_modules/
 
 # Enviroment
@@ -40,6 +41,7 @@ assets/build/
 /.wp-env.tests.override.json
 
 # Tests & Coverage
+/tests/_output/
 /coverage/
 .phpunit.cache/
 

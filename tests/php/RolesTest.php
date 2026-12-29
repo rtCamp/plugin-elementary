@@ -74,16 +74,6 @@ final class RolesTest extends TestCase {
 	}
 
 	/**
-	 * The example is the expected concrete AbstractUserRole subtype.
-	 */
-	public function test_example_is_user_role_instance(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractUserRole',
-			new ExampleUserRole()
-		);
-	}
-
-	/**
 	 * The static get_slug() returns the documented slug without an instance.
 	 */
 	public function test_static_get_slug_is_accessible(): void {

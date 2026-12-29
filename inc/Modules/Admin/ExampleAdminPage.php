@@ -13,7 +13,7 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Admin;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractAdminPage;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractAdminPage;
 
 /**
  * Class ExampleAdminPage

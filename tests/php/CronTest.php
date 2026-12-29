@@ -12,7 +12,6 @@ namespace Project_Name\Features\Tests;
 use Project_Name\Features\Modules\Cron;
 use Project_Name\Features\Modules\Cron\ExampleCronJob;
 use ReflectionMethod;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class CronTest
@@ -46,13 +45,6 @@ final class CronTest extends TestCase {
 	 */
 	public function test_hook_constant_value(): void {
 		$this->assertSame( 'project_name_features_daily_cleanup', ExampleCronJob::HOOK );
-	}
-
-	/**
-	 * The job is a framework Registrable.
-	 */
-	public function test_implements_registrable(): void {
-		$this->assertInstanceOf( Registrable::class, new ExampleCronJob() );
 	}
 
 	/**

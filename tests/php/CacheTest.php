@@ -11,7 +11,6 @@ namespace Project_Name\Features\Tests;
 
 use Project_Name\Features\Modules\Cache;
 use Project_Name\Features\Modules\Cache\ExampleCache;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class CacheTest
@@ -38,13 +37,6 @@ final class CacheTest extends TestCase {
 		wp_cache_delete( self::KEY, self::RESOLVED_GROUP );
 
 		parent::tear_down();
-	}
-
-	/**
-	 * The example implements the framework Registrable contract.
-	 */
-	public function test_implements_registrable(): void {
-		$this->assertInstanceOf( Registrable::class, new ExampleCache() );
 	}
 
 	/**

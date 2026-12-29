@@ -13,7 +13,7 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Settings;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
 
 /**
  * Class ExampleSettingsPage

@@ -10,7 +10,7 @@ The skeleton is a consumer of three shared repositories. Fix a problem where it 
 
 | Concern | Owner | In this repo |
 | --- | --- | --- |
-| Registration system, `Abstract*` classes, loaders, utilities | [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) | Consumed through `vendor/`. `inc/Core/*` are thin subclasses. |
+| Registration system, `Abstract*` classes, loaders, utilities | [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) | Consumed through `vendor-prefixed/`. `inc/Core/*` are thin subclasses. |
 | PHP review rules (`primitives-php.instructions.md`) | `wp-primitives` | Generated into `.github/instructions/` by `npm run sync-ai`. Never edit the generated copy. |
 | Plugin structure rules (`structure.instructions.md`), `AGENTS.md` | This repo | Edit here. |
 | Init engine, scaffold catalogue, release scripts, Git hooks | [`@rtcamp/wp-tooling`](https://github.com/rtCamp/wp-tooling) | `bin/init.js` wraps the engine; `bin/scaffold.config.js` configures it. |

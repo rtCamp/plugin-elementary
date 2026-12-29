@@ -9,9 +9,9 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\REST;
 
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractRESTController;
 use WP_REST_Response;
 use WP_REST_Server;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractRESTController;
 
 /**
  * Class - ExampleRESTController

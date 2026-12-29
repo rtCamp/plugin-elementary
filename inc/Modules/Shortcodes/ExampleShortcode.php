@@ -9,7 +9,7 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Shortcodes;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractShortcode;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractShortcode;
 
 /**
  * Class - ExampleShortcode

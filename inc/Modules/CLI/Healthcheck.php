@@ -9,7 +9,7 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\CLI;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\CLICommand;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\CLICommand;
 
 /**
  * Class - Healthcheck

@@ -1,6 +1,6 @@
 # AGENTS.md: Project Name Features
 
-This is a WordPress plugin built on `rtcamp/wp-primitives`. It was created from [plugin-elementary](https://github.com/rtCamp/plugin-elementary).
+This is a WordPress plugin built on `rtcamp/wp-primitives`, which Strauss prefixes with `extra.strauss.namespace_prefix` from `composer.json` in the gitignored `vendor-prefixed/`. It was created from [plugin-elementary](https://github.com/rtCamp/plugin-elementary).
 
 Read what the task needs:
 
@@ -45,7 +45,7 @@ To add a feature, use the `scaffold` skill or `npx wp-tooling add` instead of wr
 - Hook into WordPress from a `Registrable` class. Add `Shareable` only when other code fetches the instance with `get_shared()`. Only `Main` is a `Singleton`.
 - Escape output, sanitize input and use `$wpdb->prepare()`. Check a nonce and `current_user_can()` before you change data. Give every REST route a real `permission_callback`.
 - Start every PHP file with `declare( strict_types = 1 );`. Use full types, `@package` and `@since`, and `static::` instead of `self::`. Match the namespace to the folder and the file name to the class.
-- Prefer WordPress and `@wordpress/*` APIs over custom code. Never edit WordPress core or `vendor/`.
+- Prefer WordPress and `@wordpress/*` APIs over custom code. Never edit WordPress core, `vendor/` or `vendor-prefixed/`.
 - Write prose in British English and code in American English (`color`, `optimize`).
 - `init` and `scaffold` exist as Claude skills in `.claude/skills/` and as Copilot prompts in `.github/prompts/`. When you change one, change the other.
 

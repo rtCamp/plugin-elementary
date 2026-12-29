@@ -9,8 +9,8 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Core;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
-use rtCamp\WPPrimitives\Utils\Encryptor;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Encryptor;
 
 /**
  * Class - Encryption

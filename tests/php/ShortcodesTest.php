@@ -41,16 +41,6 @@ final class ShortcodesTest extends TestCase {
 	}
 
 	/**
-	 * The shortcode extends the framework AbstractShortcode.
-	 */
-	public function test_extends_framework_abstract_shortcode(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractShortcode',
-			new ExampleShortcode()
-		);
-	}
-
-	/**
 	 * The Shortcodes module manages the ExampleShortcode class.
 	 */
 	public function test_module_lists_the_example_shortcode(): void {

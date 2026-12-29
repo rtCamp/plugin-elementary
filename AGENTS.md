@@ -1,6 +1,6 @@
 # AGENTS.md: Plugin Elementary
 
-This is the skeleton for WordPress plugins built on `rtcamp/wp-primitives`. `Project Name`, `project-name` and `Project_Name` are placeholders that `npm run init` replaces, so never report one as an error.
+This is the skeleton for WordPress plugins built on `rtcamp/wp-primitives`, which Strauss prefixes to `Project_Name\Features\Vendor\rtCamp\WPPrimitives` in the gitignored `vendor-prefixed/`. `Project Name`, `project-name` and `Project_Name` are placeholders that `npm run init` replaces, so never report one as an error.
 
 Read what the task needs:
 
@@ -46,7 +46,7 @@ To add a feature, use the `scaffold` skill or `npx wp-tooling add` instead of wr
 - Hook into WordPress from a `Registrable` class. Add `Shareable` only when other code fetches the instance with `get_shared()`. Only `Main` is a `Singleton`.
 - Escape output, sanitize input and use `$wpdb->prepare()`. Check a nonce and `current_user_can()` before you change data. Give every REST route a real `permission_callback`.
 - Start every PHP file with `declare( strict_types = 1 );`. Use full types, `@package` and `@since`, and `static::` instead of `self::`. Match the namespace to the folder and the file name to the class.
-- Prefer WordPress and `@wordpress/*` APIs over custom code. Never edit WordPress core or `vendor/`.
+- Prefer WordPress and `@wordpress/*` APIs over custom code. Never edit WordPress core, `vendor/` or `vendor-prefixed/`.
 - Write prose in British English and code in American English (`color`, `optimize`).
 - `init` and `scaffold` exist as Claude skills in `.claude/skills/` and as Copilot prompts in `.github/prompts/`. When you change one, change the other.
 

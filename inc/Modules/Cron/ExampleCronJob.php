@@ -12,7 +12,7 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Cron;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 /**
  * Class - ExampleCronJob

@@ -10,7 +10,8 @@
 const fs = require( 'fs' );
 const { spawnSync } = require( 'child_process' );
 
-const script = 'vendor/rtcamp/wp-primitives/bin/sync-ai-instructions.js';
+const script =
+	'vendor-prefixed/rtcamp/wp-primitives/bin/sync-ai-instructions.js';
 
 if ( ! fs.existsSync( script ) ) {
 	console.log(

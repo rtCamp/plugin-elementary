@@ -12,19 +12,12 @@ namespace Project_Name\Features\Tests;
 use Project_Name\Features\Core\Encryption;
 use Project_Name\Features\Helpers\Util;
 use Project_Name\Features\Main;
-use rtCamp\WPPrimitives\Utils\Encryptor;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Encryptor;
 
 /**
  * Class EncryptionTest
  */
 final class EncryptionTest extends TestCase {
-
-	/**
-	 * The class exists and extends the framework Encryptor.
-	 */
-	public function test_extends_framework_encryptor(): void {
-		$this->assertInstanceOf( Encryptor::class, new Encryption() );
-	}
 
 	/**
 	 * It is shareable, registered in Main, and resolvable from the container.

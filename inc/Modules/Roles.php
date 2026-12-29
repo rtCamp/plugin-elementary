@@ -13,7 +13,7 @@ declare( strict_types = 1 );
 namespace Project_Name\Features\Modules;
 
 use Project_Name\Features\Modules\Roles\ExampleUserRole;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
 
 /**
  * Class - Roles

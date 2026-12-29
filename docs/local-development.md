@@ -85,7 +85,7 @@ The Git hooks installed by `npm install` enforce [Conventional Commits](https://
 
 ## Build for delivery
 
-`vendor/` and `assets/build/` are gitignored, so a deployable copy has to be built:
+`vendor/`, `vendor-prefixed/` and `assets/build/` are gitignored, so a deployable copy has to be built:
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -95,15 +95,17 @@ npm run release:zip        # writes dist/project-name-features-<version>.zip
 
 If your host deploys from a build step or a site repository instead, run the first two commands there.
 
+Don't pass `--no-scripts` to Composer: its scripts write the prefixed wp-primitives to `vendor-prefixed/`. The first run downloads Strauss from GitHub.
+
 ### What goes in the zip
 
-`release:zip` packs the working tree as it is on disk and never reads `.gitignore`. That is how the built `vendor/` and `assets/build/` get in, but it also means:
+`release:zip` packs the working tree as it is on disk and never reads `.gitignore`. That is how the built `vendor/`, `vendor-prefixed/` and `assets/build/` get in, but it also means:
 
 - The plugin ships a [`.distignore`](../.distignore) that leaves out development files: dotfiles (including the gitignored `.env.local` and `.wp-env.override.json`), `src/` (except `src/components/`), `docs/`, `tests/`, `bin/`, build and lint configs, the lock files, and `README.md` (a developer guide whose links point at files the zip leaves out).
 - A `.distignore` replaces the built-in default list rather than extending it, and does not support `!` negation, so it must list everything to leave out. Keep it up to date when you add files that should not ship.
 - Without a `.distignore`, only `.git/`, `dist/`, `tests/`, `node_modules/`, `bin/`, `.github/`, `*.config.js` and `package-lock.json` would be left out.
 
-The zip keeps the main plugin file, `inc/`, `templates/`, `src/components/` (component PHP loaded at runtime), `languages/`, `assets/`, `vendor/`, `composer.json`, `CHANGELOG.md` and `LICENSE.md`. Check the result with `unzip -l dist/*.zip`.
+The zip keeps the main plugin file, `inc/`, `templates/`, `src/components/` (component PHP loaded at runtime), `languages/`, `assets/`, `vendor/`, `vendor-prefixed/`, `composer.json`, `CHANGELOG.md` and `LICENSE.md`. Check the result with `unzip -l dist/*.zip`.
 
 ### Release scripts
 

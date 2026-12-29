@@ -9,8 +9,8 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features;
 
-use rtCamp\WPPrimitives\Contracts\Traits\Loader;
-use rtCamp\WPPrimitives\Contracts\Traits\Singleton;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Traits\Loader;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Traits\Singleton;
 
 /**
  * Class - Main

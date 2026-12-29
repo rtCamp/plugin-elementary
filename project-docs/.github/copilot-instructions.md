@@ -6,7 +6,7 @@ Detailed, path-scoped rules live in [`.github/instructions/`](instructions/):
 - `primitives-php.instructions.md` (copied from the framework by `npm run sync-ai`): `**/*.php` framework architecture, security, testing, review flags.
 - `structure.instructions.md`: plugin layout and wiring.
 
-The framework (`rtCamp\WPPrimitives`) lives in the gitignored `vendor/` and is not visible at review.
+The framework (`rtCamp\WPPrimitives`, prefixed by Strauss with `extra.strauss.namespace_prefix` from `composer.json`) lives in the gitignored `vendor-prefixed/` and is not visible at review.
 
 ## Task prompts
 

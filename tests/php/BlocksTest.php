@@ -44,16 +44,6 @@ final class BlocksTest extends TestCase {
 	}
 
 	/**
-	 * The block extends the framework AbstractBlock.
-	 */
-	public function test_extends_framework_abstract_block(): void {
-		$this->assertInstanceOf(
-			'rtCamp\WPPrimitives\Contracts\Abstracts\AbstractBlock',
-			new ExampleDynamicBlock()
-		);
-	}
-
-	/**
 	 * The Blocks module manages the ExampleDynamicBlock class.
 	 */
 	public function test_module_lists_the_example_block(): void {

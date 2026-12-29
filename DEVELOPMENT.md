@@ -4,7 +4,7 @@ This guide shows how to extend the plugin by hand: where new code belongs, which
 
 Run commands from the plugin directory. The examples use an initialized plugin named **Acme Content**: namespace `Acme_Content\Features`, tests namespace `Acme_Content\Features\Tests`, text domain `acme-content-features`. Replace them with the values in your own `composer.json` and plugin header.
 
-The plugin sits on two layers. `vendor/rtcamp/wp-primitives/` is the upstream [framework](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/index.md): the registration system, abstract base classes, loaders and utilities, installed by Composer. `inc/` is everything project-specific. Never edit `vendor/`; it is overwritten on the next `composer install`, and framework changes belong in the framework repository.
+The plugin sits on two layers. `vendor-prefixed/rtcamp/wp-primitives/` is the upstream [framework](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/index.md): the registration system, abstract base classes, loaders and utilities, installed by Composer. `inc/` is everything project-specific. Never edit `vendor-prefixed/`; it is overwritten on the next `composer install`, and framework changes belong in the framework repository.
 
 ## Before adding code
 
@@ -139,7 +139,7 @@ declare( strict_types = 1 );
 
 namespace Acme_Content\Features\Modules\PostTypes;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType;
+use Acme_Content\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType;
 
 /**
  * Class Book
@@ -214,7 +214,7 @@ Then `inc/Modules/Taxonomies/Genre.php`. `get_object_types()` is what attaches i
 namespace Acme_Content\Features\Modules\Taxonomies;
 
 use Acme_Content\Features\Modules\PostTypes\Book;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
+use Acme_Content\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
 
 final class Genre extends AbstractTaxonomy {
 	public static function get_slug(): string {
@@ -248,7 +248,7 @@ When a feature fits no existing module, for example a publisher feed integration
    namespace Acme_Content\Features\Modules;
 
    use Acme_Content\Features\Modules\Integrations\PublisherFeed;
-   use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
+   use Acme_Content\Features\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractModule;
 
    final class Integrations extends AbstractModule {
    	protected function get_classes(): array {

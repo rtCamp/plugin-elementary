@@ -2,7 +2,7 @@
 /**
  * Example: cache an expensive remote request with the framework Transients utility.
  *
- * Shows {@see \rtCamp\WPPrimitives\Utils\Transients} caching a remote HTTP call.
+ * Shows {@see \Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Transients} caching a remote HTTP call.
  * Call get_remote_payload() from a block, shortcode or REST route.
  *
  * @package Project_Name\Features
@@ -12,8 +12,8 @@ declare( strict_types = 1 );
 
 namespace Project_Name\Features\Modules\Transients;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
-use rtCamp\WPPrimitives\Utils\Transients;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
+use Project_Name\Features\Vendor\rtCamp\WPPrimitives\Utils\Transients;
 
 /**
  * Class - ExampleTransients
