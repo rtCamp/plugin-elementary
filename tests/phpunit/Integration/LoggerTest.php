@@ -7,11 +7,12 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Core\Logger;
 use Project_Name\Features\Helpers\Util;
 use Project_Name\Features\Main;
+use Project_Name\Features\Tests\TestCase;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 

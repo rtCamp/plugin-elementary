@@ -7,7 +7,7 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Core\PluginSetup;
 // wp:example:cron.
@@ -16,6 +16,7 @@ use Project_Name\Features\Modules\Cron\ExampleCronJob;
 // wp:example:roles.
 use Project_Name\Features\Modules\Roles\ExampleUserRole;
 // wp:example:roles:end.
+use Project_Name\Features\Tests\TestCase;
 
 /**
  * Class UninstallTest
@@ -43,7 +44,7 @@ final class UninstallTest extends TestCase {
 			define( 'WP_UNINSTALL_PLUGIN', plugin_basename( PROJECT_NAME_FEATURES_FILE ) );
 		}
 
-		require dirname( __DIR__, 2 ) . '/uninstall.php';
+		require dirname( __DIR__, 3 ) . '/uninstall.php';
 
 		$this->assertFalse( get_option( 'project_name_features_version' ) );
 		// wp:example:settings.

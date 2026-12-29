@@ -48,7 +48,7 @@ inc/                        # PSR-4 root: Project_Name\Features\ → inc/
 └── Modules/                # one module per feature domain, with its classes in the matching subfolder
 src/{blocks,css,js}/        # editable sources, built into assets/build/
 templates/                  # PHP templates a theme can override
-tests/{php,js}/             # PHPUnit and Vitest tests
+tests/{phpunit,js}/         # PHPUnit and Vitest tests
 bin/                        # setup and scaffolding scripts
 docs/                       # developer guides
 vendor/rtcamp/wp-primitives/ # the framework, installed by Composer (never edit)

@@ -29,19 +29,17 @@ assets/build/
 # Release zips written by `npm run release:zip`
 /dist/
 
-# Cache
-.phpunit.result.cache
-
 # Configs
 /phpcs.xml
+/phpunit.xml
 
 # WP ENV
 /.wp-env.override.json
 /.wp-env.tests.override.json
 
-# Tests & Coverage
-/coverage/
-.phpunit.cache/
+# PHPUnit output and coverage
+/tests/_output/*
+!/tests/_output/.gitkeep
 
 # Graphify knowledge graph: track the queryable graph + report, ignore the rest.
 /graphify-out/*

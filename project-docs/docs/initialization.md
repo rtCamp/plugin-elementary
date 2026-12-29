@@ -48,7 +48,7 @@ npm run init -- --features=hmr --yes     # set the exact enabled set
 
 Example sets were kept or removed during setup, and init can't add or remove them now. `npm run init -- --list` shows which ones the plugin still has.
 
-- **To remove one,** delete `inc/Modules/<Module>.php`, the `inc/Modules/<Module>/` folder and `tests/php/<Module>Test.php`, then remove the module's line from `Main::CLASSES` in `inc/Main.php`. Search for the deleted class names to find any other use. For **Blocks**, also delete the `example-*` files in `src/blocks/` and `templates/block-templates/`, and their names in `Assets::STATIC_BLOCKS`.
+- **To remove one,** delete `inc/Modules/<Module>.php`, the `inc/Modules/<Module>/` folder and `tests/phpunit/Integration/<Module>Test.php`, then remove the module's line from `Main::CLASSES` in `inc/Main.php`. Search for the deleted class names to find any other use. For **Blocks**, also delete the `example-*` files in `src/blocks/` and `templates/block-templates/`, and their names in `Assets::STATIC_BLOCKS`.
 - **To add functionality,** use [Scaffolding](scaffolding.md).
 
 ## Troubleshooting

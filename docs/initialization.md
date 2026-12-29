@@ -70,7 +70,7 @@ What each set contains is listed in [Included features](features.md).
 | --- | --- |
 | Identity | `Project Name` / `project-name` / `Project_Name` / `PROJECT_NAME` tokens are replaced across source, config, tests and docs. The main file is renamed. |
 | Version | Written to the main file's header and `package.json`. |
-| Removed example sets | The module file (`inc/Modules/<Module>.php`), its folder, its test (`tests/php/<Module>Test.php`), its `Main::CLASSES` line and any coupled region (for example the static block list in `inc/Core/Assets.php` for `blocks`, the unschedule call in `inc/Core/PluginSetup.php` for `cron`). |
+| Removed example sets | The module file (`inc/Modules/<Module>.php`), its folder, its test (`tests/phpunit/Integration/<Module>Test.php`), its `Main::CLASSES` line and any coupled region (for example the static block list in `inc/Core/Assets.php` for `blocks`, the unschedule call in `inc/Core/PluginSetup.php` for `cron`). |
 | Kept example sets | Stay as working references. Their `// wp:example:<key>` markers are removed. |
 | Optional features | `hmr` edits `.env.local`; `tailwind` adds `src/css/tailwind.css`, `postcss.config.js`, dependencies and flips the Tailwind constant. |
 | State | `.wp-scaffold.json` records identity and feature choices. Do not edit it by hand. |
@@ -85,7 +85,7 @@ Init does not generate a translation template. Run `npm run pot` when preparing 
 
 1. Run `npm run init -- --list` and confirm the kept sets and feature states match your choices.
 2. Inspect the main plugin file, `composer.json`, `package.json` and `.wp-scaffold.json` for the resolved name, namespace, prefixes and version.
-3. Review `git status` and the diff: removed sets should be gone from `inc/Modules/`, `tests/php/` and `Main::CLASSES`.
+3. Review `git status` and the diff: removed sets should be gone from `inc/Modules/`, `tests/phpunit/Integration/` and `Main::CLASSES`.
 4. Start WordPress and confirm the plugin activates and the kept examples load.
 
 Follow any dependency instructions init prints, then make a baseline commit.

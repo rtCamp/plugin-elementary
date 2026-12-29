@@ -23,7 +23,7 @@ Flag real contract/security violations, not style. Allow any correct implementat
 
 ## Mandatory
 
-- **TDD**: failing PHPUnit test first (`tests/php/` mirrors `inc/`, extend the package `TestCase`), then code.
+- **TDD**: failing PHPUnit test first (`tests/phpunit/Integration/` mirrors `inc/`, extend the package `TestCase`), then code.
 - `declare( strict_types = 1 );` at the top of every file. Full param + return types. `@package` + `@since` on every class/trait docblock.
 - `snake_case` methods, `PascalCase` classes, filename === class, namespace === directory (PSR-4).
 - `static::`, never `self::`, for late static binding.
@@ -45,7 +45,7 @@ Flag real contract/security violations, not style. Allow any correct implementat
 
 ## Flag on review (priority order)
 
-1. **MANDATORY: always post, exempt from dedupe/trim/budget:** a new/changed `Abstract*` subclass or `Registrable` (post type, taxonomy, block, shortcode, REST, settings, role, cron) shipped without a matching test in `tests/php/`. Flag on EVERY such PR, even amid higher-severity issues.
+1. **MANDATORY: always post, exempt from dedupe/trim/budget:** a new/changed `Abstract*` subclass or `Registrable` (post type, taxonomy, block, shortcode, REST, settings, role, cron) shipped without a matching test in `tests/phpunit/Integration/`. Flag on EVERY such PR, even amid higher-severity issues.
 2. `Singleton`/`::get_instance()` outside `Main`. Use `Loader`+`Registrable` (or `Shareable`+`get_shared()` if retrieval is needed). Never a service locator.
 3. `Shareable` with no real later-retrieval need. Use plain `Registrable`.
 4. WP-hooking class not implementing `Registrable` / not loaded via the `Loader`.

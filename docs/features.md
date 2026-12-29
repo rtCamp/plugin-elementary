@@ -41,7 +41,7 @@ Every set is kept by default. Removing a set at init deletes its module, classes
 | `transients` | `Modules/Transients/ExampleTransients.php` | Framework `Transients` caching a remote request for an hour ([utilities](https://github.com/rtCamp/wp-primitives/blob/v2.0.0/docs/utilities.md#transients)) | No UI; call `get_remote_payload()` from a block, shortcode or REST route. |
 | `test-measure` | `.github/workflows/test-measure.yml` | The CI caller for wp-shared-workflows | Runs on every pull request and on pushes to `master`. |
 
-Paths are relative to `inc/`, except the `src/`, `templates/` and `.github/` entries. Each module's test is `tests/php/<Module>Test.php`.
+Paths are relative to `inc/`, except the `src/`, `templates/` and `.github/` entries. Each module's test is `tests/phpunit/Integration/<Module>Test.php`.
 
 To call the REST example from the terminal as an administrator:
 

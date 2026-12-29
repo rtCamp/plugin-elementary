@@ -28,7 +28,7 @@ Refactors, bug fixes, hand-written features, anything no scaffold covers.
 Read: `composer.json` `autoload.psr-4` (root ns + path) and `autoload-dev.psr-4` (tests ns); `package.json` scripts (block build `--output-path`); main plugin file (bootstrap class + register method); 2-3 existing implementations of the same kind. Confirm findings in one short message.
 
 ### 3. Canonical layout
-Group files by **kind**, never by feature. `<Root>` = autoload root. Source `inc/<Kind>/`, tests `tests/php/<Kind>/`, module `inc/Modules/<Kind>.php`. A multi-kind feature spans the per-kind dirs and wires into each kind's module. A per-feature module folder (`Modules/<Feature>/...`) is an anti-pattern; flag it, do not add to it.
+Group files by **kind**, never by feature. `<Root>` = autoload root. Source `inc/<Kind>/`, tests `tests/phpunit/Integration/`, module `inc/Modules/<Kind>.php`. A multi-kind feature spans the per-kind dirs and wires into each kind's module. A per-feature module folder (`Modules/<Feature>/...`) is an anti-pattern; flag it, do not add to it.
 
 ### 4. Derive test cases (BEFORE any scaffold call)
 Checklist: happy path, edge cases (empty/missing/boundary), error paths (invalid input, missing auth/capability), kind-specific integration (e.g. `wp/cpt`: `post_type_exists()`, supports, REST exposure; `wp/rest`: route registered, `permission_callback`, schema). Show the checklist; resolve add/remove with the developer before scaffolding.
@@ -44,7 +44,7 @@ Apply project-sampled conventions (class suffix, sub-namespace, vendor prefix, b
 - `ai.wiring`: for each snippet, place after its anchor (or last sampled occurrence), show file + line + rendered snippet, get consent, insert idempotently.
 
 ### 7. TDD loop (mandatory)
-Tests before implementation, no exceptions. A. Expand the engine stub into the full suite from §4; strip every `markTestIncomplete`. B. Run `composer test` (PHP) / `npm run test:js` (JS); expect red. C. Implement just enough to flip ONE test green. D. Re-run. E. Loop B-D one test at a time. F. Refactor, re-run. G. Final gates: full PHPUnit, full Vitest if JS touched, PHP compliance (§7a), `npm run lint:js`. For blocks, surface `npm run build:dev` as a developer action before testing. Name editor tests `test/*.jsdom.test.jsx`.
+Tests before implementation, no exceptions. A. Expand the engine stub into the full suite from §4; strip every `markTestIncomplete`. B. Run `npm run test:php` (PHP) / `npm run test:js` (JS); expect red. C. Implement just enough to flip ONE test green. D. Re-run. E. Loop B-D one test at a time. F. Refactor, re-run. G. Final gates: full PHPUnit, full Vitest if JS touched, PHP compliance (§7a), `npm run lint:js`. For blocks, surface `npm run build:dev` as a developer action before testing. Name editor tests `test/*.jsdom.test.jsx`.
 
 ### 7a. PHP compliance (required, on changed PHP)
 Write compliant PHP up front (`declare( strict_types = 1 );`, short arrays, full types, prefixed globals, `@package`/`@since`, `static::`). Then: `composer format` (phpcbf) → `composer lint` (phpcs, `rtCampWP` ruleset) → `composer phpstan` (PHPStan). Resolve every finding in the generated code. Never silence a real issue with a blanket `phpcs:ignore`/`@phpstan-ignore`; if a fix is unclear or changes behaviour/API, STOP and ask.

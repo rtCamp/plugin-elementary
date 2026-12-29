@@ -1,11 +1,14 @@
 {
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "testsEnvironment": false,
   "core": null,
   "port": 8889,
   "plugins": [
     "."
   ],
-  "testsEnvironment": false,
   "config": {
-    "WP_DEBUG": true
+    "FS_METHOD": "direct",
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": "/var/www/html/wp-content/plugins/plugin-name/tests/_output/debug-test.log"
   }
 }

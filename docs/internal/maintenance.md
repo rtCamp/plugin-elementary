@@ -39,14 +39,14 @@ Modules\Cron::class,
 // wp:example:cron:end
 ```
 
-On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), the example post types and their test (`taxonomies`: the link to the example taxonomies), and `uninstall.php` with `tests/php/UninstallTest.php` (`settings`, `roles` and `cron`: the stored options, the role and the scheduled event). CI workflows use `wp:ci:<key>`.
+On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), the example post types and their test (`taxonomies`: the link to the example taxonomies), and `uninstall.php` with `tests/phpunit/Integration/UninstallTest.php` (`settings`, `roles` and `cron`: the stored options, the role and the scheduled event). CI workflows use `wp:ci:<key>`.
 
 Rules that keep init working for every downstream project:
 
 - Keep marker pairs balanced and on their own lines. A broken pair breaks removal for everyone.
 - End new markers with a full stop (`// wp:example:<key>.`) so PHPCS accepts them. Init still recognises them.
 - Inside an array, keep one comment line outside the markers, so the array still passes PHPCS when init empties it.
-- To wrap a whole method, put the markers inside docblocks: the opener as the first line of that method's docblock, and the closer as the first line of the next method's docblock (see `tests/php/PostTypesTest.php`). A `//` marker line between methods breaks `Squiz.WhiteSpace.FunctionSpacing`, either in the source or after init. If you reorder the methods, move the closer too.
+- To wrap a whole method, put the markers inside docblocks: the opener as the first line of that method's docblock, and the closer as the first line of the next method's docblock (see `tests/phpunit/Integration/PostTypesTest.php`). A `//` marker line between methods breaks `Squiz.WhiteSpace.FunctionSpacing`, either in the source or after init. If you reorder the methods, move the closer too.
 - A capability's footprint must be complete: module file, class folder, test file, and every coupled region. Anything left behind references deleted classes.
 - Markers are consumed by the first run, so removal is one-shot by design.
 
@@ -65,7 +65,7 @@ First setup replaces the skeleton's README, changelog, docs index, init guide an
 ### Add an example set
 
 1. Add the module (`inc/Modules/<Module>.php`, extending `AbstractModule`) and its example class(es) in `inc/Modules/<Module>/`.
-2. Add `tests/php/<Module>Test.php`.
+2. Add `tests/phpunit/Integration/<Module>Test.php`.
 3. Add the module to `Main::CLASSES` inside a `// wp:example:<key>` pair, and wrap any other coupled code in the same pair.
 4. Add `capability( '<key>', '<Label>', '<Category>', { module: '<Module>', strip: [ ... ] } )` to `examples.groups`.
 5. Update [features.md](../features.md#supplied-examples), [initialization.md](../initialization.md#capability-keys), the README summary, the capability table in `.claude/skills/init/SKILL.md`, and `.github/prompts/init.prompt.md`.

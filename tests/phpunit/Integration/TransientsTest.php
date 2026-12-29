@@ -7,10 +7,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Transients;
 use Project_Name\Features\Modules\Transients\ExampleTransients;
+use Project_Name\Features\Tests\TestCase;
 use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 use rtCamp\WPPrimitives\Utils\Transients as FrameworkTransients;
 
@@ -61,9 +62,8 @@ final class TransientsTest extends TestCase {
 	 * The example is listed in the Transients module's classes.
 	 */
 	public function test_listed_in_transients_module(): void {
-		$module = new \ReflectionClass( Transients::class );
-		$method = $module->getMethod( 'get_classes' );
-		$method->setAccessible( true );
+		$module  = new \ReflectionClass( Transients::class );
+		$method  = $module->getMethod( 'get_classes' );
 		$classes = $method->invoke( new Transients() );
 
 		$this->assertContains( ExampleTransients::class, $classes );

@@ -17,7 +17,7 @@ The plugin sits on two layers. `vendor/rtcamp/wp-primitives/` is the upstream [f
 | `inc/Helpers/` | Stateless static utilities: `final`, private constructor, static methods only. |
 | `templates/` | PHP templates a theme can override. |
 | `src/` | Editable JS, CSS and block sources; built into `assets/build/` (never edit the output). |
-| `tests/php/` | PHPUnit tests, one `<Name>Test.php` per module or feature, extending `Acme_Content\Features\Tests\TestCase`. |
+| `tests/phpunit/Integration/` | PHPUnit tests, one `<Name>Test.php` per module or feature, extending `Acme_Content\Features\Tests\TestCase`. |
 
 Namespaces follow PSR-4 from `inc/`: directory segments match namespace segments and the file name matches the class (`Acme_Content\Features\Modules\PostTypes\Book` → `inc/Modules/PostTypes/Book.php`). Do not add `classmap` autoloading.
 
@@ -78,7 +78,7 @@ Never call `register_post_type()`, `register_taxonomy()`, `register_rest_route()
 
 This example adds a `book` post type. It shows the four pieces every feature needs: a test, a class, registration and a check. The same classes are what the starter theme's documentation expects a companion content plugin to contain.
 
-Start with the failing test, `tests/php/BookTest.php`:
+Start with the failing test, `tests/phpunit/Integration/BookTest.php`:
 
 ```php
 <?php
@@ -90,10 +90,11 @@ Start with the failing test, `tests/php/BookTest.php`:
 
 declare( strict_types = 1 );
 
-namespace Acme_Content\Features\Tests;
+namespace Acme_Content\Features\Tests\Integration;
 
 use Acme_Content\Features\Modules\PostTypes;
 use Acme_Content\Features\Modules\PostTypes\Book;
+use Acme_Content\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -106,7 +107,6 @@ final class BookTest extends TestCase {
 	 */
 	public function test_module_lists_book(): void {
 		$method = new ReflectionMethod( PostTypes::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		$this->assertContains( Book::class, $method->invoke( new PostTypes() ) );
 	}
@@ -197,7 +197,7 @@ Rerun the test, then check the site: `npm run wp-env run cli -- wp post-type lis
 
 The remaining examples trim docblocks for brevity; PHPCS requires them as in the example above.
 
-Add the assertion first, in `tests/php/GenreTest.php`:
+Add the assertion first, in `tests/phpunit/Integration/GenreTest.php`:
 
 ```php
 public function test_registers_genre_for_books(): void {
@@ -260,7 +260,7 @@ When a feature fits no existing module, for example a publisher feed integration
    ```
 
 3. Add `Modules\Integrations::class` to `Main::CLASSES` in `inc/Main.php`.
-4. Add `tests/php/IntegrationsTest.php` asserting the module lists the class and is in `Main::CLASSES`, as the existing module tests do.
+4. Add `tests/phpunit/Integration/IntegrationsTest.php` asserting the module lists the class and is in `Main::CLASSES`, as the existing module tests do.
 
 `npx wp-tooling add wp/module` generates the module for you.
 

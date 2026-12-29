@@ -23,7 +23,7 @@ const tailwindConst = ( api ) =>
 // One keep/remove capability. inc/Main.php is always stripped (its Main::CLASSES
 // line); `module` also removes the module file, its class dir and its test, so
 // the suite never references deleted classes. `strip`/`remove` add extra files
-// or globs. `tests` overrides the default `tests/php/<module>Test.php`; pass `[]`
+// or globs. `tests` overrides the default `tests/phpunit/Integration/<module>Test.php`; pass `[]`
 // for a capability with no test.
 const capability = (
 	key,
@@ -42,7 +42,10 @@ const capability = (
 		...( module
 			? [ `inc/Modules/${ module }.php`, `inc/Modules/${ module }` ]
 			: [] ),
-		...( tests || ( module ? [ `tests/php/${ module }Test.php` ] : [] ) ),
+		...( tests ||
+			( module
+				? [ `tests/phpunit/Integration/${ module }Test.php` ]
+				: [] ) ),
 		...remove,
 	],
 } );
@@ -202,7 +205,7 @@ module.exports = {
 					strip: [
 						'inc/Modules/Taxonomies/ExampleTaxonomy.php',
 						'inc/Modules/Taxonomies/ExampleTaxonomyTwo.php',
-						'tests/php/TaxonomiesTest.php',
+						'tests/phpunit/Integration/TaxonomiesTest.php',
 					],
 				}
 			),
@@ -217,7 +220,7 @@ module.exports = {
 					strip: [
 						'inc/Modules/PostTypes/ExamplePostType.php',
 						'inc/Modules/PostTypes/ExamplePostTypeTwo.php',
-						'tests/php/PostTypesTest.php',
+						'tests/phpunit/Integration/PostTypesTest.php',
 					],
 				}
 			),
@@ -247,19 +250,25 @@ module.exports = {
 				strip: [
 					'inc/Core/PluginSetup.php',
 					'uninstall.php',
-					'tests/php/UninstallTest.php',
+					'tests/phpunit/Integration/UninstallTest.php',
 				],
 			} ),
 
 			// Admin.
 			capability( 'settings', 'Settings Pages', 'Admin', {
 				module: 'Settings',
-				strip: [ 'uninstall.php', 'tests/php/UninstallTest.php' ],
+				strip: [
+					'uninstall.php',
+					'tests/phpunit/Integration/UninstallTest.php',
+				],
 			} ),
 			capability( 'admin', 'Admin Pages', 'Admin', { module: 'Admin' } ),
 			capability( 'roles', 'User Roles', 'Admin', {
 				module: 'Roles',
-				strip: [ 'uninstall.php', 'tests/php/UninstallTest.php' ],
+				strip: [
+					'uninstall.php',
+					'tests/phpunit/Integration/UninstallTest.php',
+				],
 			} ),
 
 			// Utilities: usage examples for the wp-primitives services. Logger is shown

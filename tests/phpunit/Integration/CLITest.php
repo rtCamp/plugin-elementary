@@ -10,10 +10,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\CLI;
 use Project_Name\Features\Modules\CLI\Healthcheck;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 use rtCamp\WPPrimitives\Contracts\Interfaces\CLICommand;
 
@@ -75,7 +76,6 @@ final class CLITest extends TestCase {
 	 */
 	public function test_command_is_in_module_get_commands(): void {
 		$method = new ReflectionMethod( CLI::class, 'get_commands' );
-		$method->setAccessible( true );
 
 		$commands = $method->invoke( new CLI() );
 

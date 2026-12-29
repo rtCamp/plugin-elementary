@@ -10,10 +10,11 @@
 
 declare( strict_types = 1 );
 
-namespace Project_Name\Features\Tests;
+namespace Project_Name\Features\Tests\Integration;
 
 use Project_Name\Features\Modules\Roles;
 use Project_Name\Features\Modules\Roles\ExampleUserRole;
+use Project_Name\Features\Tests\TestCase;
 use ReflectionMethod;
 
 /**
@@ -61,7 +62,6 @@ final class RolesTest extends TestCase {
 	 */
 	private function module_classes(): array {
 		$method = new ReflectionMethod( Roles::class, 'get_classes' );
-		$method->setAccessible( true );
 
 		return $method->invoke( new Roles() );
 	}

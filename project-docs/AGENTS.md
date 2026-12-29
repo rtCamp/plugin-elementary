@@ -32,7 +32,7 @@ Use PHP 8.2+ and Node 24. PHPCS and PHPStan must report no errors.
 - `inc/Modules/<Domain>/`: the domain's classes. Each one extends the matching framework abstract, or implements `Registrable` if there isn't one.
 - `inc/Helpers/`: static utilities.
 - `src/{blocks,css,js}/`: asset sources, built into `assets/build/`.
-- `tests/php/<Domain>Test.php`: the PHPUnit tests for each domain.
+- `tests/phpunit/Integration/<Domain>Test.php`: the PHPUnit tests for each domain.
 
 `Example*` classes are demos that a project can delete, so never report one as missing.
 

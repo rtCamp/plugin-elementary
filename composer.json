@@ -12,7 +12,7 @@
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-phpunit": "^2.1",
-        "phpunit/phpunit": "^9.6",
+        "phpunit/phpunit": "^11.5",
         "rtcamp/wp-phpcs": "^2.0",
         "rtcamp/wp-phpstan": "^2.0",
         "sirbrillig/phpcs-variable-analysis": "3.0.0 as 2.99.99",
@@ -49,15 +49,15 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Project_Name\\Features\\Tests\\": "tests/php/"
+            "Project_Name\\Features\\Tests\\": "tests/phpunit/"
         }
     },
     "scripts": {
         "format": "phpcbf",
         "lint": "phpcs",
         "phpstan": "phpstan analyse --memory-limit=1G",
-        "test": "vendor/bin/phpunit -c phpunit.xml.dist",
-        "test-multisite": "WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist --exclude-group=ms-excluded",
+        "test": "vendor/bin/phpunit -c phpunit.xml.dist --no-coverage",
+        "test-multisite": "WP_MULTISITE=1 vendor/bin/phpunit -c phpunit.xml.dist --no-coverage --exclude-group=ms-excluded",
         "pot": "wp i18n make-pot . ./languages/project-name-features.pot --domain=project-name-features --include=\"inc,templates,assets/build\""
     }
 }
