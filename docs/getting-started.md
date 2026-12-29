@@ -59,6 +59,8 @@ git status --short
 npm run init
 ```
 
+Init replaces the skeleton's docs with the plugin's own and removes this guide, so open [Getting Started on GitHub](https://github.com/rtCamp/plugin-elementary/blob/main/docs/getting-started.md) for the steps after this one.
+
 Use **Acme Content** as the plugin name. For this first walkthrough, keep every example set and the default features: HMR on, Tailwind and Dev Tools off. [Initialization](initialization.md) explains each prompt.
 
 Alternatively, open the clone in Claude Code and ask:
@@ -82,7 +84,7 @@ Review the result. For Acme Content you should see:
 | Constants | `ACME_CONTENT_FEATURES_*` |
 | Recorded state | `.wp-scaffold.json` |
 
-Init renames the Composer package, so run `composer update --lock` to refresh `composer.lock`. A baseline commit after this review gives you a checkpoint before feature work.
+`README.md` now describes Acme Content, and init has already refreshed `composer.lock` for the renamed package. A baseline commit after this review gives you a checkpoint before feature work.
 
 ## 4. Start WordPress
 

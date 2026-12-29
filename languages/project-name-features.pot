@@ -9,15 +9,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T18:00:15+00:00\n"
+"POT-Creation-Date: 2026-12-24T14:05:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: project-name-features\n"
 
 #. Plugin Name of the plugin
 #: project-name-features.php
-#: inc/Modules/Settings/ExampleSettingsPage.php:53
-#: inc/Modules/Settings/ExampleSettingsPage.php:60
+#: inc/Modules/Settings/ExampleSettingsPage.php:44
+#: inc/Modules/Settings/ExampleSettingsPage.php:51
 msgid "Project Name Features"
 msgstr ""
 
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the plugin
 #: project-name-features.php
-msgid "All backend functionality: post types, taxonomies, blocks, REST endpoints, settings, shortcodes, and custom roles."
+msgid "Project Name features plugin, built on rtCamp plugin-elementary."
 msgstr ""
 
 #. Author of the plugin
@@ -46,25 +46,25 @@ msgid "Example Block Interactive - hello from an interactive block!"
 msgstr ""
 
 #. translators: %s: The plugin name.
-#: inc/Autoloader.php:45
+#: inc/Autoloader.php:43
 #, php-format
 msgid "%s: The Composer autoloader was not found. If you installed the plugin from the GitHub source code, make sure to run `composer install`."
 msgstr ""
 
-#: inc/Modules/Admin/ExampleAdminPage.php:37
+#: inc/Modules/Admin/ExampleAdminPage.php:34
 msgid "Project Name Features Tools"
 msgstr ""
 
-#: inc/Modules/Admin/ExampleAdminPage.php:44
+#: inc/Modules/Admin/ExampleAdminPage.php:41
 msgid "Features Tools"
 msgstr ""
 
-#: inc/Modules/Admin/ExampleAdminPage.php:64
+#: inc/Modules/Admin/ExampleAdminPage.php:61
 msgid "A plain admin page rendered by the plugin. Replace this with your own tooling UI."
 msgstr ""
 
 #. translators: %s: plugin version.
-#: inc/Modules/Admin/ExampleAdminPage.php:70
+#: inc/Modules/Admin/ExampleAdminPage.php:67
 #, php-format
 msgid "Plugin version: %s"
 msgstr ""
@@ -97,19 +97,19 @@ msgstr ""
 msgid "Content Editor"
 msgstr ""
 
-#: inc/Modules/Settings/ExampleSettingsPage.php:82
+#: inc/Modules/Settings/ExampleSettingsPage.php:70
 msgid "Example Text"
 msgstr ""
 
-#: inc/Modules/Settings/ExampleSettingsPage.php:83
+#: inc/Modules/Settings/ExampleSettingsPage.php:71
 msgid "A demo text field saved as a WordPress option."
 msgstr ""
 
-#: inc/Modules/Settings/ExampleSettingsPage.php:124
+#: inc/Modules/Settings/ExampleSettingsPage.php:106
 msgid "Plugin Options"
 msgstr ""
 
-#: inc/Modules/Settings/ExampleSettingsPage.php:150
+#: inc/Modules/Settings/ExampleSettingsPage.php:132
 msgid "Plugin-wide options exposed to the editor and front-end."
 msgstr ""
 

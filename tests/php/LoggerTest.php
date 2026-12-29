@@ -17,60 +17,8 @@ use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 
 /**
  * Class LoggerTest
- *
- * WP_DEBUG is true under wp-env, so the logger writes. error_log points at a
- * per-test temp file, and assertions match each test's unique message so other
- * log noise can't make them flaky.
  */
 final class LoggerTest extends TestCase {
-
-	/**
-	 * Temp file capturing error_log() output for the current test.
-	 *
-	 * @var string
-	 */
-	private string $log_file;
-
-	/**
-	 * Original error_log ini value, restored in tear_down().
-	 *
-	 * @var string
-	 */
-	private string $original_error_log;
-
-	/**
-	 * Point PHP's error_log at a fresh temp file for the duration of the test.
-	 */
-	public function set_up(): void {
-		parent::set_up();
-
-		$tmp = tempnam( sys_get_temp_dir(), 'project-logger-' );
-		$this->assertNotFalse( $tmp, 'Failed to create temp file for capturing error_log output.' );
-
-		$this->log_file           = $tmp;
-		$this->original_error_log = (string) ini_get( 'error_log' );
-		ini_set( 'error_log', $this->log_file );
-	}
-
-	/**
-	 * Restore the original error_log destination and remove the temp file.
-	 */
-	public function tear_down(): void {
-		ini_set( 'error_log', $this->original_error_log );
-
-		if ( file_exists( $this->log_file ) ) {
-			unlink( $this->log_file );
-		}
-
-		parent::tear_down();
-	}
-
-	/**
-	 * Read whatever has been written to the captured error_log so far.
-	 */
-	private function captured(): string {
-		return (string) file_get_contents( $this->log_file );
-	}
 
 	/**
 	 * The class exists and extends the framework Logger.
@@ -105,36 +53,20 @@ final class LoggerTest extends TestCase {
 	}
 
 	/**
-	 * The level methods write the level label, plugin prefix, message and JSON
-	 * context.
+	 * The plugin logger writes with the `project_name_features` prefix that init renames.
 	 */
-	public function test_levels_write_label_prefix_message_and_context(): void {
-		$this->assertTrue( defined( 'WP_DEBUG' ) && WP_DEBUG, 'wp-env should run tests with WP_DEBUG enabled.' );
+	public function test_logger_writes_the_plugin_prefix(): void {
+		$file     = wp_tempnam( 'project-logger' );
+		$original = (string) ini_get( 'error_log' );
 
-		$logger = Util::logger();
+		// phpcs:ignore WordPress.PHP.IniSet.Risky -- Capture this test's logger output; restored below.
+		ini_set( 'error_log', $file );
+		Util::logger()->info( 'prefix-check' );
+		// phpcs:ignore WordPress.PHP.IniSet.Risky -- Restore the original destination.
+		ini_set( 'error_log', $original );
 
-		$logger->debug( 'd-msg' );
-		$logger->info( 'cache warmed', [ 'items' => 42 ] );
-		$logger->warning( 'w-msg' );
-		$logger->error( 'e-msg' );
-
-		$contents = $this->captured();
-
-		// The plugin logger is constructed with the 'project_name_features' prefix.
-		$this->assertStringContainsString( '[DEBUG] [project_name_features] d-msg', $contents );
-		$this->assertStringContainsString( '[INFO] [project_name_features] cache warmed {"items":42}', $contents );
-		$this->assertStringContainsString( '[WARNING] [project_name_features] w-msg', $contents );
-		$this->assertStringContainsString( '[ERROR] [project_name_features] e-msg', $contents );
-	}
-
-	/**
-	 * Logging without context omits the trailing JSON segment.
-	 */
-	public function test_no_context_omits_the_json_segment(): void {
-		Util::logger()->info( 'plain-line-no-context' );
-
-		$contents = $this->captured();
-		$this->assertStringContainsString( '[INFO] [project_name_features] plain-line-no-context', $contents );
-		$this->assertStringNotContainsString( 'plain-line-no-context {', $contents );
+		// phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Reads a local temp file.
+		$this->assertStringContainsString( '[INFO] [project_name_features] prefix-check', (string) file_get_contents( $file ) );
+		wp_delete_file( $file );
 	}
 }

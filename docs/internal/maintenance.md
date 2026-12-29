@@ -11,12 +11,12 @@ The skeleton is a consumer of three shared repositories. Fix a problem where it 
 | Concern | Owner | In this repo |
 | --- | --- | --- |
 | Registration system, `Abstract*` classes, loaders, utilities | [`rtcamp/wp-primitives`](https://github.com/rtCamp/wp-primitives) | Consumed through `vendor/`. `inc/Core/*` are thin subclasses. |
-| PHP review rules (`framework-php.instructions.md`) | `wp-primitives` | Generated into `.github/instructions/` by `npm run sync-ai`. Never edit the generated copy. |
+| PHP review rules (`primitives-php.instructions.md`) | `wp-primitives` | Generated into `.github/instructions/` by `npm run sync-ai`. Never edit the generated copy. |
 | Plugin structure rules (`structure.instructions.md`), `AGENTS.md` | This repo | Edit here. |
 | Init engine, scaffold catalogue, release scripts, Git hooks | [`@rtcamp/wp-tooling`](https://github.com/rtCamp/wp-tooling) | `bin/init.js` wraps the engine; `bin/scaffold.config.js` configures it. |
 | PHPCS / PHPStan / ESLint / Stylelint rules | `rtcamp/wp-phpcs`, `rtcamp/wp-phpstan`, `@rtcamp/eslint-config`, `@rtcamp/stylelint-config` (all from wp-tooling) | `phpcs.xml.dist`, `phpstan.neon.dist`, `eslint.config.mjs`, `.stylelintrc.json` extend them. |
 | CI jobs | [`rtCamp/wp-shared-workflows`](https://github.com/rtCamp/wp-shared-workflows) | `.github/workflows/test-measure.yml` is a thin caller pinned to a ref. |
-| Documentation site builder | [`rtCamp/action-docusaurus-build`](https://github.com/rtCamp/action-docusaurus-build) | `.github/workflows/documentation.yml` calls it. |
+| Documentation site builder | [`rtCamp/action-docusaurus-build`](https://github.com/rtCamp/action-docusaurus-build) | `.github/workflows/documentation.yml` calls it (skeleton only; init removes it from generated plugins). |
 | Examples, modules, asset pipeline, tests, docs | This repo | Everything else. |
 
 ## How init reads this repository
@@ -25,6 +25,7 @@ The skeleton is a consumer of three shared repositories. Fix a problem where it 
 
 - **`source`**: the placeholder identity (`Project Name`, `Project_Name\Features`, `rtcamp/plugin-elementary`) the engine search-replaces. The engine never rewrites files under `bin/`, so placeholders there are safe.
 - **`versionFiles`**: where the version is written (main-file header, `package.json`).
+- **`cleanup`**: what first setup replaces and removes (see [Project docs](#project-docs)).
 - **`examples.groups`**: one entry per example set, built with `capability( key, label, category, { module, strip, remove, tests } )`, plus one `workflow()` entry for the CI caller.
 - **`features`**: the toggleable features (`tailwind` and `hmr`).
 
@@ -38,7 +39,7 @@ Modules\Cron::class,
 // wp:example:cron:end
 ```
 
-On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), and the example post types and their test (`taxonomies`: the link to the example taxonomies). CI workflows use `wp:ci:<key>`.
+On removal the engine deletes the region; on keep it deletes only the two marker lines. Current marked files are `inc/Main.php` (every set), `inc/Core/Assets.php` (`blocks`: the `STATIC_BLOCKS` entries), `inc/Core/PluginSetup.php` (`cron`: the `use` import and the unschedule call), the example taxonomies and their test (`post-types`: the link to the example post types), the example post types and their test (`taxonomies`: the link to the example taxonomies), and `uninstall.php` with `tests/php/UninstallTest.php` (`settings`, `roles` and `cron`: the stored options, the role and the scheduled event). CI workflows use `wp:ci:<key>`.
 
 Rules that keep init working for every downstream project:
 
@@ -48,6 +49,18 @@ Rules that keep init working for every downstream project:
 - To wrap a whole method, put the markers inside docblocks: the opener as the first line of that method's docblock, and the closer as the first line of the next method's docblock (see `tests/php/PostTypesTest.php`). A `//` marker line between methods breaks `Squiz.WhiteSpace.FunctionSpacing`, either in the source or after init. If you reorder the methods, move the closer too.
 - A capability's footprint must be complete: module file, class folder, test file, and every coupled region. Anything left behind references deleted classes.
 - Markers are consumed by the first run, so removal is one-shot by design.
+
+### Project docs
+
+First setup replaces the skeleton's README, changelog, docs index, init guide and AI instructions with versions written for the new plugin, and removes the files that only maintain the skeleton. `cleanup` in `bin/scaffold.config.js` lists both. It runs on first setup only, so a later init can't touch a project's own files.
+
+- `project-docs/` holds the new versions, at the path each one moves to. Its relative links work only from that path. It sits outside `bin/` and `.claude/`, which init skips when it fills in the plugin's name.
+- Link to the skeleton as `rtCamp/plugin-elementary`, with a capital C. Init replaces the lowercase Composer package name with the new plugin's package.
+- To add a file, put it in `project-docs/` and list it in `PROJECT_DOCS`. To drop a skeleton-only file from new plugins, list it in `SKELETON_FILES`. If nothing links to it, also add it to `.gitattributes`.
+- Everything else ships as it is. A guide that stays, such as `docs/local-development.md`, must not link to a file that init removes.
+- A `##` section that `AGENTS.md` or `.github/copilot-instructions.md` shares with its project version must have the same text in both.
+
+`tests/js/starter-files.test.js` sets up a throwaway copy with the real engine and checks all of this. CI runs it only when a JS or workflow file changes, so run `npm run test:js` yourself after editing docs.
 
 ### Add an example set
 
@@ -78,7 +91,7 @@ If a route cannot be exercised, report the missing prerequisite and the affected
 
 ### Checks
 
-Use the explicit commands in [Local development](../local-development.md#check-a-change), not `npm test` or `npm run lint` (see [Known gaps](#known-gaps)). Record pre-existing failures separately from regressions.
+Use the commands in [Local development](../local-development.md#check-a-change). Record pre-existing failures separately from regressions.
 
 ### Record validation results
 
@@ -100,13 +113,14 @@ The release pull request is opened with `GITHUB_TOKEN`, so GitHub starts no work
 
 | Dependency | Where it is declared | When bumping |
 | --- | --- | --- |
-| `rtcamp/wp-primitives` | `composer.json` (`^2.0`), `composer.lock` | Run `composer update rtcamp/wp-primitives -W`, then `npm run sync-ai` to refresh the generated instructions. Update every pinned docs link (`grep -rn "wp-primitives/blob/v" README.md DEVELOPMENT.md docs`) to the new tag, and review the framework's changelog for anything the examples or docs must follow. |
+| `rtcamp/wp-primitives` | `composer.json` (`^2.0`), `composer.lock` | Run `composer update rtcamp/wp-primitives -W`, then `npm run sync-ai` to refresh the generated instructions. Update every pinned docs link (`grep -rn "wp-primitives/blob/v" README.md DEVELOPMENT.md docs project-docs`) to the new tag, and review the framework's changelog for anything the examples or docs must follow. |
 | `@rtcamp/wp-tooling`, lint configs | `package.json` (`^` ranges on the npm registry), `package-lock.json` | Run `npm update @rtcamp/wp-tooling` (and the configs) to move the lock, then re-run init and scaffold validation. |
-| `webpack-dev-server` | `package.json` (`6.0.0` in `devDependencies`, and `overrides` pointing at it) | Pinned below 6.1.0, whose client compares the dev server's combined hash from the two `--experimental-modules` compilers strictly against the page's own hash, so the block editor reloads in a loop under `npm start`. The `overrides` entry alone would nest the pin under `@wordpress/scripts`, where `webpack-cli` cannot find it, so both lines stay. Remove both once a release after 6.1.0 handles multi-compiler hashes, then check that an edit to a block's `edit.js` hot-applies without a reload. |
+| `webpack-dev-server` | `package.json` (`6.0.0` in `devDependencies`, and `overrides` pointing at it) | Pinned below 6.1.0, whose client compares the dev server's combined hash from the two `--experimental-modules` compilers strictly against the page's own hash, so the block editor reloads in a loop under `npm start`. The `overrides` entry alone would nest the pin under `@wordpress/scripts`, where `webpack-cli` cannot find it, so both lines stay. Remove both once a release after 6.1.0 handles multi-compiler hashes, then check that an edit to a block's `edit.jsx` hot-applies without a reload. |
 | Coding standards | `composer.json` (`rtcamp/wp-phpcs`, `rtcamp/wp-phpstan`) | `composer update rtcamp/wp-phpcs rtcamp/wp-phpstan`; fix or baseline new findings in a separate commit. |
 | Shared CI | `.github/workflows/test-measure.yml` (`@v1`) | `@v1` moves to compatible v1.x releases on its own. For a new major version, move the ref and check the input names against the new `wp-ci.yml`. |
-| `@wordpress/theme` | `package.json` (`4.0.0`, dev dependency) | It is there only as the peer `@wordpress/stylelint-config` needs (`^3.0.0 \|\| ^4.0.0`). `legacy-peer-deps` in `.npmrc` skips peers, so without this entry Stylelint loads the 2.3.0 the editor packages hoist and crashes reading its design tokens. The editor packages keep their own nested copies. Bump it together with `@wordpress/stylelint-config`, inside that package's peer range, and run `npm run lint:css`. |
-| Docs builder | `.github/workflows/documentation.yml` (pinned SHA) | See [Documentation publishing](#documentation-publishing). |
+| `@wordpress/*` editor packages, `react`, `react-dom` | `package.json` (exact pins), held by `ignore` in `.github/dependabot.yml` | Keep them on the versions the minimum WordPress ships ([6.9](https://github.com/WordPress/wordpress-develop/blob/6.9/package.json)), and move them when `Requires at least` moves. The JS tests import them from `node_modules`, so after a bump check that `npm ls @wordpress/blocks` lists one version, and run `npm run test:js`. |
+| `@wordpress/theme` | `package.json` (`4.0.0`, dev dependency) | It is there only as the peer `@wordpress/stylelint-config` needs (`^3.0.0 \|\| ^4.0.0`), and is left out of the Dependabot `wordpress` group for that reason. `legacy-peer-deps` in `.npmrc` skips peers, so without this entry Stylelint loads the 2.3.0 the editor packages hoist and crashes reading its design tokens. The editor packages keep their own nested copies. Bump it together with `@wordpress/stylelint-config`, inside that package's peer range, and run `npm run lint:css`. |
+| Docs builder | `.github/workflows/documentation.yml` (pinned SHA, skeleton only) | See [Documentation publishing](#documentation-publishing). |
 
 Also keep the plugin header's `Tested up to` in step with the newest WordPress version in the CI matrix.
 
@@ -142,7 +156,7 @@ When done, restore only the dependency source lines and regenerate the affected 
 
 ## Documentation publishing
 
-Markdown under `docs/` is rendered by the shared [Docusaurus action](https://github.com/rtCamp/action-docusaurus-build) through [`.github/workflows/documentation.yml`](../../.github/workflows/documentation.yml). `README.md`, `DEVELOPMENT.md` and `CONTRIBUTING.md` stay GitHub pages linked from the site. No Docusaurus dependencies or generated site files belong in this repository.
+Markdown under `docs/` is rendered by the shared [Docusaurus action](https://github.com/rtCamp/action-docusaurus-build) through `.github/workflows/documentation.yml`. `README.md`, `DEVELOPMENT.md` and `CONTRIBUTING.md` stay GitHub pages linked from the site. No Docusaurus dependencies or generated site files belong in this repository. The workflow is skeleton-only: init removes it on first setup and `.gitattributes` export-ignores it, so generated plugins never get it.
 
 - The workflow's `sidebar` input sets the main navigation order; pages need no front matter. `docs/internal/` is reached through Contributing and stays out of the sidebar.
 - Pull requests against `main` build only. Pushes and manual runs on that branch also deploy to GitHub Pages. Maintainers set **Settings → Pages → Source** to **GitHub Actions** and allow the branch in the `github-pages` environment; no custom token is needed.
@@ -173,9 +187,5 @@ None at the moment.
 
 Keep implementation follow-ups out of documentation pull requests; record each with a reproduction and revision when it is picked up.
 
-- **Scaffold wiring targets:** `wp/rest` and `wp/cli` suggest `inc/Modules/Rest.php` and `inc/Modules/Cli.php`, but this skeleton's modules are `REST.php` and `CLI.php`, which are different files on case-sensitive filesystems. Keep the uppercase names (they match WordPress acronym style and the framework's `AbstractRESTController` / `CLICommand`); the skill adapts, and CLI users edit the existing file. Fix upstream in wp-tooling.
+- **Scaffold wiring target:** `wp/rest` suggests `inc/Modules/Rest.php`, but this skeleton's module is `REST.php`, which is a different file on case-sensitive filesystems. Keep the uppercase name (it matches WordPress acronym style and the framework's `AbstractRESTController`); the skill adapts, and CLI users edit the existing file. Fix upstream in wp-tooling.
 - **Block scaffolder:** `npm run create:block` writes meta blocks to `src/blocks/meta-blocks/`, which `Assets::STATIC_BLOCKS` cannot register.
-- **Dangling references:** `PluginSetup::deactivate()` mentions a root `uninstall.php` and `Util::get_data()` reads `inc/data/`; neither ships.
-- **Stale wording:** `.npmrc` still calls `wp-tooling` a private repository, and `bin/init.js` suggests the pilot `npm install --install-links`.
-- **Lockfile URLs:** `package-lock.json` resolves `@rtcamp/*` over `git+ssh://`. Confirm a clean `npm ci` works for a developer without a GitHub SSH key.
-- **Downstream docs workflow:** `documentation.yml` ships into client projects. It is inert there (its jobs only run in `rtCamp/plugin-elementary`), but decide whether init cleanup should remove it.

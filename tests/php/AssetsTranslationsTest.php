@@ -40,7 +40,7 @@ final class AssetsTranslationsTest extends TestCase {
 	public function set_up(): void {
 		parent::set_up();
 
-		$GLOBALS['wp_scripts'] = null;
+		$GLOBALS['wp_scripts'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Test isolation.
 
 		add_filter( 'determine_locale', static fn (): string => self::LOCALE );
 	}
@@ -51,14 +51,14 @@ final class AssetsTranslationsTest extends TestCase {
 	public function tear_down(): void {
 		foreach ( array_reverse( $this->created ) as $path ) {
 			if ( is_dir( $path ) ) {
-				rmdir( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Test fixture cleanup.
+				rmdir( $path ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir -- Test fixture cleanup.
 			} elseif ( file_exists( $path ) ) {
-				unlink( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- Test fixture cleanup.
+				unlink( $path ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_unlink -- Test fixture cleanup.
 			}
 		}
 
 		$this->created         = [];
-		$GLOBALS['wp_scripts'] = null;
+		$GLOBALS['wp_scripts'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Test isolation.
 
 		parent::tear_down();
 	}
@@ -149,12 +149,12 @@ final class AssetsTranslationsTest extends TestCase {
 			$path      = dirname( $path );
 		}
 		foreach ( array_reverse( $missing ) as $new_dir ) {
-			mkdir( $new_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_mkdir -- Test fixture.
+			mkdir( $new_dir ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_mkdir -- Test fixture.
 			$this->created[] = $new_dir;
 		}
 
 		foreach ( $files as $file => $contents ) {
-			file_put_contents( $file, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test fixture.
+			file_put_contents( $file, $contents ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 			$this->created[] = $file;
 		}
 	}

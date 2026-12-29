@@ -56,29 +56,10 @@
 		<exclude-pattern>src/blocks/*/render.php</exclude-pattern>
 	</rule>
 
-	<!-- Tests change ini settings, write temp files, fetch fixtures, override core
-	     globals and start docblocks with method names. -->
 	<rule ref="WordPress-Docs">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
-	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPress.PHP.IniSet">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
 	<rule ref="Generic.Commenting.DocComment.ShortNotCapital">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-	<!-- The empty TestCase class can't satisfy this sniff: it wants a blank line
-	     after the opening brace and none before the closing one. -->
-	<rule ref="SlevomatCodingStandard.Classes.EmptyLinesAroundClassBraces">
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 
@@ -109,6 +90,7 @@
 	     How to scan.
 	     ========================================================== -->
 	<arg value="s"/>
+	<arg name="severity" value="1"/>
 	<arg name="extensions" value="php"/>
 	<file>.</file>
 

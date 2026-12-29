@@ -20,6 +20,21 @@ updates:
       prefix: build
       include: scope
     versioning-strategy: increase
+    groups:
+      # @wordpress/theme follows @wordpress/stylelint-config's peer range instead.
+      wordpress:
+        patterns:
+          - '@wordpress/*'
+        exclude-patterns:
+          - '@wordpress/theme'
+      react:
+        patterns:
+          - react
+          - react-dom
+      vitest:
+        patterns:
+          - vitest
+          - '@vitest/*'
     labels:
       - Dependencies
     ignore:
@@ -33,6 +48,10 @@ updates:
       - dependency-name: "@wordpress/interactivity"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "@wordpress/server-side-render"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: react
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: react-dom
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: composer
