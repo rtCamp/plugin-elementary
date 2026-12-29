@@ -58,7 +58,6 @@
     "react-dom": "18.3.1",
     "vite": "8.4.6",
     "vitest": "5.1.2",
-    "webpack-dev-server": "6.4.1",
     "webpack-remove-empty-scripts": "1.1.1"
   },
   "overrides": {
@@ -73,7 +72,6 @@
       "adm-zip": "0.6.1",
       "markdownlint-cli@<0.50.1": "~0.50.1"
     },
-    "webpack-dev-server": "$webpack-dev-server",
     "@wordpress/env": {
       "rimraf@<6.1.4": "~6.1.4"
     },
