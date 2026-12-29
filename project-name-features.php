@@ -11,7 +11,7 @@
  * Plugin URI:        https://rtcamp.com
  * Description:       Project Name features plugin, built on rtCamp plugin-elementary.
  * x-release-please-start-version
- * Version:           1.0.1
+ * Version:           2.0.0
  * x-release-please-end
  * Author:            rtCamp
  * Author URI:        https://rtcamp.com
