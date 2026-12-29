@@ -13,7 +13,6 @@ Thumbs.db
 
 # Log files
 *.log
-/tests/logs
 
 # Packages
 /vendor/
@@ -32,12 +31,13 @@ assets/build/
 # Configs
 /phpcs.xml
 /phpunit.xml
+/phpstan.neon
 
 # WP ENV
 /.wp-env.override.json
 /.wp-env.tests.override.json
 
-# PHPUnit output and coverage
+# Test and lint output
 /tests/_output/*
 !/tests/_output/.gitkeep
 
